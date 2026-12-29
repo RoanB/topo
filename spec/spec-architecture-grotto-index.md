@@ -43,7 +43,7 @@ Read the real code before implementing any pattern listed here:
 The password was rotated on 2026-12-29 to an alphanumeric, DSN-safe value stored in gitignored `config/environment.php`. `parse_url('mysqli://topo:...@mysql.ethera.be/topo')` now resolves `host=mysql.ethera.be`, `user=topo`, `path=/topo` cleanly. The remaining constraint is host-based:
 
 - **ProxySQL host restriction (observed from this workstation).** Connecting as `topo` from this IP still fails with `ProxySQL Error: Access denied for user 'topo'@'<ip>' (using password: YES)`, even with no database selected. The hosting panel's "Edit database" dialog for `topo` has **External connections unchecked**, which is why ProxySQL only allows connections from the shared web host. Comparing the other project configs from the same IP confirms this is a per-user host restriction: `roanbuysse` (`tools`) and `gsredan` (`newgsredan`) connect fine, while `sgrafitto`, `jongeren` and `topo` are denied. `topo.buysse.io` already resolves to the shared host, so PHP running there should be allowed.
-- **Owner choice**: either tick **External connections** in the hosting DB panel and Save (so migrations, the data copy and CLI scripts can be run from the workstation), or keep it off for tighter security and run all DB-touching commands on the shared host (`ssh.ethera.be`). Confirm full privileges (`SELECT, INSERT, UPDATE, DELETE, CREATE, ALTER, DROP, INDEX, REFERENCES`) on `topo.*`. All sibling configs use the same `mysql.ethera.be` host and `mysqli://user:pass@mysql.ethera.be/<db>` format.
+- **Decision (2026-12-29)**: keep **External connections unchecked**. The `topo` project runs on the shared hosting host, which ProxySQL allows, so the app itself can use the DSN in `config/environment.php`. All DB-touching commands (migrations, `topo_copy_from_tools.php`, CLI scripts) must be executed on the shared host, not from an external workstation. Confirm full privileges (`SELECT, INSERT, UPDATE, DELETE, CREATE, ALTER, DROP, INDEX, REFERENCES`) on `topo.*`. All sibling configs use the same `mysql.ethera.be` host and `mysqli://user:pass@mysql.ethera.be/<db>` format.
 - **DSN rule to preserve**: `Skeleton\Database\Driver\Mysqli\Proxy::connect()` calls `parse_url($this->dsn)` and passes `$settings['pass']` straight to `mysqli` without `urldecode()`, so `#`, `?` and `/` must never appear in a database password (`@`, `:`, `%`, `*`, `!`, `+`, `&`, `=` are fine because PHP uses the **last** `@` before the host). The sibling configs follow the same rule; percent-encoding `#` as `%23` does not work because Skeleton does not decode it.
 
 **Recommended fix**: rotate the `topo` DB user password to one containing only DSN-safe characters (alphanumerics plus `- _ . * ! % + = & : @`, no `#`, `?` or `/`), then put the raw DSN in gitignored `config/environment.php`:
@@ -309,8 +309,8 @@ The tools NAS account is read-only. This project adds a write-capable path so cu
 
 **Owner actions before implementation starts:**
 
-1. Decide on **External connections** for the `topo` database in the hosting panel (section 2): tick it to allow running migrations and the data copy from the workstation, or keep it off and run those commands on the shared host.
-2. Confirm the `topo` user has full privileges on `topo.*` on the shared host (it is already allowed from the web host; it is denied from external IPs while "External connections" is off).
+1. **Resolved**: External connections stays off; the app on the shared host can connect. Migrations and data copy run on the shared host.
+2. Confirm the `topo` user has full privileges on `topo.*` on the shared host.
 
 **Other assumptions:**
 
