@@ -1,0 +1,29 @@
+# Local environment config (contains database, NAS and front-auth secrets)
+/config/environment.php
+/app/*/config/environment.php
+
+# Generated and environment-specific paths
+/tmp/*
+/store/*
+/.ftpquota
+.env
+.env.*
+
+# Composer output, reproducible from composer.json + composer.lock
+/lib/external/packages/
+/lib/external/assets/
+/vendor/
+/node_modules/
+/composer.phar
+
+# Editors and OS files
+/.idea/
+/.vscode/
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+*.log
+*.cache
+.phpunit.result.cache
