@@ -196,3 +196,9 @@ validation allowlist/size checks.
   tree (`<root>/<Country>/<Province>/<Cave>/<filename>`).
 - Local runtime state: `config/environment.php` (secrets, not in git), `tmp/`
   caches and `store/` are not part of the application backup.
+
+## License
+
+Code in this repository is available under the MIT License; see `LICENSE`.
+Bundled third-party assets (Bootstrap, Tabler, jQuery, Leaflet, MapLibre GL
+JS, Select2, Dropzone, Inter font) keep their own licenses.
