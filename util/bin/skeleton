@@ -1,0 +1,42 @@
+#!/usr/bin/env php
+<?php
+ini_set('memory_limit', '512M');
+ini_set('display_errors', 1);
+
+include __DIR__ . '/../../lib/base/Bootstrap.php';
+Bootstrap::boot();
+
+/**
+ * Keep deprecations out of the console
+ *
+ * The Skeleton error handler converts every error matching error_reporting()
+ * into an exception. On PHP 8.4+/8.5 the framework packages themselves emit
+ * deprecations when their classes are compiled, which would abort console
+ * commands before they do anything. Web requests are not affected.
+ */
+error_reporting(E_ALL & ~E_DEPRECATED);
+
+/*
+ * Some framework package migrations still set legacy zero-date defaults; the
+ * shared MariaDB strict mode rejects them on a fresh database. Relax the
+ * session mode for console work only (never for web requests).
+ */
+try {
+	\Skeleton\Database\Database::get()->query("SET SESSION sql_mode = ''");
+} catch (\Throwable $e) {
+	// Database not configured yet.
+}
+
+/**
+ * This is the Skeleton Console Application
+ *
+ * @author Gerry Demaret <gerry@tigron.be>
+ * @author Christophe Gosiau <christophe@tigron.be>
+ * @author David Vandemaele <david@tigron.be>
+ */
+
+use \Skeleton\Console\Application;
+
+$application = new Application();
+$application->add_commands();
+$application->run();

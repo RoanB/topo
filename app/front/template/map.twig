@@ -1,0 +1,73 @@
+{% extends '_default/layout.base.twig' %}
+{% import '_default/macro.tabler.twig' as tabler %}
+
+{% block title %}{{ 'Map'|trans }} · Topo index{% endblock %}
+
+{% block header_css %}
+	<link rel="stylesheet" href="/leaflet.css">
+	<link rel="stylesheet" href="/maplibre-gl.css">
+	<link rel="stylesheet" href="/map.css?v=20261231t">
+{% endblock %}
+
+{% block content %}
+	<div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-3">
+		<div>
+			<h1 class="page-heading mb-1">{{ tabler.icon('map', 'me-1') }}{{ 'Map'|trans }}</h1>
+			<p class="map-intro">{{ 'Explore cave entrances with terrain context. Choose a map layer and filters in the sidebar.'|trans }}</p>
+		</div>
+		<div class="map-page-tools">
+			{% include 'map/_commune_search.twig' %}
+			<div class="btn-list">
+				<button type="button" class="btn btn-primary" id="map-sidebar-toggle" aria-controls="map-filter-column" aria-expanded="true">{{ tabler.icon('adjustments-horizontal', 'me-1') }}{{ 'Filters'|trans }}</button>
+				<a href="/cave" class="btn btn-outline-secondary">{{ tabler.icon('arrow-left', 'me-1') }}{{ 'Back to caves'|trans }}</a>
+			</div>
+		</div>
+	</div>
+
+	<div class="row g-3">
+		<div class="col-12 col-lg-3" id="map-filter-column">
+			<div class="filter-sidebar">
+				<div class="card map-filter-panel">
+					<div class="card-header d-flex align-items-center justify-content-between gap-2">
+						<h3 class="card-title mb-0">{{ tabler.icon('adjustments-horizontal', 'me-1') }}{{ 'Filters'|trans }}</h3>
+						<button type="button" class="btn btn-sm btn-outline-secondary btn-icon" id="map-filter-collapse" title="{{ 'Collapse filters'|trans }}" aria-label="{{ 'Collapse filters'|trans }}"><i class="ti ti-chevron-left"></i></button>
+					</div>
+					<div class="card-body">
+						{% include 'map/_filters.twig' %}
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="col-12 col-lg-9" id="map-canvas-column">
+			<div class="map-frame">
+				<button type="button" class="map-chip map-filter-reopen" id="map-filter-reopen" hidden>
+					{{ tabler.icon('adjustments-horizontal') }}
+					<span>{{ 'Filters'|trans }}</span>
+				</button>
+				<div id="topo-map" data-layout="standard" data-language="{{ current_language }}" data-name-filter="{{ filter_name }}"></div>
+				<div class="map-frame-foot">
+					<span><span id="map-status" class="map-status-line">{{ 'Getting your position…'|trans }}</span></span>
+					<span id="map-count" class="map-status-line"></span>
+				</div>
+				<div class="map-frame-foot">
+					<span class="map-attribution">
+						{{ 'Map ©'|trans }} <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> ·
+						<a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a> ·
+						<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> {{ 'contributors'|trans }} ·
+						<a href="https://mapterhorn.com" target="_blank" rel="noopener">Mapterhorn</a> ·
+						<a href="https://opentopomap.org" target="_blank" rel="noopener">OpenTopoMap</a> {{ '(raster fallback)'|trans }}
+					</span>
+				</div>
+			</div>
+		</div>
+	</div>
+{% endblock %}
+
+{% block footer_js %}
+	<script src="/leaflet.js"></script>
+	<script src="/maplibre-gl.js"></script>
+	<script src="/leaflet-maplibre-gl.js"></script>
+	<script src="/maplibre-contour.js"></script>
+	<script src="/map-style.js?v=20261231k"></script>
+	<script src="/map.js?v=20261231v"></script>
+{% endblock %}

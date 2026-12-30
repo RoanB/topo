@@ -1,0 +1,43 @@
+# Enable following symlinks, never list directories
+Options +FollowSymLinks -Indexes
+
+RewriteEngine On
+
+# If we have documentation present, serve it
+RewriteCond %{DOCUMENT_ROOT}/documentation/ -d
+RewriteRule ^documentation/.*$ - [L]
+
+# --- Keep this tool off the web ---------------------------------------
+# The crawler-declaration files are served straight from disk
+RewriteCond %{DOCUMENT_ROOT}/robots\.txt -f
+RewriteRule ^robots\.txt$ - [L]
+
+RewriteCond %{DOCUMENT_ROOT}/\.well-known/ai\.txt -f
+RewriteRule ^\.well-known/ai\.txt$ - [L]
+
+RewriteCond %{DOCUMENT_ROOT}/\.well-known/ai\.json -f
+RewriteRule ^\.well-known/ai\.json$ - [L]
+
+# Nothing else lives under .well-known: no sitemaps, no MCP endpoints,
+# no agent cards, no human-verification files
+RewriteRule ^\.well-known/ - [R=404,L]
+RewriteRule ^(sitemap|sitemap_index|ads|adstxt|template|funding)\.(txt|xml|json)(\.gz)?$ - [R=404,L]
+
+# Refuse known AI-training, assistant and SEO crawler user agents with
+# a 403: their robots.txt compliance is not a given.
+RewriteCond %{HTTP_USER_AGENT} (GPTBot|ChatGPT|OAI-SearchBot|ClaudeBot|Claude-User|Claude-Web|anthropic-ai|PerplexityBot|Perplexity-User|Google-Extended|GoogleOther|Google-CloudVertexBot|Applebot-Extended|Amazonbot|Bytespider|CCBot|cohere-ai|DuckAssistBot|Meta-ExternalAgent|Meta-ExternalFetcher|FacebookBot|img2dataset|omgili|Omgilibot|Pebot|PetalBot|Timpibot|YouBot|Diffbot|AhrefsBot|AhrefsSiteAudit|SemrushBot|MJ12bot|DotBot|DataForSeoBot|SerpstatBot) [NC]
+RewriteRule .* - [F,L]
+
+# Tell every remaining bot that reads a header instead of robots.txt
+<IfModule mod_headers.c>
+	Header always set X-Robots-Tag "noindex, nofollow, noarchive, nosnippet, noimageindex, notranslate, noai, noimageai"
+	Header always set TDM-Reservation "1"
+</IfModule>
+# --- End keep off the web ---------------------------------------------
+
+# Rewrite all requests to the handler.php file
+RewriteCond %{REQUEST_URI} !^/handler.php
+RewriteRule ^(.*)?$ /handler.php [L,NS]
+
+# Force everything to be handled as UTF-8
+AddDefaultcharset UTF-8

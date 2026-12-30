@@ -1,0 +1,307 @@
+{% extends '_default/layout.base.twig' %}
+{% import '_default/macro.tabler.twig' as tabler %}
+
+{% block title %}{{ 'Proposal #%id%'|trans|replace({'%id%': proposal.id}) }} · {{ 'Topo index admin'|trans }}{% endblock %}
+{% block header_title %}{{ 'Proposal review'|trans }}{% endblock %}
+{% block header_breadcrumb %}
+	<li class="breadcrumb-item"><a href="/proposed">{{ 'Proposed changes'|trans }}</a></li>
+	<li class="breadcrumb-item active" aria-current="page">#{{ proposal.id }}</li>
+{% endblock %}
+
+{% block content %}
+	{% include '_proposed_result.twig' %}
+
+	<div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+		<div class="d-flex flex-wrap align-items-center gap-2">
+			<a href="{{ back }}" class="btn btn-outline-secondary">{{ tabler.icon('arrow-left', 'me-1') }}{{ 'Back to queue'|trans }}</a>
+			{% if proposal.type == 'topo_upload' %}
+				<span class="badge badge-lantern">{{ 'Topo upload'|trans }}</span>
+			{% else %}
+				<span class="badge badge-sky">{{ 'Cave edit'|trans }}</span>
+			{% endif %}
+			{% if proposal.status == 'pending' %}
+				<span class="badge badge-amber">{{ 'Pending'|trans }}</span>
+			{% elseif proposal.status == 'approved' %}
+				<span class="badge badge-cave">{{ 'Approved'|trans }}</span>
+			{% else %}
+				<span class="badge bg-danger-lt">{{ 'Rejected'|trans }}</span>
+			{% endif %}
+		</div>
+		{% if cave is not null %}
+			<a href="/cave?action=edit&amp;topo_cave_id={{ cave.id }}" class="btn btn-outline-secondary">{{ tabler.icon('pencil', 'me-1') }}{{ 'Open cave'|trans }}: {{ cave.name }}</a>
+		{% endif %}
+	</div>
+
+	{% if payload_error is not empty %}
+		{{ tabler.alert('danger', 'The proposal payload is unreadable.'|trans, '', true) }}
+	{% endif %}
+
+	<div class="row g-3">
+		<div class="col-12 col-lg-8">
+			<div class="card mb-3">
+				<div class="card-header">
+					<h3 class="card-title">{{ tabler.icon('file-description', 'me-1') }}{{ proposal.summary }}</h3>
+				</div>
+				<div class="card-body">
+					<p class="mb-2">
+						<span class="text-secondary">{{ 'Target cave'|trans }}:</span>
+						{% if cave is not null %}
+							<strong>{{ cave.name }}</strong>{% if cave.location is not empty %} · {{ cave.location }}{% endif %}{% if cave.country is not empty %} · {{ cave.country }}{% endif %}
+							{% if cave.validated == 1 %}<span class="badge badge-cave ms-1">{{ 'Validated'|trans }}</span>{% endif %}
+							{% if cave.archived is not null %}<span class="badge badge-amber ms-1">{{ 'Archived'|trans }}</span>{% endif %}
+						{% else %}
+							<span class="text-danger">{{ 'Cave not found'|trans }} (#{{ proposal.topo_cave_id }})</span>
+						{% endif %}
+					</p>
+					<p class="mb-2"><span class="text-secondary">{{ 'Submitted'|trans }}:</span> {{ proposal.created|date('Y-m-d H:i:s') }}</p>
+					{% if proposal.submitted_name is not empty or proposal.submitted_contact is not empty %}
+						<p class="mb-2"><span class="text-secondary">{{ 'Submitted by'|trans }}:</span>{% if proposal.submitted_name is not empty %} {{ proposal.submitted_name }}{% endif %}{% if proposal.submitted_contact is not empty %} · {{ proposal.submitted_contact }}{% endif %}</p>
+					{% endif %}
+					{% if proposal.note is not null and proposal.note is not empty %}
+						<p class="mb-0"><span class="text-secondary">{{ 'Note'|trans }}:</span><br>{{ proposal.note|nl2br }}</p>
+					{% endif %}
+				</div>
+			</div>
+
+			{% if proposal.type == 'topo_upload' %}
+				<div class="card mb-3">
+					<div class="card-header">
+						<h3 class="card-title">{{ tabler.icon('upload', 'me-1') }}{{ 'Proposed upload'|trans }}</h3>
+					</div>
+					<div class="card-body">
+						<dl class="row mb-3">
+							<dt class="col-sm-3">{{ 'Filename'|trans }}</dt><dd class="col-sm-9">{{ proposal.original_filename }}</dd>
+							<dt class="col-sm-3">{{ 'File'|trans }}</dt><dd class="col-sm-9">{{ proposal.size_bytes|number_format(0, ',', ' ') }} bytes · {{ proposal.mime_type }}</dd>
+							<dt class="col-sm-3">SHA-256</dt><dd class="col-sm-9"><code class="text-break">{{ proposal.sha256 }}</code></dd>
+							<dt class="col-sm-3">{{ 'Label'|trans }}</dt><dd class="col-sm-9">{{ payload.label|default('—') }}</dd>
+							<dt class="col-sm-3">{{ 'Source'|trans }}</dt><dd class="col-sm-9">{{ payload.source|default('—') }}</dd>
+							<dt class="col-sm-3">{{ 'Year'|trans }}</dt><dd class="col-sm-9">{{ payload.year|default('—') }}</dd>
+							<dt class="col-sm-3">{{ 'Favorite topo'|trans }}</dt><dd class="col-sm-9">{{ (payload.favorite|default(false)) ? 'Yes'|trans : 'No'|trans }}</dd>
+							<dt class="col-sm-3">{{ 'Destination folder'|trans }}</dt>
+							<dd class="col-sm-9">
+								{% if proposal.is_pending() and duplicate_file is null and staged_exists and destination_options is not empty %}
+									<select id="proposal-destination" name="destination_folder" form="proposal-approve-form" class="form-select form-select-sm">
+										{% for option in destination_options %}
+											<option value="{{ option.folder_relative }}" {% if option.folder_relative == destination_selected %}selected{% endif %}>{{ option.folder_relative }}{% if option.is_suggested %} ({{ 'Suggested'|trans }}){% endif %}</option>
+										{% endfor %}
+									</select>
+								{% else %}
+									<code>{{ destination_selected is empty ? 'Auto-generated folder'|trans : destination_selected }}</code>
+								{% endif %}
+							</dd>
+						</dl>
+
+						{% if staged_exists %}
+							{% if staged_viewable %}
+								<div class="mb-3">
+									{% if proposal.mime_type starts with 'image/' %}
+										<img src="/proposed?action=file&amp;proposal_id={{ proposal.id }}" alt="{{ proposal.original_filename }}" class="img-fluid border rounded">
+									{% else %}
+										<iframe src="/proposed?action=file&amp;proposal_id={{ proposal.id }}" class="w-100 border rounded" style="height: 520px;" title="{{ proposal.original_filename }}"></iframe>
+									{% endif %}
+								</div>
+							{% endif %}
+							<a href="/proposed?action=file&amp;proposal_id={{ proposal.id }}&amp;download=1" class="btn btn-outline-secondary" data-no-loader>{{ tabler.icon('download', 'me-1') }}{{ 'Download staged file'|trans }}</a>
+						{% else %}
+							{{ tabler.alert('warning', 'The staged upload file is missing. This proposal cannot be approved until the file is restored.'|trans, '', false) }}
+						{% endif %}
+					</div>
+				</div>
+
+				{% if duplicate_file is not null and proposal.is_pending() %}
+					{{ tabler.alert('warning', 'Duplicate content is already linked to this cave as “%name%” (#%id%).'|trans|replace({'%name%': duplicate_file.filename, '%id%': duplicate_file.id}), 'Approving will not upload another copy. Link the existing file instead, or reject this proposal.'|trans) }}
+				{% endif %}
+			{% endif %}
+
+			{% if proposal.type == 'cave_edit' %}
+				<div class="card mb-3">
+					<div class="card-header">
+						<h3 class="card-title">{{ tabler.icon('file-pencil', 'me-1') }}{{ 'Proposed changes'|trans }}</h3>
+					</div>
+					{% if changes is empty %}
+						<div class="card-body text-secondary">{{ 'No changes in this proposal.'|trans }}</div>
+					{% else %}
+						<div class="table-responsive">
+							<table class="table card-table table-vcenter table-compact mb-0">
+								<thead>
+									<tr>
+										<th>{{ 'Field'|trans }}</th>
+										<th>{{ 'Current value'|trans }}</th>
+										<th>{{ 'Proposed value'|trans }}</th>
+									</tr>
+								</thead>
+								<tbody>
+									{% for field, change in changes %}
+										<tr>
+											<td class="fw-semibold">{{ field_labels[field] ?? field }}</td>
+											<td>
+												{% if change.is_html|default(false) %}
+													<div class="cave-prose small">{{ change.old_html is empty ? '—' : change.old_html|raw }}</div>
+												{% else %}
+													<pre class="mb-0 text-wrap text-break proposed-diff-old">{{ change.old is null or change.old is empty ? '—' : change.old }}</pre>
+												{% endif %}
+												{% if conflicts[field] is defined %}
+													<div class="small text-danger mt-1">
+														{{ 'Changed since submission to:'|trans }}
+														{% if conflicts[field].current_html is defined %}
+															<div class="cave-prose small">{{ conflicts[field].current_html is empty ? '—' : conflicts[field].current_html|raw }}</div>
+														{% else %}
+															{{ conflicts[field].current is null or conflicts[field].current is empty ? '—' : conflicts[field].current }}
+														{% endif %}
+													</div>
+												{% endif %}
+											</td>
+											<td>
+												{% if change.is_html|default(false) %}
+													<div class="cave-prose small">{{ change.new_html is empty ? '—' : change.new_html|raw }}</div>
+												{% else %}
+													<pre class="mb-0 text-wrap text-break proposed-diff-new">{{ change.new is null or change.new is empty ? '—' : change.new }}</pre>
+												{% endif %}
+												{% if field_informational[field]|default(false) %}
+													<div class="small text-secondary mt-1">{{ 'Informational only; not applied on approval.'|trans }}</div>
+												{% endif %}
+											</td>
+										</tr>
+									{% endfor %}
+								</tbody>
+							</table>
+						</div>
+					{% endif %}
+				</div>
+
+				{% if conflicts is not empty and proposal.is_pending() %}
+					{{ tabler.alert('warning', 'The cave changed since this proposal was submitted.'|trans, 'Review the conflicting fields above. Confirming the conflict applies the proposed values over the newer live values.'|trans) }}
+				{% endif %}
+
+				{% if proposal.is_pending() and has_applicable_changes %}
+					<div class="card mb-3">
+						<div class="card-header">
+							<h3 class="card-title">{{ tabler.icon('edit', 'me-1') }}{{ 'Adjust proposed values before approving'|trans }}</h3>
+						</div>
+						<div class="card-body">
+							<form method="post" action="/proposed?action=update_payload" id="proposal-adjust-form">
+								<input type="hidden" name="proposal_id" value="{{ proposal.id }}">
+								<input type="hidden" name="return_to" value="{{ current_uri }}">
+								{% for field, change in changes %}
+									{% if field_informational[field]|default(false) == false %}
+										<div class="mb-3">
+											<label class="form-label" for="proposal-new-{{ field }}">{{ field_labels[field] ?? field }}</label>
+											{% if field_types[field]|default('text') == 'description' %}
+												<textarea id="proposal-new-{{ field }}" name="new_fields[{{ field }}]" class="form-control rte-editor" rows="4">{{ change.new }}</textarea>
+											{% else %}
+												<input type="text" id="proposal-new-{{ field }}" name="new_fields[{{ field }}]" class="form-control" value="{{ change.new }}">
+											{% endif %}
+										</div>
+									{% endif %}
+								{% endfor %}
+								<button type="submit" class="btn btn-outline-secondary">{{ tabler.icon('device-floppy', 'me-1') }}{{ 'Save proposed values'|trans }}</button>
+							</form>
+						</div>
+					</div>
+				{% endif %}
+			{% endif %}
+		</div>
+
+		<div class="col-12 col-lg-4">
+			<div class="card mb-3">
+				<div class="card-header">
+					<h3 class="card-title">{{ tabler.icon('gavel', 'me-1') }}{{ 'Decision'|trans }}</h3>
+				</div>
+				<div class="card-body">
+					{% if proposal.is_pending() %}
+						{% if proposal.type == 'topo_upload' and duplicate_file is not null %}
+							<form method="post" action="/proposed?action=link_existing" class="mb-3">
+								<input type="hidden" name="proposal_id" value="{{ proposal.id }}">
+								<input type="hidden" name="return_to" value="/proposed?action=detail&amp;proposal_id={{ proposal.id }}&amp;back={{ back|url_encode }}">
+								<button type="submit" class="btn btn-primary w-100">{{ tabler.icon('link', 'me-1') }}{{ 'Link existing file instead'|trans }}</button>
+							</form>
+						{% elseif proposal.type == 'topo_upload' and staged_exists %}
+							<form id="proposal-approve-form" method="post" action="/proposed?action=approve" class="mb-3">
+								<input type="hidden" name="proposal_id" value="{{ proposal.id }}">
+								<input type="hidden" name="return_to" value="{{ current_uri }}">
+								<button type="submit" class="btn btn-primary w-100">{{ tabler.icon('check', 'me-1') }}{{ 'Approve and upload to NAS'|trans }}</button>
+							</form>
+						{% elseif proposal.type == 'cave_edit' %}
+							<form method="post" action="/proposed?action=approve" class="mb-3">
+								<input type="hidden" name="proposal_id" value="{{ proposal.id }}">
+								<input type="hidden" name="return_to" value="{{ current_uri }}">
+								{% if conflicts is not empty %}
+									<div class="form-check mb-2">
+										<input type="checkbox" id="confirm-conflict" name="confirm_conflict" value="1" class="form-check-input" required>
+										<label class="form-check-label" for="confirm-conflict">{{ 'I reviewed the conflict and want to apply the proposed values.'|trans }}</label>
+									</div>
+								{% endif %}
+								<button type="submit" class="btn btn-primary w-100">{{ tabler.icon('check', 'me-1') }}{{ 'Approve and apply changes'|trans }}</button>
+							</form>
+						{% endif %}
+
+						<form method="post" action="/proposed?action=reject">
+							<input type="hidden" name="proposal_id" value="{{ proposal.id }}">
+							<input type="hidden" name="return_to" value="{{ current_uri }}">
+							<div class="mb-2">
+								<label class="form-label" for="decision-note">{{ 'Reason (optional)'|trans }}</label>
+								<textarea id="decision-note" name="decision_note" class="form-control" rows="2"></textarea>
+							</div>
+							<button type="submit" class="btn btn-outline-danger w-100">{{ tabler.icon('x', 'me-1') }}{{ 'Reject proposal'|trans }}</button>
+						</form>
+					{% else %}
+						<p class="mb-1"><span class="text-secondary">{{ 'Reviewed'|trans }}:</span> {{ proposal.reviewed_at }}</p>
+						{% set reviewer = proposal.get_reviewer() %}
+						{% if reviewer is not null %}<p class="mb-1"><span class="text-secondary">{{ 'Reviewer'|trans }}:</span> {{ reviewer.email }}</p>{% endif %}
+						{% if proposal.decision_note is not null and proposal.decision_note is not empty %}
+							<p class="mb-1"><span class="text-secondary">{{ 'Decision note'|trans }}:</span><br>{{ proposal.decision_note|nl2br }}</p>
+						{% endif %}
+						{% if proposal.resulting_topo_file_id is not null %}
+							<p class="mb-0"><span class="text-secondary">{{ 'Resulting file'|trans }}:</span> #{{ proposal.resulting_topo_file_id }}</p>
+						{% endif %}
+					{% endif %}
+				</div>
+			</div>
+
+			{% if proposal.type == 'topo_upload' and proposal.resulting_topo_file_id is not null %}
+				<div class="card">
+					<div class="card-header">
+						<h3 class="card-title">{{ tabler.icon('file-check', 'me-1') }}{{ 'Resulting file'|trans }}</h3>
+					</div>
+					<div class="card-body">
+						<p class="mb-0">{{ 'Published as file #%id%.'|trans|replace({'%id%': proposal.resulting_topo_file_id}) }}</p>
+					</div>
+				</div>
+			{% endif %}
+		</div>
+	</div>
+{% endblock %}
+
+{% block footer_js %}
+	<script src="/tabler--core/dist/libs/hugerte/hugerte.min.js"></script>
+	<script>
+		(function () {
+			'use strict';
+			if (typeof hugerte === 'undefined') {
+				return;
+			}
+			var editors = [];
+			hugerte.init({
+				selector: '#proposal-adjust-form .rte-editor',
+				license_key: 'gpl',
+				height: 260,
+				menubar: false,
+				branding: false,
+				promotion: false,
+				plugins: 'lists link code table',
+				toolbar: 'undo redo | blocks | bold italic underline | bullist numlist | link | code',
+				setup: function (editor) {
+					editors.push(editor);
+				}
+			});
+			var form = document.getElementById('proposal-adjust-form');
+			if (form) {
+				form.addEventListener('submit', function () {
+					editors.forEach(function (editor) {
+						editor.save();
+					});
+				});
+			}
+		})();
+	</script>
+{% endblock %}

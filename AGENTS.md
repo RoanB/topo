@@ -1,5 +1,78 @@
 # AGENTS.md
 
+## Project: Topo / grotto index (`topo.buysse.io`)
+
+Concrete implementation of this spec is in this repository. Keep these
+project-specific facts aligned with any change:
+
+- Two applications only: `app/admin` (`/admin`, admin user login) and
+  `app/front` (`/`, shared front password `front_password_hash`). No API/IIIF.
+  The only front routes reachable without the shared password are `/login`
+  and `/share?uuid=...` (including its `?action=file` stream).
+- Public front queries only `archived IS NULL AND validated = 1`; unvalidated
+  caves live on `/admin/unvalidated` (triage). Do not add a front toggle.
+- Trilingual UI (EN/NL/FR), no `language` table: `lib/base/Language.php`
+  registers en/nl/fr in memory; `po/{nl,fr}/{front,admin}.po` hold the UI
+  translations loaded through Skeleton's Po storage configured in
+  `Bootstrap::boot()`. `?language=` / session drives both UI chrome and the
+  content-language fallback. JavaScript strings are passed through
+  `\Translations::javascript_map()` (layout `window.topo_i18n`, helper
+  `topo_t()`). `Identity_Translator_Storage` is legacy and unused.
+- Data lives in 8 `topo_*` tables plus `user` and an imported ISO `country`
+  table used by the admin country selector; binaries stay on the NAS.
+  Components in `lib/component/Topo/` read/write the NAS; uploaded files use
+  `Topo_Upload_Path`, `Topo_Upload`, `source = 'upload'` and
+  `Topo_Scanner::index_file()`.
+- Commands: `php util/bin/skeleton migrate:up|migrate:status`,
+  `php util/bin/front-password <password> [description]`,
+  `php util/bin/user <email> <password> [admin]`,
+  `php util/bin/topo_copy_from_tools.php [--execute]`,
+  `php util/bin/topos_scan.php [--quiet]`,
+  `php util/bin/topos_upload.php --cave=<id> --file=<path> [--execute]`,
+  `php util/bin/topos_import.php [--execute]`,
+  `php util/bin/topos_dedupe_caves.php|topos_detach_foreign_links.php|topos_unlink_duplicates.php|topos_autolink_traversee.php [--execute]`,
+  `php util/bin/topos_proposals.php [--status=pending] [--sweep] [--execute]`,
+  `php lib/external/packages/bin/phpunit`,
+  `php util/bin/lint-templates` (scans both apps),
+  `php util/bin/patch-vendor-migrations.php` (Composer post-install patch
+  for the skeleton-file migration on MySQL 8).
+- Run DB commands on the shared host (ProxySQL blocks `topo` externally).
+  The DB password in `config/environment.php` must not contain `#`, `?`, `/`.
+- Theme: bright modern flat UI with warm ochre/sky accents, local Inter font and
+  the generated cave logo/favicon set; light mode default (`topo-theme`
+  localStorage, `data-bs-theme`, `themechange`), dark mode fully supported. Admin
+  and front share `base.css`; front dashboard is `/`, menu links `/cave` and
+  `/map/full` only.
+  Every `<select>` is enhanced by Select2 bootstrap-5 through `base.js`
+  (`data-ajax`, `data-keep-params`, `data-no-submit`, `data-tags` supported).
+- Map: self-hosted OpenFreeMap Bright/Dark styles (`map-style.js`) + Mapterhorn
+  `raster-dem` hillshade + `maplibre-contour` contours + optional 3D terrain,
+  with OpenTopoMap/OSM raster fallback; caves load for the current map view
+  bounds with the active filters (no radius filter); all endpoints validated-only.
+- Filters use the sgraffitobelgium-style collapsible sidebar (`advanced_search`
+  session flag) and free-text cave/commune search has autocomplete while still
+  accepting arbitrary typed text. Cave form descriptions and rigging use
+  exclusive EN/FR/NL selectors; both apps also have footer language links
+  (EN/NL/FR, `?language=`) stored in `content_language` and the active
+  `\Language`, driving both the UI chrome and the description/rigging language
+  on front detail, share and map detail pages and the default field language
+  in the admin cave form. UI translations live in `po/` (missing keys fall back
+  to the English source).
+- Map filters apply only when the Filter button is pressed (no auto-filter on
+  input changes); Filter and Reset fit the map to all matching caves via
+  `/map/caves?all=1`, while panning/zooming and the initial load still use the
+  current viewport. Rigging is not a map filter. `/map/caves` is lightweight
+  (no descriptions); `/map/cave` fetches the sanitized description when a
+  detail drawer or popup opens.
+- Admin Settings tab (`/settings`, last menu item) manages multiple hashed front passwords (`front_password` table) with descriptions; any active password opens the front login, and the last active password cannot be deleted. Successful logins update `last_used_at` and append a `front_password_log` row (matched password, time, IP, user agent), shown in the Settings recent logins table.
+- Front users submit proposed changes (new topo upload or cave edit, including rigging and entrance coordinates via the interactive map) from the cave detail and share pages; proposals are staged locally under `store/proposals` and reviewed in admin `/proposed` under Review. Nothing reaches the NAS or the live cave before approval (`spec/spec-process-proposed-changes.md`). Share submissions work without the front password, authorized by the validated cave uuid and rate-limited per session/IP. Topo-upload destination folders are selected by the admin on the proposal review page at approval, never by the front submitter. Proposed rigging is informational only in review and never applied on approval.
+- Public cave list shows 100 rows per page. Modals/dropdowns use the single
+  Bootstrap bundle (no Tabler JS duplicate); share links open in a new tab.
+- Anti-indexing: `.htaccess`, `robots.txt`, `.well-known/ai.{txt,json}`,
+  `\Robots::deny()` and the robots meta tag in all layouts. JSON/file streams
+  echo and `exit`.
+
+
 Guidance for AI coding agents working in a Tigron Skeleton project. This
 complements `README.md` (which is for humans): it is the machine-readable
 onboarding covering setup, commands, conventions, reusable feature patterns,

@@ -1,0 +1,17 @@
+{#
+	Language switcher for grouped multilingual text fields, adapted from
+	sgraffitobelgium. Elements carry data-language-group="<group>" and
+	data-language="<short>"; only the active language is visible while every
+	field stays in the form and is submitted.
+#}
+<div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+	<div>
+		<div class="form-label mb-1">{{ 'Language'|trans }}</div>
+		<div class="language-switch" role="group" data-language-switch="{{ group }}">
+			<button type="button" class="btn btn-sm {% if current_language == 'en' %}btn-primary active{% else %}btn-outline-secondary{% endif %}" data-language="en">EN</button>
+			<button type="button" class="btn btn-sm {% if current_language == 'fr' %}btn-primary active{% else %}btn-outline-secondary{% endif %}" data-language="fr">FR</button>
+			<button type="button" class="btn btn-sm {% if current_language == 'nl' %}btn-primary active{% else %}btn-outline-secondary{% endif %}" data-language="nl">NL</button>
+		</div>
+		<div class="form-hint mt-1">{{ 'One language is shown at a time. All languages are saved together.'|trans }}</div>
+	</div>
+</div>

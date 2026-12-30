@@ -1,0 +1,165 @@
+{% extends '_default/layout.base.twig' %}
+{% import '_default/macro.tabler.twig' as tabler %}
+
+{% block title %}{{ 'Proposed changes'|trans }} · {{ 'Topo index admin'|trans }}{% endblock %}
+{% block header_title %}{{ 'Proposed changes'|trans }}{% endblock %}
+{% block header_breadcrumb %}<li class="breadcrumb-item active" aria-current="page">{{ 'Proposed'|trans }}</li>{% endblock %}
+
+{% block content %}
+	{% include '_proposed_result.twig' %}
+
+	<div class="row g-3">
+		<aside class="col-12 col-lg-3{% if advanced_search != 'true' %} d-none{% endif %}" id="filter-card">
+			<div class="filter-sidebar">
+				<div class="card">
+					<div class="card-header d-flex align-items-center justify-content-between gap-2">
+						<h3 class="card-title mb-0">{{ tabler.icon('adjustments-horizontal', 'me-1') }}{{ 'Filters'|trans }}</h3>
+						<button type="button" class="btn btn-sm btn-outline-secondary btn-icon" data-advanced-toggle aria-expanded="{{ advanced_search == 'true' ? 'true' : 'false' }}" title="{{ 'Hide filters'|trans }}"><i class="ti ti-chevron-left"></i></button>
+					</div>
+					<form method="get" action="/proposed">
+						<div class="card-body">
+							<div class="mb-3">
+								<label class="form-label" for="proposed-status">{{ 'Status'|trans }}</label>
+								<select id="proposed-status" name="status" class="form-select">
+									<option value="pending" {% if filters.status == 'pending' %}selected{% endif %}>{{ 'Pending'|trans }}</option>
+									<option value="approved" {% if filters.status == 'approved' %}selected{% endif %}>{{ 'Approved'|trans }}</option>
+									<option value="rejected" {% if filters.status == 'rejected' %}selected{% endif %}>{{ 'Rejected'|trans }}</option>
+									<option value="all" {% if filters.status == 'all' %}selected{% endif %}>{{ 'All'|trans }}</option>
+								</select>
+							</div>
+							<div class="mb-3">
+								<label class="form-label" for="proposed-type">{{ 'Type'|trans }}</label>
+								<select id="proposed-type" name="type" class="form-select">
+									<option value="">{{ 'All types'|trans }}</option>
+									<option value="topo_upload" {% if filters.type == 'topo_upload' %}selected{% endif %}>{{ 'Topo upload'|trans }}</option>
+									<option value="cave_edit" {% if filters.type == 'cave_edit' %}selected{% endif %}>{{ 'Cave edit'|trans }}</option>
+								</select>
+							</div>
+							<div class="mb-3">
+								<label class="form-label" for="proposed-q">{{ 'Cave or submitter'|trans }}</label>
+								<input type="text" id="proposed-q" name="q" class="form-control" value="{{ filters.q }}" placeholder="{{ 'Free text'|trans }}">
+							</div>
+							<div class="mb-3">
+								<label class="form-label" for="proposed-from">{{ 'From'|trans }}</label>
+								<input type="date" id="proposed-from" name="from" class="form-control" value="{{ filters.from }}">
+							</div>
+							<div class="mb-3">
+								<label class="form-label" for="proposed-to">{{ 'To'|trans }}</label>
+								<input type="date" id="proposed-to" name="to" class="form-control" value="{{ filters.to }}">
+							</div>
+							<div class="filter-actions">
+								<button type="submit" class="btn btn-primary">{{ tabler.icon('filter', 'me-1') }}{{ 'Apply filters'|trans }}</button>
+								<a href="/proposed" class="btn btn-outline-secondary">{{ 'Reset'|trans }}</a>
+							</div>
+						</div>
+					</form>
+				</div>
+			</div>
+		</aside>
+
+		<div class="{% if advanced_search == 'true' %}col-12 col-lg-9{% else %}col-12{% endif %}" id="result-card">
+			<div class="card">
+				<div class="card-header flex-wrap gap-2">
+					<div class="d-flex align-items-center gap-2 flex-wrap">
+						<div id="small-search" class="d-flex align-items-center gap-2 flex-wrap{% if advanced_search == 'true' %} d-none{% endif %}">
+							<button type="button" class="btn btn-sm btn-primary btn-icon" data-advanced-toggle aria-expanded="false" title="{{ 'Show filters'|trans }}">{{ tabler.icon('adjustments-horizontal') }}</button>
+							<form method="get" action="/proposed" class="quick-search d-flex align-items-center gap-1">
+								<input type="hidden" name="status" value="{{ filters.status }}">
+								<input type="hidden" name="type" value="{{ filters.type }}">
+								<input type="hidden" name="from" value="{{ filters.from }}">
+								<input type="hidden" name="to" value="{{ filters.to }}">
+								<input type="text" name="q" class="form-control form-control-sm" value="{{ filters.q }}" placeholder="{{ 'Cave or submitter'|trans }}">
+								<button type="submit" class="btn btn-sm btn-outline-secondary btn-icon" title="{{ 'Search'|trans }}">{{ tabler.icon('search') }}</button>
+							</form>
+						</div>
+						<h3 class="card-title mb-0">{{ tabler.icon('inbox', 'me-1') }}{{ 'Work queue'|trans }} <span class="text-secondary fw-normal fs-6 ms-1">{{ (pager.item_count == 1 ? '%count% proposal' : '%count% proposals')|trans|replace({'%count%': pager.item_count}) }}</span></h3>
+					</div>
+				</div>
+				{% if pager.items|length > 0 %}
+					<div class="table-responsive">
+						<table class="table card-table table-vcenter table-hover table-compact">
+							<thead>
+								<tr>
+									<th>{{ header_created|raw }}</th>
+									<th>{{ header_type|raw }}</th>
+									<th>{{ 'Cave'|trans }}</th>
+									<th>{{ 'Summary'|trans }}</th>
+									<th>{{ 'Submitter'|trans }}</th>
+									<th>{{ header_status|raw }}</th>
+									<th class="text-end">{{ 'Actions'|trans }}</th>
+								</tr>
+							</thead>
+							<tbody>
+								{% for proposal in pager.items %}
+									{% set proposal_cave = proposal.get_cave() %}
+									<tr>
+										<td class="text-secondary cell-nowrap"><small>{{ proposal.created|date('Y-m-d H:i') }}</small></td>
+										<td class="cell-nowrap">
+											{% if proposal.type == 'topo_upload' %}
+												<span class="badge badge-lantern">{{ 'Topo upload'|trans }}</span>
+											{% else %}
+												<span class="badge badge-sky">{{ 'Cave edit'|trans }}</span>
+											{% endif %}
+										</td>
+										<td>
+											{% if proposal_cave is not null %}
+												<a href="/cave?action=edit&amp;topo_cave_id={{ proposal_cave.id }}" class="fw-semibold">{{ proposal_cave.name }}</a>
+												<div class="small text-secondary">{{ proposal_cave.location }}</div>
+											{% else %}
+												<span class="text-secondary">#{{ proposal.topo_cave_id }}</span>
+											{% endif %}
+										</td>
+										<td>
+											<div class="fw-medium">{{ proposal.summary }}</div>
+											{% if proposal.original_filename is not null and proposal.original_filename is not empty %}
+												<small class="text-secondary">{{ proposal.size_bytes|number_format(0, ',', ' ') }} bytes · {{ proposal.mime_type }}</small>
+											{% endif %}
+										</td>
+										<td class="text-secondary">
+											{% if proposal.submitted_name is not empty %}{{ proposal.submitted_name }}{% else %}—{% endif %}
+											{% if proposal.submitted_contact is not empty %}<div class="small">{{ proposal.submitted_contact }}</div>{% endif %}
+										</td>
+										<td class="cell-nowrap">
+											{% if proposal.status == 'pending' %}
+												<span class="badge badge-amber">{{ 'Pending'|trans }}</span>
+											{% elseif proposal.status == 'approved' %}
+												<span class="badge badge-cave">{{ 'Approved'|trans }}</span>
+											{% else %}
+												<span class="badge bg-danger-lt">{{ 'Rejected'|trans }}</span>
+											{% endif %}
+										</td>
+										<td class="text-end cell-nowrap">
+											<div class="d-inline-flex align-items-center gap-1 justify-content-end">
+												{% if proposal.is_pending() %}
+													<form method="post" action="/proposed?action=approve" class="d-inline">
+														<input type="hidden" name="proposal_id" value="{{ proposal.id }}">
+														<input type="hidden" name="return_to" value="{{ current_uri }}">
+														<button type="submit" class="btn btn-sm btn-primary" title="{{ 'Approve'|trans }}"><i class="ti ti-check"></i> {{ 'Approve'|trans }}</button>
+													</form>
+													<form method="post" action="/proposed?action=reject" class="d-inline">
+														<input type="hidden" name="proposal_id" value="{{ proposal.id }}">
+														<input type="hidden" name="return_to" value="{{ current_uri }}">
+														<button type="submit" class="btn btn-sm btn-outline-danger" title="{{ 'Reject'|trans }}"><i class="ti ti-x"></i></button>
+													</form>
+												{% endif %}
+												<a href="/proposed?action=detail&amp;proposal_id={{ proposal.id }}&amp;back={{ current_uri|url_encode }}" class="btn btn-sm btn-outline-secondary btn-icon" title="{{ 'Review'|trans }}">{{ tabler.icon('eye') }}</a>
+											</div>
+										</td>
+									</tr>
+								{% endfor %}
+							</tbody>
+						</table>
+					</div>
+				{% else %}
+					<div class="card-body text-secondary">{{ 'No proposed changes match these filters.'|trans }}</div>
+				{% endif %}
+				<div class="card-footer d-flex align-items-center">
+					<p class="m-0 text-secondary">{{ (pager.item_count == 1 ? '%count% result' : '%count% results')|trans|replace({'%count%': pager.item_count}) }}</p>
+					{% if pager.items|length > 0 %}
+						<div class="ms-auto">{{ pager.links|raw }}</div>
+					{% endif %}
+				</div>
+			</div>
+		</div>
+	</div>
+{% endblock %}

@@ -1,0 +1,144 @@
+{% import "_default/macro.tabler.twig" as tabler %}
+{% set module_path = env.module is defined ? env.module.get_module_path() : '' %}
+<!DOCTYPE html>
+<html lang="{{ current_language }}">
+<head>
+	<title>{% block title %}{{ 'Topo index'|trans }}{% endblock %}</title>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, notranslate, noai, noimageai">
+	<script>
+		(function () {
+			var preference = 'light';
+			try {
+				var saved = localStorage.getItem('topo-theme');
+				if (saved === 'light' || saved === 'dark' || saved === 'auto') {
+					preference = saved;
+				}
+			} catch (error) {
+				// Storage can be disabled; light remains the default.
+			}
+			var dark = preference === 'dark' || (preference === 'auto' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+			var root = document.documentElement;
+			root.setAttribute('data-theme', dark ? 'dark' : 'light');
+			root.setAttribute('data-theme-preference', preference);
+			root.setAttribute('data-bs-theme', dark ? 'dark' : 'light');
+		})();
+	</script>
+	<meta name="theme-color" content="#b45309">
+	<meta name="csrf-token" content="{{ csrf_token }}" />
+
+	<link rel="icon" href="/favicon.ico" sizes="any" type="image/x-icon"/>
+	<link rel="icon" href="/favicon-32x32.png" sizes="32x32" type="image/png"/>
+	<link rel="icon" href="/favicon-16x16.png" sizes="16x16" type="image/png"/>
+	<link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
+
+	<link rel="stylesheet" href="/tabler--core/dist/css/tabler.min.css" />
+	<link rel="stylesheet" href="/tabler--core/dist/css/tabler-vendors.min.css" />
+	<link rel="stylesheet" href="/tabler-icons.min.css"/>
+	<link rel="stylesheet" href="/select2/dist/css/select2.min.css" />
+	<link rel="stylesheet" href="/select2-bootstrap-5-theme/dist/select2-bootstrap-5-theme.min.css" />
+	<link rel="stylesheet" href="/base.css?v=20261231v" />
+	{% block header_css %}{% endblock header_css %}
+
+	<script src="/jquery/dist/jquery.min.js"></script>
+	<script src="/select2/dist/js/select2.full.min.js"></script>
+	<script>window.base_uri = '{{ base_uri }}';window.topo_i18n = {{ js_translations|json_encode|raw }};</script>
+	<script src="/base.js?v=20261231o"></script>
+</head>
+<body class="{% block body_class %}{% endblock %}">
+	<div id="page-loader" class="page-loader" hidden></div>
+
+	<div class="page">
+		<header class="navbar navbar-expand-lg d-print-none">
+			<div class="container-xl">
+				<button class="navbar-toggler collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#navbar-menu" aria-controls="navbar-menu" aria-expanded="false" aria-label="{{ 'Toggle navigation'|trans }}">
+					<span class="navbar-toggler-icon"></span>
+				</button>
+				<div class="navbar-brand d-flex align-items-center pe-0 me-lg-2">
+					<a href="/" class="topo-brand">
+						<img src="/cave-logo-dark.png" alt="" class="brand-logo logo-for-light">
+						<img src="/cave-logo-light.png" alt="" class="brand-logo logo-for-dark">
+						<span class="brand-text">
+							<span class="brand-title">Topo index</span>
+							<span class="brand-sub">{{ 'Cave survey archive'|trans }}</span>
+						</span>
+					</a>
+				</div>
+				<div id="navbar-menu" class="collapse navbar-collapse">
+					{% if front_authenticated is defined and front_authenticated %}
+						<ul class="navbar-nav me-auto">
+							<li class="nav-item">
+								<a class="nav-link{% if module_path == '/index' %} active{% endif %}" href="/">
+									<span class="nav-link-title">{{ tabler.icon('layout-dashboard') }}{{ 'Dashboard'|trans }}</span>
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link{% if module_path starts with '/cave' or module_path starts with '/share' %} active{% endif %}" href="/cave">
+									<span class="nav-link-title"><span class="cave-icon" aria-hidden="true"></span>{{ 'Caves'|trans }}</span>
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link{% if module_path starts with '/map' %} active{% endif %}" href="/map/full">
+									<span class="nav-link-title">{{ tabler.icon('map-2') }}{{ 'Full map'|trans }}</span>
+								</a>
+							</li>
+						</ul>
+						<div class="nav-right ms-lg-3 mt-2 mt-lg-0">
+							<a class="logout-button" href="/login?action=logout" title="{{ 'Log out'|trans }}">
+								{{ tabler.icon('logout') }}
+								<span class="d-none d-md-inline">{{ 'Log out'|trans }}</span>
+							</a>
+						</div>
+					{% else %}
+						<div class="nav-right ms-auto mt-2 mt-lg-0">
+							<a class="btn btn-sm btn-primary" href="/login">{{ 'Private index'|trans }}</a>
+						</div>
+					{% endif %}
+				</div>
+			</div>
+		</header>
+
+		<div class="page-wrapper">
+			<div class="page-body">
+				<div class="container-xl">
+					{% block content %}{% endblock %}
+				</div>
+			</div>
+		</div>
+
+		<footer class="footer d-print-none">
+			<div class="container-xl">
+				<div class="footer-left">
+					<span>Copyright © {{ 'now'|date('Y') }} Topo index</span>
+					<span class="d-none d-md-inline text-secondary">Map © <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a>, <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OSM</a>, <a href="https://mapterhorn.com" target="_blank" rel="noopener">Mapterhorn</a></span>
+				</div>
+				<div class="footer-right">
+					{% include '_default/language_links.twig' %}
+					{% include '_default/theme_switch.twig' %}
+				</div>
+			</div>
+		</footer>
+	</div>
+
+	<div class="modal fade" id="file-lightbox" tabindex="-1" aria-hidden="true">
+		<div class="modal-dialog modal-xl modal-dialog-centered">
+			<div class="modal-content">
+				<div class="modal-header">
+					<h4 class="modal-title" id="file-lightbox-title">{{ 'File'|trans }}</h4>
+					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{{ 'Close'|trans }}"></button>
+				</div>
+				<div class="modal-body" id="file-lightbox-body"></div>
+				<div class="modal-footer">
+					<span class="text-secondary small me-auto">{{ 'Use the arrow keys to move between viewable files.'|trans }}</span>
+					<a class="btn btn-outline-secondary btn-sm" id="file-lightbox-download" href="#" download>{{ 'Download'|trans }}</a>
+					<button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">{{ 'Close'|trans }}</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<script src="/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+	{% block footer_js %}{% endblock footer_js %}
+</body>
+</html>

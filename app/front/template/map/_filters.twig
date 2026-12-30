@@ -1,0 +1,103 @@
+{% import "_default/macro.tabler.twig" as tabler %}
+<div class="filter-group">
+	<label class="form-label" for="map-filter-name">{{ 'Cave'|trans }}</label>
+	<input type="text" id="map-filter-name" name="name" class="form-control" value="{{ map_filters.name }}" placeholder="{{ 'Search a cave…'|trans }}" data-autocomplete="{{ base_uri }}/map/suggest?field=name">
+</div>
+<div class="row g-2">
+	<div class="col-6">
+		<div class="filter-group">
+			<label class="form-label" for="map-filter-country">{{ 'Country'|trans }}</label>
+			<select id="map-filter-country" class="form-select">
+				<option value="">{{ 'All countries'|trans }}</option>
+				{% for country in countries %}
+					<option value="{{ country }}" {% if map_filters.country == country %}selected{% endif %}>{{ country }}</option>
+				{% endfor %}
+			</select>
+		</div>
+	</div>
+	<div class="col-6">
+		<div class="filter-group">
+			<label class="form-label" for="map-with-topos">{{ 'Topos'|trans }}</label>
+			<select id="map-with-topos" class="form-select">
+				<option value="">{{ 'All caves'|trans }}</option>
+				<option value="1" {% if map_filters.with_topos == '1' %}selected{% endif %}>{{ 'With topos only'|trans }}</option>
+			</select>
+		</div>
+	</div>
+</div>
+<div class="row g-2">
+	<div class="col-6">
+		<div class="filter-group">
+			<label class="form-label" for="map-filter-traversee">Traversée</label>
+			<select id="map-filter-traversee" class="form-select">
+				<option value="">{{ 'Any'|trans }}</option>
+				<option value="yes" {% if map_filters.traversee == 'yes' %}selected{% endif %}>{{ 'Yes'|trans }}</option>
+				<option value="no" {% if map_filters.traversee == 'no' %}selected{% endif %}>{{ 'No'|trans }}</option>
+			</select>
+		</div>
+	</div>
+</div>
+<div class="map-filter-section-title">{{ 'Measurements'|trans }}</div>
+<div class="row g-2">
+	<div class="col-6">
+		<div class="filter-group">
+			<label class="form-label" for="map-depth-min">{{ 'Depth ≥'|trans }}</label>
+			<input type="number" id="map-depth-min" class="form-control" value="{{ map_filters.depth_min }}" min="0" placeholder="m">
+		</div>
+	</div>
+	<div class="col-6">
+		<div class="filter-group">
+			<label class="form-label" for="map-depth-max">{{ 'Depth ≤'|trans }}</label>
+			<input type="number" id="map-depth-max" class="form-control" value="{{ map_filters.depth_max }}" min="0" placeholder="m">
+		</div>
+	</div>
+	<div class="col-6">
+		<div class="filter-group">
+			<label class="form-label" for="map-length-min">{{ 'Development ≥'|trans }}</label>
+			<input type="number" id="map-length-min" class="form-control" value="{{ map_filters.length_min }}" min="0" placeholder="m">
+		</div>
+	</div>
+	<div class="col-6">
+		<div class="filter-group">
+			<label class="form-label" for="map-length-max">{{ 'Development ≤'|trans }}</label>
+			<input type="number" id="map-length-max" class="form-control" value="{{ map_filters.length_max }}" min="0" placeholder="m">
+		</div>
+	</div>
+</div>
+<div class="d-grid gap-2 mb-3">
+	<button type="button" id="map-filter-apply" class="btn btn-primary btn-sm">
+		<span class="btn-spinner" aria-hidden="true"></span>
+		<span>{{ 'Filter'|trans }}</span>
+	</button>
+	<button type="button" id="map-filter-reset" class="btn btn-outline-secondary btn-sm">{{ 'Reset filters'|trans }}</button>
+</div>
+<div class="filter-group">
+	<label class="form-label" for="map-layer">{{ 'Map layer'|trans }}</label>
+	<select id="map-layer" class="form-select">
+		<option value="terrain_vector" selected>{{ 'Terrain vector'|trans }}</option>
+		<option value="topo_raster">{{ 'Topographic raster'|trans }}</option>
+		<option value="street_raster">{{ 'Street raster'|trans }}</option>
+	</select>
+</div>
+<div class="filter-group form-check mb-3">
+	<input type="checkbox" id="map-terrain-3d" class="form-check-input" checked>
+	<label class="form-check-label" for="map-terrain-3d">{{ '3D terrain'|trans }}</label>
+</div>
+<div class="d-grid gap-2 mb-3">
+	<button type="button" id="map-locate" class="btn btn-primary btn-sm">
+		<span class="btn-spinner" aria-hidden="true"></span>
+		{{ tabler.icon('current-location', 'me-1') }}
+		<span>{{ 'My position'|trans }}</span>
+	</button>
+	{% if show_full_link is not defined or show_full_link %}
+		<a href="/map/full" class="btn btn-outline-secondary btn-sm">{{ tabler.icon('map-2', 'me-1') }}{{ 'Fullscreen map'|trans }}</a>
+	{% endif %}
+</div>
+<div class="map-filter-hint small text-secondary mb-2">{{ 'Results load for the current map view; press Filter to apply the selected filters and fit the map to all matching caves.'|trans }}</div>
+<div class="map-legend">
+	<span class="map-legend-item"><span class="map-legend-swatch" style="background:#d97706;"></span>{{ 'Cave'|trans }}</span>
+	<span class="map-legend-item"><span class="map-legend-docs">3</span>{{ 'Number on badge = documents'|trans }}</span>
+	<span class="map-legend-item"><span class="map-legend-cluster">3</span>{{ 'Number in circle = caves'|trans }}</span>
+	<span class="map-legend-item"><span class="map-legend-swatch" style="background:#7c3aed;"></span>{{ 'Commune focus'|trans }}</span>
+	<span class="map-legend-item"><span class="map-legend-swatch" style="background:#0ea5e9;"></span>{{ 'My position'|trans }}</span>
+</div>

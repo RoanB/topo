@@ -1,0 +1,76 @@
+{% extends '_default/layout.base.twig' %}
+{% import '_default/macro.tabler.twig' as tabler %}
+
+{% block title %}{{ 'Full map'|trans }} · Topo index{% endblock %}
+{% block body_class %}map-full-body{% endblock %}
+
+{% block header_css %}
+	<link rel="stylesheet" href="/leaflet.css">
+	<link rel="stylesheet" href="/maplibre-gl.css">
+	<link rel="stylesheet" href="/map.css?v=20261231t">
+{% endblock %}
+
+{% block content %}
+	<div class="map-full">
+		<div class="map-full-stage">
+			<div id="topo-map" class="map-full-canvas" data-layout="full" data-language="{{ current_language }}" data-name-filter="{{ filter_name }}"></div>
+
+			<div class="map-full-topbar">
+				<div class="map-full-topbar-left">
+					<div class="map-full-heading">
+						<strong>{{ tabler.icon('map', 'me-1') }}{{ 'Map'|trans }}</strong>
+						<span class="text-secondary small d-none d-md-inline">{{ 'Cave entrances and terrain'|trans }}</span>
+					</div>
+					<button type="button" class="map-chip map-filters-toggle" id="map-filters-toggle" aria-controls="map-filters" aria-expanded="false" aria-label="{{ 'Filters'|trans }}" title="{{ 'Filters'|trans }}" hidden>
+						{{ tabler.icon('adjustments-horizontal', 'me-1') }}<span>{{ 'Filters'|trans }}</span>
+					</button>
+				</div>
+				{% include 'map/_commune_search.twig' %}
+				<div class="map-full-actions">
+					<a class="map-chip" href="/cave"><span class="cave-icon me-1" aria-hidden="true"></span><span class="d-none d-sm-inline">{{ 'Caves'|trans }}</span></a>
+					<button type="button" class="map-chip" id="map-fullscreen" aria-pressed="false">{{ tabler.icon('maximize', 'me-1') }}<span class="d-none d-sm-inline">{{ 'Fullscreen'|trans }}</span></button>
+				</div>
+			</div>
+
+			<aside class="map-full-filters is-open" id="map-filters" aria-label="{{ 'Map filters'|trans }}">
+				<div class="map-full-filters-head">
+					<h2 class="h6 mb-0">{{ tabler.icon('adjustments-horizontal', 'me-1') }}{{ 'Filters'|trans }}</h2>
+					<button type="button" class="map-panel-close" id="map-filters-close" aria-label="{{ 'Collapse filters'|trans }}" title="{{ 'Collapse filters'|trans }}"><i class="ti ti-chevron-left"></i></button>
+				</div>
+				<div class="map-full-filters-body">
+					{% include 'map/_filters.twig' with {show_full_link: false} %}
+				</div>
+			</aside>
+			<div class="map-filters-backdrop" id="map-filters-backdrop"></div>
+
+			{% include 'map/detail.twig' %}
+
+			<div class="map-full-status">
+				<div><span id="map-status" class="map-status-line">{{ 'Getting your position…'|trans }}</span></div>
+				<div><span id="map-count" class="map-status-line"></span></div>
+			</div>
+			<div class="map-full-attribution">
+				{{ 'Map ©'|trans }} <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> ·
+				<a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a> ·
+				<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> ·
+				<a href="https://mapterhorn.com" target="_blank" rel="noopener">Mapterhorn</a> ·
+				<a href="https://opentopomap.org" target="_blank" rel="noopener">OpenTopoMap</a>
+			</div>
+
+			<div class="map-full-controls">
+				<div class="map-control-group">
+					<button type="button" class="map-control" id="map-fit" aria-label="{{ 'Show all caves'|trans }}" title="{{ 'Show all caves'|trans }}">{{ tabler.icon('map-2') }}</button>
+				</div>
+			</div>
+		</div>
+	</div>
+{% endblock %}
+
+{% block footer_js %}
+	<script src="/leaflet.js"></script>
+	<script src="/maplibre-gl.js"></script>
+	<script src="/leaflet-maplibre-gl.js"></script>
+	<script src="/maplibre-contour.js"></script>
+	<script src="/map-style.js?v=20261231k"></script>
+	<script src="/map.js?v=20261231v"></script>
+{% endblock %}

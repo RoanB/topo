@@ -1,0 +1,144 @@
+{% extends '_default/layout.base.twig' %}
+{% import '_default/macro.tabler.twig' as tabler %}
+
+{% block title %}{{ 'Settings'|trans }} · {{ 'Topo index admin'|trans }}{% endblock %}
+{% block header_title %}{{ 'Settings'|trans }}{% endblock %}
+{% block header_breadcrumb %}<li class="breadcrumb-item active" aria-current="page">{{ 'Settings'|trans }}</li>{% endblock %}
+
+{% block content %}
+	{% if env.sticky_session.settings_result is defined %}
+		{% set result = env.sticky_session.settings_result %}
+		{% if result.added is defined %}
+			{{ tabler.alert('success', 'Password added.'|trans, '', true) }}
+		{% endif %}
+		{% if result.updated is defined %}
+			{{ tabler.alert('success', 'Password updated.'|trans, '', true) }}
+		{% endif %}
+		{% if result.deleted is defined %}
+			{{ tabler.alert('info', 'Password deleted.'|trans, '', true) }}
+		{% endif %}
+		{% if result.error is defined %}
+			{% if result.error == 'description_required' %}
+				{{ tabler.alert('warning', 'Description is required.'|trans, '', true) }}
+			{% elseif result.error == 'password_too_short' %}
+				{{ tabler.alert('warning', 'Password must be at least 8 characters.'|trans, '', true) }}
+			{% elseif result.error == 'last_password' %}
+				{{ tabler.alert('warning', 'At least one active front password is required.'|trans, '', true) }}
+			{% elseif result.error == 'not_found' %}
+				{{ tabler.alert('warning', 'Password not found.'|trans, '', true) }}
+			{% else %}
+				{{ tabler.alert('danger', 'The action failed: %message%'|trans|replace({'%message%': result.message|default('')}), '', true) }}
+			{% endif %}
+		{% endif %}
+	{% endif %}
+
+	<div class="row g-3">
+		<div class="col-12 col-lg-7">
+			<div class="card">
+				<div class="card-header">
+					<h3 class="card-title">{{ tabler.icon('lock', 'me-1') }}{{ 'Front interface passwords'|trans }} <span class="text-secondary fw-normal fs-6 ms-1">{{ active_count }}</span></h3>
+				</div>
+				<div class="card-body">
+					<p class="text-secondary">{{ 'These passwords give access to the private front interface. Visitors enter any active password on the login page. Share links do not require a password. Passwords are stored hashed and cannot be viewed; set a new password on an entry to replace it.'|trans }}</p>
+					{% if legacy_fallback_active %}
+						{{ tabler.alert('info', 'No database passwords yet. The legacy config password is still accepted as a fallback. Add one here to move management into Settings.'|trans, '', true) }}
+					{% elseif password_configured == false %}
+						{{ tabler.alert('warning', 'No front password is configured yet. Add one below so the front interface can be opened.'|trans, '', true) }}
+					{% endif %}
+
+					{% if passwords is not empty %}
+						<div class="list-group list-group-flush">
+							{% for password in passwords %}
+								<div class="list-group-item px-0">
+									<div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-2">
+										<div>
+											<div class="fw-semibold">{{ password.description }}</div>
+											<div class="small text-secondary">
+												{{ 'Created'|trans }}: {{ password.created|date('Y-m-d H:i') }}{% if password.created_by_email is not null %} · {{ 'Created by'|trans }}: {{ password.created_by_email }}{% endif %}
+												· {{ 'Last used'|trans }}: {% if password.last_used_at is not null %}{{ password.last_used_at|date('Y-m-d H:i') }}{% else %}{{ 'Never'|trans }}{% endif %}
+											</div>
+										</div>
+										<form method="post" action="/settings?action=delete_password" data-confirm="{{ 'Delete the password “%description%”? Visitors using it can no longer log in.'|trans|replace({'%description%': password.description}) }}">
+											<input type="hidden" name="password_id" value="{{ password.id }}">
+											<button type="submit" class="btn btn-sm btn-outline-danger">{{ tabler.icon('trash', 'me-1') }}{{ 'Delete password'|trans }}</button>
+										</form>
+									</div>
+									<form method="post" action="/settings?action=update_password" class="row g-2 align-items-end">
+										<input type="hidden" name="password_id" value="{{ password.id }}">
+										<div class="col-12 col-md-5">
+											<label class="form-label" for="password-description-{{ password.id }}">{{ 'Description'|trans }}</label>
+											<input type="text" id="password-description-{{ password.id }}" name="description" class="form-control" value="{{ password.description }}" maxlength="255" required>
+										</div>
+										<div class="col-12 col-md-5">
+											<label class="form-label" for="password-new-{{ password.id }}">{{ 'New password (optional)'|trans }}</label>
+											<input type="password" id="password-new-{{ password.id }}" name="new_password" class="form-control" minlength="{{ min_password_length }}" autocomplete="new-password" placeholder="{{ 'Leave blank to keep the current password.'|trans }}">
+										</div>
+										<div class="col-12 col-md-2 d-grid">
+											<button type="submit" class="btn btn-outline-secondary">{{ tabler.icon('device-floppy', 'me-1') }}{{ 'Save'|trans }}</button>
+										</div>
+									</form>
+								</div>
+							{% endfor %}
+						</div>
+					{% else %}
+						<p class="text-secondary mb-0">{{ 'No front passwords configured yet.'|trans }}</p>
+					{% endif %}
+				</div>
+			</div>
+		</div>
+
+		<div class="col-12 col-lg-5">
+			<div class="card">
+				<div class="card-header">
+					<h3 class="card-title">{{ tabler.icon('key', 'me-1') }}{{ 'Add password'|trans }}</h3>
+				</div>
+				<div class="card-body">
+					<form method="post" action="/settings?action=add_password">
+						<div class="mb-3">
+							<label class="form-label" for="new-password-description">{{ 'Description'|trans }}</label>
+							<input type="text" id="new-password-description" name="description" class="form-control" maxlength="255" placeholder="{{ 'Who or what is this password for?'|trans }}" required>
+						</div>
+						<div class="mb-3">
+							<label class="form-label" for="new-password-value">{{ 'Password'|trans }}</label>
+							<input type="password" id="new-password-value" name="password" class="form-control" minlength="{{ min_password_length }}" autocomplete="new-password" required>
+							<div class="form-hint">{{ 'At least %count% characters.'|trans|replace({'%count%': min_password_length}) }}</div>
+						</div>
+						<button type="submit" class="btn btn-primary">{{ tabler.icon('plus', 'me-1') }}{{ 'Add password'|trans }}</button>
+					</form>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="card mt-3">
+		<div class="card-header">
+			<h3 class="card-title">{{ tabler.icon('history', 'me-1') }}{{ 'Recent front logins'|trans }} <span class="text-secondary fw-normal fs-6 ms-1">{{ recent_logins|length }}</span></h3>
+		</div>
+		{% if recent_logins is not empty %}
+			<div class="table-responsive">
+				<table class="table card-table table-vcenter table-compact mb-0">
+					<thead>
+						<tr>
+							<th>{{ 'Time'|trans }}</th>
+							<th>{{ 'Password'|trans }}</th>
+							<th>{{ 'IP address'|trans }}</th>
+							<th>{{ 'User agent'|trans }}</th>
+						</tr>
+					</thead>
+					<tbody>
+						{% for login in recent_logins %}
+							<tr>
+								<td class="text-secondary cell-nowrap">{{ login.created|date('Y-m-d H:i:s') }}</td>
+								<td>{% if login.password_description is not null and login.password_description is not empty %}{{ login.password_description }}{% else %}<span class="text-secondary">#{{ login.front_password_id|default('legacy') }}</span>{% endif %}</td>
+								<td><code>{{ login.ip_address }}</code></td>
+								<td class="text-secondary small text-break">{{ login.user_agent }}</td>
+							</tr>
+						{% endfor %}
+					</tbody>
+				</table>
+			</div>
+		{% else %}
+			<div class="card-body text-secondary">{{ 'No front logins recorded yet.'|trans }}</div>
+		{% endif %}
+	</div>
+{% endblock %}

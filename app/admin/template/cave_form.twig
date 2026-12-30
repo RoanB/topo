@@ -1,0 +1,947 @@
+{% extends '_default/layout.base.twig' %}
+{% import '_default/macro.tabler.twig' as tabler %}
+
+{% block title %}{{ cave is null ? 'New cave'|trans : cave.name }} · {{ 'Topo index admin'|trans }}{% endblock %}
+{% block header_title %}{{ cave is null ? 'New cave'|trans : 'Edit cave'|trans }}{% endblock %}
+{% block header_breadcrumb %}
+	<li class="breadcrumb-item"><a href="/cave">{{ 'Caves'|trans }}</a></li>
+	<li class="breadcrumb-item active" aria-current="page">{{ cave is null ? 'New'|trans : cave.name }}</li>
+{% endblock %}
+
+{% block header_css %}
+	<link rel="stylesheet" href="/leaflet/dist/leaflet.css">
+{% endblock %}
+
+{% block content %}
+	{% if env.sticky_session.cave_result is defined %}
+		{% set result = env.sticky_session.cave_result %}
+	{% else %}
+		{% set result = {} %}
+	{% endif %}
+	{% if result is not empty %}
+		{% if result.saved is defined %}
+			{{ tabler.alert('success', 'The cave has been saved.'|trans, '', true) }}
+		{% endif %}
+		{% if result.approved is defined %}
+			{{ tabler.alert('success', 'The cave was approved and is now visible on the front.'|trans, '', true) }}
+		{% endif %}
+		{% if result.coordinates_saved is defined %}
+			{{ tabler.alert('success', 'Coordinates saved.'|trans, '', true) }}
+		{% endif %}
+		{% if result.archived is defined %}
+			{{ tabler.alert('info', 'The cave has been archived (soft delete).'|trans, '', true) }}
+		{% endif %}
+		{% if result.restored is defined %}
+			{{ tabler.alert('success', 'The cave has been restored.'|trans, '', true) }}
+		{% endif %}
+		{% if result.link_archived is defined %}
+			{{ tabler.alert('success', 'Link archived. The file is unassigned again and will never be matched back to this cave automatically.'|trans, '', true) }}
+		{% endif %}
+		{% if result.link_restored is defined %}
+			{{ tabler.alert('success', 'Link restored.'|trans, '', true) }}
+		{% endif %}
+		{% if result.additional_linked is defined %}
+			{{ tabler.alert('success', 'The topo is now also listed on %cave%.'|trans|replace({'%cave%': result.additional_linked}), '', true) }}
+		{% endif %}
+		{% if result.additional_unlinked is defined %}
+			{{ tabler.alert('success', 'The topo is no longer listed on %cave%.'|trans|replace({'%cave%': result.additional_unlinked}), '', true) }}
+		{% endif %}
+		{% if result.linked is defined %}
+			{% set linked_message = (result.linked == 1 ? '%count% file linked to this cave.' : '%count% files linked to this cave.')|trans|replace({'%count%': result.linked}) %}
+			{{ tabler.alert('success', linked_message, '', true) }}
+		{% endif %}
+		{% if result.traversee_linked is defined %}
+			{{ tabler.alert('success', 'Linked as a traversée with %cave%.'|trans|replace({'%cave%': result.traversee_linked}), '', true) }}
+		{% endif %}
+		{% if result.traversee_unlinked is defined %}
+			{{ tabler.alert('success', 'Traversée link removed.'|trans, '', true) }}
+		{% endif %}
+		{% if result.rigging_saved is defined %}
+			{% set rigging_message = (result.rigging_saved == 1 ? '%count% rigging row saved.' : '%count% rigging rows saved.')|trans|replace({'%count%': result.rigging_saved}) %}
+			{{ tabler.alert('success', rigging_message, '', true) }}
+		{% endif %}
+		{% if result.rigging_list_created is defined %}
+			{{ tabler.alert('success', 'New rigging list created.'|trans, '', true) }}
+		{% endif %}
+		{% if result.rigging_list_deleted is defined %}
+			{{ tabler.alert('success', 'Rigging list removed. Its rows stay in the database.'|trans, '', true) }}
+		{% endif %}
+		{% if result.rigging_rich_saved is defined %}
+			{{ tabler.alert('success', 'Rigging notes saved.'|trans, '', true) }}
+		{% endif %}
+		{% if result.error is defined %}
+			{% if result.error == 'name_required' %}
+				{{ tabler.alert('warning', 'A name is required.'|trans, '', true) }}
+			{% elseif result.error == 'invalid_coordinates' %}
+				{{ tabler.alert('warning', 'The coordinates are invalid.'|trans, '', true) }}
+			{% elseif result.error == 'link_not_found' %}
+				{{ tabler.alert('danger', 'That link is no longer here.'|trans, '', true) }}
+			{% elseif result.error == 'already_linked' %}
+				{{ tabler.alert('warning', 'That cave has the topo already.'|trans, '', true) }}
+			{% elseif result.error == 'traversee_not_found' %}
+				{{ tabler.alert('danger', 'That cave could not be linked as a traversée.'|trans, '', true) }}
+			{% elseif result.error == 'rigging_name_required' %}
+				{{ tabler.alert('warning', 'A name is required for a rigging list.'|trans, '', true) }}
+			{% elseif result.error == 'rigging_name_taken' %}
+				{{ tabler.alert('warning', 'There already is a rigging list with that name for this cave.'|trans, '', true) }}
+			{% elseif result.error == 'rigging_list_not_found' %}
+				{{ tabler.alert('warning', 'That rigging list is no longer here.'|trans, '', true) }}
+			{% elseif result.error == 'nas_unreachable' %}
+				{{ tabler.alert('danger', 'The NAS could not be reached: %message%'|trans|replace({'%message%': result.message|default('')}), '', true) }}
+			{% endif %}
+		{% endif %}
+	{% endif %}
+
+	<div class="row g-3">
+		<div class="col-12 col-lg-8">
+			<form method="post" action="{% if cave is null %}/cave?action=new{% else %}/cave?action=edit&amp;topo_cave_id={{ cave.id }}{% endif %}" id="cave-form">
+				<div class="card card-accent">
+					<div class="card-header">
+						<h3 class="card-title"><span class="cave-icon me-1" aria-hidden="true"></span>{{ cave is null ? 'New cave'|trans : 'Cave'|trans }}</h3>
+						<div class="card-actions d-flex align-items-center gap-2">
+							{% if cave is not null %}
+								<a href="/upload?cave_id={{ cave.id }}" class="btn btn-sm btn-outline-secondary">{{ tabler.icon('upload', 'me-1') }}{{ 'Upload topo'|trans }}</a>
+							{% endif %}
+							<label class="form-check form-switch mb-0">
+								<input type="checkbox" name="validated" value="1" class="form-check-input" {% if cave is not null and cave.validated == 1 %}checked{% endif %}>
+								<span class="form-check-label">{{ 'Validated'|trans }}</span>
+							</label>
+						</div>
+					</div>
+					<div class="card-body">
+						<div class="row g-3">
+							<div class="col-12">
+								<label class="form-label" for="name">{{ 'Name'|trans }}</label>
+								<input type="text" id="name" name="name" value="{{ cave is not null ? cave.name }}" class="form-control" required>
+								<div class="text-secondary small mt-1">{{ 'As it appears on the topos. This is also the NAS cave folder name for uploads.'|trans }}</div>
+							</div>
+							<div class="col-md-4">
+								<label class="form-label" for="location">{{ 'Location (commune)'|trans }}</label>
+								<input type="text" id="location" name="location" value="{{ cave is not null ? cave.location }}" class="form-control" placeholder="{{ 'Commune (free text)'|trans }}" data-autocomplete="{{ base_uri }}/cave?action=suggest&amp;field=location">
+							</div>
+							<div class="col-md-4">
+								<label class="form-label" for="country">{{ 'Country'|trans }}</label>
+								<select id="country" name="country" class="form-select">
+									<option value="">{{ '— Not set —'|trans }}</option>
+									<optgroup label="{{ 'Europe'|trans }}">
+										{% for option in country_options.european %}
+											<option value="{{ option.value }}" {% if cave is not null and cave.country == option.value %}selected{% endif %}>{{ option.label }}</option>
+										{% endfor %}
+									</optgroup>
+									<optgroup label="{{ 'Rest of world'|trans }}">
+										{% for option in country_options.rest %}
+											<option value="{{ option.value }}" {% if cave is not null and cave.country == option.value %}selected{% endif %}>{{ option.label }}</option>
+										{% endfor %}
+									</optgroup>
+								</select>
+							</div>
+							<div class="col-md-4">
+								<label class="form-label" for="province">{{ 'Province (optional)'|trans }}</label>
+								<input type="text" id="province" name="province" value="{{ cave is not null and cave.province is not null ? cave.province : '' }}" class="form-control">
+								<div class="text-secondary small mt-1">{{ 'Used for the NAS upload folder; falls back to the commune.'|trans }}</div>
+							</div>
+							<div class="col-6 col-md-4">
+								<label class="form-label" for="depth_m">{{ 'Depth (m)'|trans }}</label>
+								<input type="number" id="depth_m" name="depth_m" value="{{ cave is not null and cave.depth_m is not null ? cave.depth_m : '' }}" class="form-control" min="0">
+							</div>
+							<div class="col-6 col-md-4">
+								<label class="form-label" for="length_m">{{ 'Development (m)'|trans }}</label>
+								<input type="number" id="length_m" name="length_m" value="{{ cave is not null and cave.length_m is not null ? cave.length_m : '' }}" class="form-control" min="0">
+							</div>
+							<div class="col-6 col-md-4">
+								<label class="form-label" for="data_quality">{{ 'Data quality'|trans }}</label>
+								<input type="number" id="data_quality" name="data_quality" value="{{ cave is not null and cave.data_quality is not null ? cave.data_quality : '' }}" class="form-control">
+							</div>
+
+							{% if cave is null %}
+								<div class="col-6">
+									<label class="form-label" for="latitude">{{ 'Latitude'|trans }}</label>
+									<input type="text" id="latitude" name="latitude" class="form-control" placeholder="50.123456">
+								</div>
+								<div class="col-6">
+									<label class="form-label" for="longitude">{{ 'Longitude'|trans }}</label>
+									<input type="text" id="longitude" name="longitude" class="form-control" placeholder="4.123456">
+								</div>
+							{% endif %}
+
+							<div class="col-12">
+								{% include '_default/language_switch.twig' with {group: 'cave-description'} %}
+							</div>
+							<div class="col-12" data-language-group="cave-description" data-language="en">
+								<label class="form-label" for="description">{{ 'Description (English)'|trans }}</label>
+								<textarea id="description" name="description" class="form-control rte-editor" rows="8">{{ description_html }}</textarea>
+							</div>
+							<div class="col-12" data-language-group="cave-description" data-language="fr">
+								<label class="form-label" for="description_fr">{{ 'Description (Français)'|trans }}</label>
+								<textarea id="description_fr" name="description_fr" class="form-control rte-editor" rows="8">{{ description_fr_html }}</textarea>
+							</div>
+							<div class="col-12" data-language-group="cave-description" data-language="nl">
+								<label class="form-label" for="description_nl">{{ 'Description (Nederlands)'|trans }}</label>
+								<textarea id="description_nl" name="description_nl" class="form-control rte-editor" rows="8">{{ description_nl_html }}</textarea>
+							</div>
+							<div class="col-12">
+								<label class="form-label" for="notes">{{ 'Internal notes'|trans }}</label>
+								<textarea id="notes" name="notes" class="form-control rte-editor" rows="4">{{ notes_html }}</textarea>
+								<div class="text-secondary small mt-1">{{ 'Internal only: shown on the cave detail page, never on the share page or any anonymous endpoint.'|trans }}</div>
+							</div>
+						</div>
+					</div>
+					<div class="card-footer d-flex flex-wrap gap-2 align-items-center">
+						<button type="submit" name="cave_save" value="1" class="btn btn-primary">{{ tabler.icon('device-floppy', 'me-1') }}{{ 'Save cave'|trans }}</button>
+						<a href="/cave" class="btn btn-link">{{ 'Back to list'|trans }}</a>
+						{% if cave is not null %}
+							<div class="ms-auto d-flex gap-2">
+								{% if cave.archived is null %}
+									<button type="button" class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#archive-cave-modal">{{ tabler.icon('archive', 'me-1') }}{{ 'Archive'|trans }}</button>
+								{% else %}
+									<span class="badge bg-secondary-lt">{{ 'Archived %date%'|trans|replace({'%date%': cave.archived}) }}</span>
+								{% endif %}
+							</div>
+						{% endif %}
+					</div>
+				</div>
+			</form>
+
+			{% if cave is not null and cave.archived is not null %}
+				<form method="post" action="/cave?action=restore" class="mb-3">
+					<input type="hidden" name="topo_cave_id" value="{{ cave.id }}">
+					<input type="hidden" name="return_to" value="/cave?action=edit&amp;topo_cave_id={{ cave.id }}">
+					<button type="submit" class="btn btn-outline-secondary">{{ tabler.icon('rotate', 'me-1') }}{{ 'Restore archived cave'|trans }}</button>
+				</form>
+			{% endif %}
+		</div>
+
+		<div class="col-12 col-lg-4">
+			{% if cave is not null %}
+				<div class="card mb-3">
+					<div class="card-header">
+						<h3 class="card-title">{{ tabler.icon('map-pin', 'me-1') }}{{ 'Entrance coordinates'|trans }}</h3>
+					</div>
+					<div class="card-body">
+						<div id="cave-entrance-map" class="mb-3"
+							data-lat="{{ cave.latitude is not null ? cave.latitude : '' }}"
+							data-lng="{{ cave.longitude is not null ? cave.longitude : '' }}"></div>
+						<form method="post" action="/cave?action=coordinates&amp;topo_cave_id={{ cave.id }}">
+							<div class="row g-2">
+								<div class="col-6">
+									<label class="form-label" for="coord-latitude">{{ 'Latitude'|trans }}</label>
+									<input type="text" id="coord-latitude" name="latitude" class="form-control" value="{{ cave.latitude is not null ? cave.latitude : '' }}">
+								</div>
+								<div class="col-6">
+									<label class="form-label" for="coord-longitude">{{ 'Longitude'|trans }}</label>
+									<input type="text" id="coord-longitude" name="longitude" class="form-control" value="{{ cave.longitude is not null ? cave.longitude : '' }}">
+								</div>
+							</div>
+							<div class="d-flex flex-wrap gap-2 mt-2">
+								<button type="submit" class="btn btn-outline-secondary btn-sm">{{ tabler.icon('device-floppy', 'me-1') }}{{ 'Save coordinates'|trans }}</button>
+								<button type="button" class="btn btn-outline-secondary btn-sm" id="coordinate-locate">{{ tabler.icon('current-location', 'me-1') }}{{ 'Set this point'|trans }}</button>
+								<select id="coordinate-layer" class="form-select form-select-sm" style="max-width: 170px;" data-no-clear aria-label="{{ 'Base layer'|trans }}">
+									<option value="terrain">{{ 'Topographic map'|trans }}</option>
+									<option value="street">{{ 'Street map'|trans }}</option>
+								</select>
+							</div>
+							<div class="text-secondary small mt-1">{{ 'Click the map or drag the pin to set the entrance point.'|trans }}</div>
+						</form>
+					</div>
+				</div>
+			{% endif %}
+
+			<div class="card mb-3">
+				<div class="card-header">
+					<h3 class="card-title">{{ tabler.icon('info-circle', 'me-1') }}{{ 'Record'|trans }}</h3>
+				</div>
+				<div class="card-body small">
+					{% if cave is not null %}
+						<p class="mb-1"><span class="text-secondary">ID:</span> {{ cave.id }}</p>
+						<p class="mb-1"><span class="text-secondary">UUID:</span> <code>{{ cave.uuid }}</code></p>
+						<p class="mb-1"><span class="text-secondary">{{ 'Grottocenter ID'|trans }}:</span> {{ cave.grottocenter_id is not null ? cave.grottocenter_id : '—' }}</p>
+						<p class="mb-1"><span class="text-secondary">{{ 'Validated'|trans }}:</span> {{ cave.validated == 1 ? 'yes'|trans : 'no'|trans }}{% if cave.validated_at is not null %} ({{ cave.validated_at }}){% endif %}</p>
+						<p class="mb-1"><span class="text-secondary">{{ 'Created'|trans }}:</span> {{ cave.created }}</p>
+						<p class="mb-0"><span class="text-secondary">{{ 'Updated'|trans }}:</span> {{ cave.updated is not null ? cave.updated : '—' }}</p>
+						{% if cave.grottocenter_url is not null and cave.grottocenter_url is not empty %}
+							<hr>
+							<a href="{{ cave.grottocenter_url }}" target="_blank" rel="noopener">{{ 'Open in Grottocenter'|trans }}</a>
+						{% endif %}
+					{% else %}
+						<p class="text-secondary mb-0">{{ 'Save the cave first to add coordinates, files, traversées and rigging lists.'|trans }}</p>
+					{% endif %}
+				</div>
+			</div>
+		</div>
+	</div>
+
+	{% if cave is not null and cave.archived is null %}
+		{# ── Files ── #}
+		<div class="card mt-3">
+			<div class="card-header">
+				<h3 class="card-title">{{ tabler.icon('files', 'me-1') }}{{ 'Topos'|trans }} <span class="text-secondary fw-normal fs-5 ms-1">{{ files|length }}</span></h3>
+				<div class="card-actions">
+					<a href="/upload?cave_id={{ cave.id }}" class="btn btn-sm btn-outline-secondary">{{ tabler.icon('upload', 'me-1') }}{{ 'Upload topo'|trans }}</a>
+				</div>
+			</div>
+			{% if files is empty %}
+				<div class="card-body text-secondary">{{ 'No topos linked to this cave yet. Scan the NAS, assign unassigned files, or upload a topo.'|trans }}</div>
+			{% else %}
+				<div class="list-group list-group-flush">
+					{% for file in files %}
+						{% set file_context = file_contexts[file.id] ?? null %}
+						<div class="list-group-item">
+							<div class="d-flex align-items-start gap-2 flex-wrap">
+								<span class="avatar avatar-sm bg-secondary-lt flex-shrink-0">
+									<i class="{% if file.mime_type starts with 'application/pdf' %}ti ti-file-type-pdf{% elseif file.mime_type starts with 'image/' %}ti ti-photo{% else %}ti ti-file{% endif %}"></i>
+								</span>
+								<div class="flex-fill min-width-0">
+									<div class="fw-medium d-flex align-items-center gap-1 min-width-0">
+										<i class="ti ti-star-filled text-warning flex-shrink-0" data-favorite-star="{{ file.id }}" title="{{ 'Favorite topo'|trans }}" style="{% if file.favorite != 1 %}display: none;{% endif %}"></i>
+										<span class="text-truncate min-width-0" title="{{ file.filename }}">{{ file.filename }}</span>
+										{% if file.source == 'upload' %}<span class="badge badge-lantern flex-shrink-0">{{ 'upload'|trans }}</span>{% endif %}
+									</div>
+									<small class="text-secondary d-block text-truncate">{{ file.relative_path }}</small>
+									<div class="text-secondary small mt-1">{{ file.size_bytes|number_format(0, ',', ' ') }} bytes · {{ file.mime_type }} · {{ file.nas_modified }}</div>
+
+									{% if file_context is not null and (file_context.primary_cave is not null or file_context.additional_caves is not empty) %}
+										<div class="mt-1 d-flex flex-wrap gap-1">
+											{% if file_context.primary_cave is not null %}
+												<a href="/cave?action=edit&amp;topo_cave_id={{ file_context.primary_cave.id }}" class="badge bg-azure-lt text-decoration-none">{{ 'topo of %cave%'|trans|replace({'%cave%': file_context.primary_cave.name}) }}</a>
+											{% endif %}
+											{% for additional_cave in file_context.additional_caves %}
+												<span class="badge badge-cave">
+													{{ 'also %cave%'|trans|replace({'%cave%': additional_cave.name}) }}
+													<form action="/cave?action=cave_unlink&amp;topo_cave_id={{ cave.id }}" method="post" class="d-inline ms-1" data-confirm="{{ 'Unlink this topo from %cave%?'|trans|replace({'%cave%': additional_cave.name}) }}">
+														<input type="hidden" name="topo_file_id" value="{{ file.id }}">
+														<input type="hidden" name="link_cave_id" value="{{ additional_cave.id }}">
+														<input type="hidden" name="return_to" value="{{ current_uri }}">
+														<button type="submit" class="btn btn-link p-0 text-reset align-baseline" style="font-size: inherit; line-height: 1; vertical-align: baseline;" title="{{ 'Unlink from %cave%'|trans|replace({'%cave%': additional_cave.name}) }}"><i class="ti ti-x"></i></button>
+													</form>
+												</span>
+											{% endfor %}
+										</div>
+									{% endif %}
+
+									<form action="/cave?action=cave_link&amp;topo_cave_id={{ cave.id }}" method="post" class="mt-2 d-flex align-items-center gap-1" style="max-width: 340px;">
+										<input type="hidden" name="topo_file_id" value="{{ file.id }}">
+										<input type="hidden" name="return_to" value="{{ current_uri }}">
+										<select name="link_cave_id" class="form-select form-select-sm" data-ajax="/cave?action=suggest_caves&amp;exclude={{ cave.id }}" data-placeholder="{{ 'Also show on cave…'|trans }}" data-no-submit aria-label="{{ 'Pick a cave to also list this topo on'|trans }}">
+											<option value=""></option>
+										</select>
+										<button type="submit" class="btn btn-sm btn-outline-secondary flex-shrink-0 btn-icon" title="{{ 'Also list this topo on the picked cave page'|trans }}"><i class="ti ti-plus"></i></button>
+									</form>
+								</div>
+								<div class="btn-list flex-nowrap flex-shrink-0">
+									{% if file.is_viewable() %}
+										<button type="button" class="btn btn-sm btn-outline-secondary topo-view-btn btn-icon" data-file-id="{{ file.id }}" data-file-url="/cave?action=file&amp;topo_file_id={{ file.id }}" data-mime="{{ file.mime_type }}" data-filename="{{ file.filename }}" data-file-size="{{ file.size_bytes }}" title="{{ 'View in the lightbox'|trans }}"><i class="ti ti-eye"></i></button>
+									{% endif %}
+									<a href="/cave?action=file&amp;topo_file_id={{ file.id }}&amp;download=1" class="btn btn-sm btn-outline-secondary btn-icon" title="{{ 'Download'|trans }}" data-no-loader><i class="ti ti-download"></i></a>
+									<form action="/cave?action=favorite_toggle&amp;topo_cave_id={{ cave.id }}" method="post" class="d-inline" data-favorite-ajax data-file-id="{{ file.id }}">
+										<input type="hidden" name="topo_file_id" value="{{ file.id }}">
+										<input type="hidden" name="return_to" value="{{ current_uri }}">
+										{% if file.favorite == 1 %}
+											<input type="hidden" name="favorite" value="0">
+											<button type="submit" class="btn btn-sm btn-warning btn-icon" title="{{ 'Remove the star'|trans }}"><i class="ti ti-star-filled"></i></button>
+										{% else %}
+											<input type="hidden" name="favorite" value="1">
+											<button type="submit" class="btn btn-sm btn-outline-secondary btn-icon" title="{{ 'Star as favorite'|trans }}"><i class="ti ti-star"></i></button>
+										{% endif %}
+									</form>
+									{% if file.topo_cave_id == cave.id %}
+										<form action="/cave?action=link_archive&amp;topo_cave_id={{ cave.id }}" method="post" class="d-inline" data-confirm="{{ 'Unlink this file from this cave? It returns to the unassigned pool and will never be matched to this cave again. Restore it from the archived links below.'|trans }}">
+											<input type="hidden" name="topo_file_id" value="{{ file.id }}">
+											<input type="hidden" name="return_to" value="{{ current_uri }}">
+											<button type="submit" class="btn btn-sm btn-outline-danger btn-icon" title="{{ 'Archive this link'|trans }}"><i class="ti ti-link-off"></i></button>
+										</form>
+									{% endif %}
+								</div>
+							</div>
+						</div>
+					{% endfor %}
+				</div>
+			{% endif %}
+		</div>
+
+		{# ── Suggested files ── #}
+		{% if suggestions is not empty %}
+			<div class="card mt-3">
+				<div class="card-header">
+					<h3 class="card-title">{{ tabler.icon('bulb', 'me-1') }}{{ 'Suggested files'|trans }} <span class="text-secondary fw-normal fs-5 ms-1">{{ suggestions|length }}</span></h3>
+					<div class="card-actions">
+						<button class="btn btn-sm btn-outline-secondary btn-icon" type="button" data-bs-toggle="collapse" data-bs-target="#suggested-files-body" aria-expanded="false" aria-controls="suggested-files-body"><i class="ti ti-chevron-down"></i></button>
+					</div>
+				</div>
+				<div class="collapse" id="suggested-files-body">
+					<form method="post" action="/cave?action=suggest_link&amp;topo_cave_id={{ cave.id }}">
+						<input type="hidden" name="topo_cave_id" value="{{ cave.id }}">
+						<input type="hidden" name="return_to" value="{{ current_uri }}">
+						<div class="list-group list-group-flush">
+							{% for suggestion in suggestions %}
+								<label class="list-group-item d-flex align-items-start gap-2">
+									<input class="form-check-input m-0 mt-1" type="checkbox" name="files[]" value="{{ suggestion.id }}">
+									<div class="flex-fill min-width-0">
+										<div class="fw-medium text-truncate" title="{{ suggestion.filename }}">{{ suggestion.filename }}</div>
+										<small class="text-secondary d-block text-truncate">{{ suggestion.relative_path }}</small>
+										<div class="text-secondary small mt-1">
+											<span class="badge {% if suggestion.confidence == 'high' %}badge-cave{% elseif suggestion.confidence == 'medium' %}badge-lantern{% else %}badge-ochre{% endif %}">{{ suggestion.confidence }} · {{ suggestion.score }}</span>
+											{{ suggestion.signals|join(' · ') }}
+										</div>
+									</div>
+								</label>
+							{% endfor %}
+						</div>
+						<div class="card-body border-top">
+							<button type="submit" class="btn btn-primary btn-sm">{{ tabler.icon('link', 'me-1') }}{{ 'Link selected files'|trans }}</button>
+						</div>
+					</form>
+				</div>
+			</div>
+		{% endif %}
+
+		{# ── Traversée ── #}
+		<div class="card mt-3">
+			<div class="card-header">
+				<h3 class="card-title">{{ tabler.icon('arrows-left-right', 'me-1') }}Traversée</h3>
+				<span class="text-secondary small ms-1">{{ 'caves you can traverse this system with'|trans }}</span>
+			</div>
+			<div class="card-body">
+				{% if traversee_caves is empty %}
+					<p class="text-secondary mb-2 small">{{ 'No linked caves yet.'|trans }}</p>
+				{% else %}
+					<div class="d-flex flex-wrap gap-2 mb-3">
+						{% for linked_cave in traversee_caves %}
+							<span class="badge badge-ochre d-inline-flex align-items-center gap-1">
+								<a href="/cave?action=edit&amp;topo_cave_id={{ linked_cave.id }}" class="text-reset text-decoration-none">{{ linked_cave.name }}</a>
+								<form action="/cave?action=traversee_unlink&amp;topo_cave_id={{ cave.id }}" method="post" class="d-inline ms-1" data-confirm="{{ 'Unlink %cave% from this traversée?'|trans|replace({'%cave%': linked_cave.name}) }}">
+									<input type="hidden" name="unlink_cave_id" value="{{ linked_cave.id }}">
+									<input type="hidden" name="return_to" value="{{ current_uri }}">
+									<button type="submit" class="btn btn-link p-0 text-reset align-baseline" style="font-size: inherit; line-height: 1; vertical-align: baseline;" title="{{ 'Unlink'|trans }}"><i class="ti ti-x"></i></button>
+								</form>
+							</span>
+						{% endfor %}
+					</div>
+				{% endif %}
+				<form action="/cave?action=traversee_link&amp;topo_cave_id={{ cave.id }}" method="post" class="d-flex align-items-center gap-1" style="max-width: 380px;">
+					<input type="hidden" name="return_to" value="{{ current_uri }}">
+					<select name="link_cave_id" class="form-select form-select-sm" data-ajax="/cave?action=suggest_caves&amp;exclude={{ cave.id }}" data-placeholder="{{ 'Link another cave…'|trans }}" data-no-submit>
+						<option value=""></option>
+					</select>
+					<button type="submit" class="btn btn-sm btn-outline-secondary flex-shrink-0 btn-icon" title="{{ 'Link as a traversée'|trans }}"><i class="ti ti-plus"></i></button>
+				</form>
+			</div>
+		</div>
+
+		{# ── Rigging ── #}
+		<div class="card mt-3">
+			<div class="card-header">
+				<h3 class="card-title">{{ tabler.icon('ladder', 'me-1') }}{{ 'Rigging lists'|trans }}</h3>
+				<div class="card-actions d-flex align-items-center gap-2 flex-wrap">
+					{% if rigging_lists is not empty %}
+						<div class="language-switch" role="group" aria-label="{{ 'Rigging input language'|trans }}" data-rigging-language-switch>
+							<button type="button" class="btn btn-sm btn-primary active" data-rigging-language="en">EN</button>
+							<button type="button" class="btn btn-sm btn-outline-secondary" data-rigging-language="fr">FR</button>
+							<button type="button" class="btn btn-sm btn-outline-secondary" data-rigging-language="nl">NL</button>
+						</div>
+						<select name="rigging_list" class="form-select form-select-sm" data-keep-params data-no-submit data-width="260px" aria-label="{{ 'Rigging list'|trans }}">
+							{% for list in rigging_lists %}
+								<option value="{{ list.id }}" {% if rigging_list is not null and rigging_list.id == list.id %}selected{% endif %}>{{ list.get_name_for_language(current_language) }}</option>
+							{% endfor %}
+						</select>
+					{% endif %}
+				</div>
+			</div>
+			<div class="card-body">
+				<form method="post" action="/cave?action=rigging_rich_save&amp;topo_cave_id={{ cave.id }}" class="mb-4 pb-3 border-bottom">
+					<label class="form-label" for="cave-rigging-rich">{{ 'Rigging notes'|trans }}</label>
+					<textarea id="cave-rigging-rich" name="rigging" class="form-control rte-editor" rows="6">{{ rigging_html }}</textarea>
+					<div class="form-hint">{{ 'Free-form rich text rigging notes shown on the front and share pages above the rigging lists.'|trans }}</div>
+					<button type="submit" class="btn btn-outline-secondary btn-sm mt-2">{{ tabler.icon('device-floppy', 'me-1') }}{{ 'Save rigging notes'|trans }}</button>
+				</form>
+				{% if rigging_list is null %}
+					<p class="text-secondary">{{ 'No rigging lists yet for this cave.'|trans }}</p>
+					<form method="post" action="/cave?action=rigging_new_list&amp;topo_cave_id={{ cave.id }}" class="d-flex gap-2 flex-wrap">
+						<input type="text" name="name" class="form-control form-control-sm" placeholder="{{ 'e.g. Central Part'|trans }}" required>
+						<button type="submit" class="btn btn-primary btn-sm">{{ tabler.icon('plus', 'me-1') }}{{ 'Create rigging list'|trans }}</button>
+					</form>
+				{% else %}
+					<form method="post" action="/cave?action=rigging_save&amp;topo_cave_id={{ cave.id }}" id="rigging-form">
+						<input type="hidden" name="list_id" value="{{ rigging_list.id }}">
+						<div class="text-secondary small mb-2">{{ (rigging_items|length == 1 ? 'Editing %count% row for %name%. Every list stays editable.' : 'Editing %count% rows for %name%. Every list stays editable.')|trans|replace({'%name%': rigging_list.get_name_for_language(current_language), '%count%': rigging_items|length}) }}</div>
+						<label class="form-check form-switch mb-3">
+							<input type="checkbox" name="auto_generated" value="1" class="form-check-input" {% if rigging_list.is_auto_generated() %}checked{% endif %}>
+							<span class="form-check-label">{{ 'Auto-generated'|trans }}</span>
+							<span class="text-secondary small d-block">{{ 'Mark this rigging list as auto-generated. The front shows a warning with an explanation.'|trans }}</span>
+						</label>
+						<div class="table-responsive">
+							<table class="table card-table table-vcenter rigging-admin-table" data-rigging-rows>
+								<thead>
+									<tr>
+										<th>{{ 'Section'|trans }}</th>
+										<th>{{ 'Pitch'|trans }}</th>
+										<th>{{ 'Rope length'|trans }}</th>
+										<th>{{ 'Material'|trans }}</th>
+										<th>{{ 'Note'|trans }}</th>
+										<th></th>
+									</tr>
+								</thead>
+								<tbody>
+									{% for item in rigging_items %}
+										<tr class="rigging-row">
+											<td>
+												<textarea rows="1" name="rigging[{{ loop.index0 }}][section]" data-field="section" class="form-control form-control-sm lang-en-input" aria-label="{{ 'Section (EN)'|trans }}">{{ item.section }}</textarea>
+												<textarea rows="1" name="rigging[{{ loop.index0 }}][section_fr]" data-field="section_fr" class="form-control form-control-sm mt-1 lang-fr-input" aria-label="{{ 'Section (FR)'|trans }}" style="display: none;">{{ item.section_fr }}</textarea>
+												<textarea rows="1" name="rigging[{{ loop.index0 }}][section_nl]" data-field="section_nl" class="form-control form-control-sm mt-1 lang-nl-input" aria-label="{{ 'Section (NL)'|trans }}" style="display: none;">{{ item.section_nl }}</textarea>
+											</td>
+											<td>
+												<textarea rows="1" name="rigging[{{ loop.index0 }}][title]" data-field="title" class="form-control form-control-sm lang-en-input" aria-label="{{ 'Pitch (EN)'|trans }}">{{ item.title }}</textarea>
+												<textarea rows="1" name="rigging[{{ loop.index0 }}][title_fr]" data-field="title_fr" class="form-control form-control-sm mt-1 lang-fr-input" aria-label="{{ 'Pitch (FR)'|trans }}" style="display: none;">{{ item.title_fr }}</textarea>
+												<textarea rows="1" name="rigging[{{ loop.index0 }}][title_nl]" data-field="title_nl" class="form-control form-control-sm mt-1 lang-nl-input" aria-label="{{ 'Pitch (NL)'|trans }}" style="display: none;">{{ item.title_nl }}</textarea>
+											</td>
+											<td><textarea rows="1" name="rigging[{{ loop.index0 }}][rope_length]" data-field="rope_length" class="form-control form-control-sm" aria-label="{{ 'Rope length'|trans }}">{{ item.rope_length }}</textarea></td>
+											<td>
+												<textarea rows="1" name="rigging[{{ loop.index0 }}][material]" data-field="material" class="form-control form-control-sm lang-en-input" aria-label="{{ 'Material (EN)'|trans }}">{{ item.material }}</textarea>
+												<textarea rows="1" name="rigging[{{ loop.index0 }}][material_fr]" data-field="material_fr" class="form-control form-control-sm mt-1 lang-fr-input" aria-label="{{ 'Material (FR)'|trans }}" style="display: none;">{{ item.material_fr }}</textarea>
+												<textarea rows="1" name="rigging[{{ loop.index0 }}][material_nl]" data-field="material_nl" class="form-control form-control-sm mt-1 lang-nl-input" aria-label="{{ 'Material (NL)'|trans }}" style="display: none;">{{ item.material_nl }}</textarea>
+											</td>
+											<td>
+												<textarea rows="1" name="rigging[{{ loop.index0 }}][note]" data-field="note" class="form-control form-control-sm lang-en-input" aria-label="{{ 'Note (EN)'|trans }}">{{ item.note }}</textarea>
+												<textarea rows="1" name="rigging[{{ loop.index0 }}][note_fr]" data-field="note_fr" class="form-control form-control-sm mt-1 lang-fr-input" aria-label="{{ 'Note (FR)'|trans }}" style="display: none;">{{ item.note_fr }}</textarea>
+												<textarea rows="1" name="rigging[{{ loop.index0 }}][note_nl]" data-field="note_nl" class="form-control form-control-sm mt-1 lang-nl-input" aria-label="{{ 'Note (NL)'|trans }}" style="display: none;">{{ item.note_nl }}</textarea>
+											</td>
+											<td class="text-end text-nowrap">
+												<button type="button" class="btn btn-sm btn-outline-secondary btn-icon" data-rigging-up title="{{ 'Move up'|trans }}"><i class="ti ti-arrow-up"></i></button>
+												<button type="button" class="btn btn-sm btn-outline-secondary btn-icon" data-rigging-down title="{{ 'Move down'|trans }}"><i class="ti ti-arrow-down"></i></button>
+												<button type="button" class="btn btn-sm btn-outline-danger btn-icon" data-rigging-remove title="{{ 'Delete this row'|trans }}"><i class="ti ti-trash"></i></button>
+											</td>
+										</tr>
+									{% endfor %}
+								</tbody>
+							</table>
+						</div>
+						<div class="d-flex flex-wrap gap-2">
+							<button type="submit" class="btn btn-primary">{{ tabler.icon('device-floppy', 'me-1') }}{{ 'Save “%name%”'|trans|replace({'%name%': rigging_list.get_name_for_language(current_language)}) }}</button>
+							<button type="button" class="btn btn-outline-secondary" data-rigging-add>{{ tabler.icon('plus', 'me-1') }}{{ 'Add row'|trans }}</button>
+						</div>
+					</form>
+
+					<div class="row g-3 mt-3">
+						<div class="col-md-6">
+							<form method="post" action="/cave?action=rigging_new_list&amp;topo_cave_id={{ cave.id }}" class="border rounded p-3 h-100">
+								<input type="hidden" name="list_id" value="{{ rigging_list.id }}">
+								<label class="form-label small">{{ 'New rigging list'|trans }}</label>
+								<input type="text" name="name" class="form-control form-control-sm mb-2" placeholder="{{ 'New list name'|trans }}" required>
+								<label class="form-check mb-2">
+									<input type="checkbox" name="copy" value="1" class="form-check-input">
+									<span class="form-check-label small">{{ 'start as a copy of “%name%”'|trans|replace({'%name%': rigging_list.get_name_for_language(current_language)}) }}</span>
+								</label>
+								<button type="submit" class="btn btn-outline-secondary btn-sm">{{ tabler.icon('plus', 'me-1') }}{{ 'New rigging list'|trans }}</button>
+							</form>
+						</div>
+						<div class="col-md-6">
+							<form method="post" action="/cave?action=rigging_delete_list&amp;topo_cave_id={{ cave.id }}" class="border rounded p-3 h-100" data-confirm="{{ 'Remove the rigging list “%name%”? It disappears from the picker and every page. Its rows stay in the database.'|trans|replace({'%name%': rigging_list.get_name_for_language(current_language)}) }}">
+								<input type="hidden" name="list_id" value="{{ rigging_list.id }}">
+								<p class="small text-secondary">{{ 'Remove this list from the picker and every page. The rows are kept in the database.'|trans }}</p>
+								<button type="submit" class="btn btn-outline-danger btn-sm">{{ tabler.icon('trash', 'me-1') }}{{ 'Delete list'|trans }}</button>
+							</form>
+						</div>
+					</div>
+				{% endif %}
+			</div>
+		</div>
+
+		{% if approved_proposals is defined and approved_proposals is not empty %}
+			<div class="card mt-3">
+				<div class="card-header">
+					<h3 class="card-title">{{ tabler.icon('history', 'me-1') }}{{ 'Approved proposals'|trans }} <span class="text-secondary fw-normal fs-5 ms-1">{{ approved_proposals|length }}</span></h3>
+				</div>
+				<div class="table-responsive">
+					<table class="table card-table table-vcenter table-compact mb-0">
+						<thead>
+							<tr>
+								<th>{{ 'Reviewed'|trans }}</th>
+								<th>{{ 'Type'|trans }}</th>
+								<th>{{ 'Summary'|trans }}</th>
+								<th>{{ 'Submitted by'|trans }}</th>
+								<th>{{ 'Reviewer'|trans }}</th>
+							</tr>
+						</thead>
+						<tbody>
+							{% for approved in approved_proposals %}
+								<tr>
+									<td class="text-secondary cell-nowrap">{{ approved.reviewed_at|date('Y-m-d H:i') }}</td>
+									<td>{% if approved.type == 'topo_upload' %}<span class="badge badge-lantern">{{ 'Topo upload'|trans }}</span>{% else %}<span class="badge badge-sky">{{ 'Cave edit'|trans }}</span>{% endif %}</td>
+									<td>{{ approved.summary }}</td>
+									<td>{% if approved.submitted_name is not empty %}{{ approved.submitted_name }}{% if approved.submitted_contact is not empty %}<div class="small text-secondary">{{ approved.submitted_contact }}</div>{% endif %}{% elseif approved.submitted_contact is not empty %}{{ approved.submitted_contact }}{% else %}<span class="text-secondary">—</span>{% endif %}</td>
+									<td class="text-secondary">{{ approved.reviewer_email|default('—') }}</td>
+								</tr>
+							{% endfor %}
+						</tbody>
+					</table>
+				</div>
+			</div>
+		{% endif %}
+
+		{# ── Archived links ── #}
+		{% if archived_links is not empty %}
+			<div class="card mt-3">
+				<div class="card-header">
+					<h3 class="card-title">{{ tabler.icon('link-off', 'me-1') }}{{ 'Archived links'|trans }} <span class="text-secondary fw-normal fs-5 ms-1">{{ archived_links|length }}</span></h3>
+					<div class="card-actions">
+						<button class="btn btn-sm btn-outline-secondary btn-icon" type="button" data-bs-toggle="collapse" data-bs-target="#archived-links-body" aria-expanded="false" aria-controls="archived-links-body"><i class="ti ti-chevron-down"></i></button>
+					</div>
+				</div>
+				<div class="collapse" id="archived-links-body">
+					<div class="list-group list-group-flush">
+						{% for archived_link in archived_links %}
+							<div class="list-group-item d-flex align-items-start gap-2 flex-wrap">
+								<div class="flex-fill min-width-0">
+									<div class="fw-medium text-truncate" title="{{ archived_link.file.filename }}">{{ archived_link.file.filename }}</div>
+									<small class="text-secondary d-block text-truncate">{{ archived_link.file.relative_path }}</small>
+									<div class="text-secondary small mt-1">{{ 'unlinked %date%'|trans|replace({'%date%': archived_link.archive.created}) }}</div>
+								</div>
+								<div class="btn-list flex-nowrap flex-shrink-0">
+									{% if archived_link.file.is_viewable() %}
+										<button type="button" class="btn btn-sm btn-outline-secondary topo-view-btn btn-icon" data-file-url="/cave?action=file&amp;topo_file_id={{ archived_link.file.id }}" data-mime="{{ archived_link.file.mime_type }}" data-filename="{{ archived_link.file.filename }}" data-file-size="{{ archived_link.file.size_bytes }}" title="{{ 'View'|trans }}"><i class="ti ti-eye"></i></button>
+									{% endif %}
+									<form action="/cave?action=link_restore&amp;topo_cave_id={{ cave.id }}" method="post" class="d-inline" data-confirm="{{ 'Restore this link?'|trans }}">
+										<input type="hidden" name="topo_file_id" value="{{ archived_link.file.id }}">
+										<input type="hidden" name="return_to" value="{{ current_uri }}">
+										<button type="submit" class="btn btn-sm btn-outline-secondary btn-icon" title="{{ 'Restore the link'|trans }}"><i class="ti ti-rotate"></i></button>
+									</form>
+								</div>
+							</div>
+						{% endfor %}
+					</div>
+				</div>
+			</div>
+		{% endif %}
+	{% endif %}
+
+	{% if cave is not null and cave.archived is null %}
+		<div class="modal fade" id="archive-cave-modal" tabindex="-1">
+			<div class="modal-dialog modal-sm">
+				<div class="modal-content">
+					<div class="modal-header">
+						<h4 class="modal-title">{{ 'Archive cave'|trans }}</h4>
+						<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{{ 'Close'|trans }}"></button>
+					</div>
+					<div class="modal-body">
+						<p class="mb-0">{{ 'Archive “%name%”? This is a soft delete: files are unlinked and the cave can be restored.'|trans|replace({'%name%': cave.name}) }}</p>
+					</div>
+					<div class="modal-footer">
+						<button type="button" class="btn btn-link" data-bs-dismiss="modal">{{ 'Cancel'|trans }}</button>
+						<form method="post" action="/cave?action=archive">
+							<input type="hidden" name="topo_cave_id" value="{{ cave.id }}">
+							<input type="hidden" name="return_to" value="/cave">
+							<button type="submit" class="btn btn-danger">{{ 'Archive'|trans }}</button>
+						</form>
+					</div>
+				</div>
+			</div>
+		</div>
+	{% endif %}
+
+	<template id="rigging-row-template">
+		<tr class="rigging-row">
+			<td>
+				<textarea rows="1" name="rigging[__i__][section]" data-field="section" class="form-control form-control-sm lang-en-input" aria-label="{{ 'Section (EN)'|trans }}"></textarea>
+				<textarea rows="1" name="rigging[__i__][section_fr]" data-field="section_fr" class="form-control form-control-sm mt-1 lang-fr-input" aria-label="{{ 'Section (FR)'|trans }}" style="display: none;"></textarea>
+				<textarea rows="1" name="rigging[__i__][section_nl]" data-field="section_nl" class="form-control form-control-sm mt-1 lang-nl-input" aria-label="{{ 'Section (NL)'|trans }}" style="display: none;"></textarea>
+			</td>
+			<td>
+				<textarea rows="1" name="rigging[__i__][title]" data-field="title" class="form-control form-control-sm lang-en-input" aria-label="{{ 'Pitch (EN)'|trans }}"></textarea>
+				<textarea rows="1" name="rigging[__i__][title_fr]" data-field="title_fr" class="form-control form-control-sm mt-1 lang-fr-input" aria-label="{{ 'Pitch (FR)'|trans }}" style="display: none;"></textarea>
+				<textarea rows="1" name="rigging[__i__][title_nl]" data-field="title_nl" class="form-control form-control-sm mt-1 lang-nl-input" aria-label="{{ 'Pitch (NL)'|trans }}" style="display: none;"></textarea>
+			</td>
+			<td><textarea rows="1" name="rigging[__i__][rope_length]" data-field="rope_length" class="form-control form-control-sm" aria-label="{{ 'Rope length'|trans }}"></textarea></td>
+			<td>
+				<textarea rows="1" name="rigging[__i__][material]" data-field="material" class="form-control form-control-sm lang-en-input" aria-label="{{ 'Material (EN)'|trans }}"></textarea>
+				<textarea rows="1" name="rigging[__i__][material_fr]" data-field="material_fr" class="form-control form-control-sm mt-1 lang-fr-input" aria-label="{{ 'Material (FR)'|trans }}" style="display: none;"></textarea>
+				<textarea rows="1" name="rigging[__i__][material_nl]" data-field="material_nl" class="form-control form-control-sm mt-1 lang-nl-input" aria-label="{{ 'Material (NL)'|trans }}" style="display: none;"></textarea>
+			</td>
+			<td>
+				<textarea rows="1" name="rigging[__i__][note]" data-field="note" class="form-control form-control-sm lang-en-input" aria-label="{{ 'Note (EN)'|trans }}"></textarea>
+				<textarea rows="1" name="rigging[__i__][note_fr]" data-field="note_fr" class="form-control form-control-sm mt-1 lang-fr-input" aria-label="{{ 'Note (FR)'|trans }}" style="display: none;"></textarea>
+				<textarea rows="1" name="rigging[__i__][note_nl]" data-field="note_nl" class="form-control form-control-sm mt-1 lang-nl-input" aria-label="{{ 'Note (NL)'|trans }}" style="display: none;"></textarea>
+			</td>
+			<td class="text-end text-nowrap">
+				<button type="button" class="btn btn-sm btn-outline-secondary btn-icon" data-rigging-up title="{{ 'Move up'|trans }}"><i class="ti ti-arrow-up"></i></button>
+				<button type="button" class="btn btn-sm btn-outline-secondary btn-icon" data-rigging-down title="{{ 'Move down'|trans }}"><i class="ti ti-arrow-down"></i></button>
+				<button type="button" class="btn btn-sm btn-outline-danger btn-icon" data-rigging-remove title="{{ 'Delete this row'|trans }}"><i class="ti ti-trash"></i></button>
+			</td>
+		</tr>
+	</template>
+{% endblock %}
+
+{% block footer_js %}
+	<script src="/tabler--core/dist/libs/hugerte/hugerte.min.js"></script>
+	<script src="/leaflet/dist/leaflet.js"></script>
+	<script>
+		(function () {
+			'use strict';
+
+			function init_rich_text_editors() {
+				if (typeof hugerte === 'undefined') {
+					return;
+				}
+				var editors = [];
+				var init_result = hugerte.init({
+					selector: '.rte-editor',
+					license_key: 'gpl',
+					height: 300,
+					menubar: false,
+					branding: false,
+					promotion: false,
+					plugins: 'lists link code table',
+					toolbar: 'undo redo | blocks | bold italic underline | bullist numlist | link | code',
+					setup: function (editor) {
+						editors.push(editor);
+					}
+				});
+				document.querySelectorAll('form').forEach(function (form) {
+					form.addEventListener('submit', function () {
+						editors.forEach(function (editor) {
+							editor.save();
+						});
+					});
+				});
+
+				function show_initial_language() {
+					if (typeof window.activate_language_group === 'function') {
+						window.activate_language_group('cave-description', '{{ current_language }}');
+					}
+				}
+
+				if (init_result && typeof init_result.then === 'function') {
+					init_result.then(show_initial_language);
+				} else {
+					setTimeout(show_initial_language, 150);
+				}
+			}
+			{% if cave is not null %}
+			function init_coordinate_map() {
+				var map_element = document.getElementById('cave-entrance-map');
+				if (!map_element || typeof L === 'undefined') {
+					return;
+				}
+				var lat_input = document.getElementById('coord-latitude');
+				var lng_input = document.getElementById('coord-longitude');
+				var start_lat = parseFloat(map_element.getAttribute('data-lat'));
+				var start_lng = parseFloat(map_element.getAttribute('data-lng'));
+				var has_point = !isNaN(start_lat) && !isNaN(start_lng);
+				var map = L.map(map_element).setView(has_point ? [start_lat, start_lng] : [50.64, 4.67], has_point ? 14 : 8);
+				var terrain_layer = L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', {
+					maxZoom: 17,
+					attribution: 'Map data © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a> contributors, SRTM | Style © <a href="https://opentopomap.org" rel="noopener">OpenTopoMap</a>'
+				}).addTo(map);
+				var street_layer = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+					maxZoom: 19,
+					attribution: '© <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a> contributors'
+				});
+				var marker = null;
+				var cave_pin_icon = L.divIcon({
+					className: 'cave-pin-wrap',
+					html: '<div style="width:32px;height:32px;background:#b45309;color:#fff;border-radius:50% 50% 50% 0;transform:rotate(-45deg);display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.35);"><span class="cave-icon" style="transform:rotate(45deg);width:18px;height:18px;background-color:#fff;"></span></div>',
+					iconSize: [32, 38],
+					iconAnchor: [16, 36]
+				});
+
+				function set_point(latitude, longitude, zoom) {
+					if (marker === null) {
+						marker = L.marker([latitude, longitude], { draggable: true, icon: cave_pin_icon }).addTo(map);
+						marker.on('dragend', function () {
+							var position = marker.getLatLng();
+							set_inputs(position.lat, position.lng);
+						});
+					} else {
+						marker.setLatLng([latitude, longitude]);
+					}
+					set_inputs(latitude, longitude);
+					map.setView([latitude, longitude], zoom || map.getZoom());
+				}
+
+				function set_inputs(latitude, longitude) {
+					if (lat_input) {
+						lat_input.value = Number(latitude).toFixed(6);
+					}
+					if (lng_input) {
+						lng_input.value = Number(longitude).toFixed(6);
+					}
+				}
+
+				function distance_m(lat1, lng1, lat2, lng2) {
+					var to_rad = Math.PI / 180;
+					var d_lat = (lat2 - lat1) * to_rad;
+					var d_lng = (lng2 - lng1) * to_rad;
+					var a = Math.sin(d_lat / 2) * Math.sin(d_lat / 2)
+						+ Math.cos(lat1 * to_rad) * Math.cos(lat2 * to_rad) * Math.sin(d_lng / 2) * Math.sin(d_lng / 2);
+					return 6371000 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+				}
+
+				if (has_point) {
+					set_point(start_lat, start_lng, 14);
+				}
+				map.on('click', function (event) {
+					set_point(event.latlng.lat, event.latlng.lng, map.getZoom());
+				});
+
+				var layer_select = document.getElementById('coordinate-layer');
+				if (layer_select && window.jQuery) {
+					jQuery(layer_select).on('change', function () {
+						if (this.value === 'street') {
+							map.removeLayer(terrain_layer);
+							street_layer.addTo(map);
+						} else {
+							map.removeLayer(street_layer);
+							terrain_layer.addTo(map);
+						}
+					});
+				}
+
+				function use_geolocation(position) {
+					var accuracy = position.coords.accuracy;
+					if (accuracy > 100) {
+						if (window.confirm(topo_t('The browser reports an accuracy of ±%accuracy% m (more than 100 m). Use this point anyway?', { accuracy: Math.round(accuracy) })) === false) {
+							return;
+						}
+					}
+					var new_latitude = position.coords.latitude;
+					var new_longitude = position.coords.longitude;
+					var reference_latitude = marker !== null ? marker.getLatLng().lat : start_lat;
+					var reference_longitude = marker !== null ? marker.getLatLng().lng : start_lng;
+					if (!isNaN(reference_latitude) && !isNaN(reference_longitude)) {
+						var moved_distance = distance_m(reference_latitude, reference_longitude, new_latitude, new_longitude);
+						if (moved_distance > 1000) {
+							if (window.confirm(topo_t('The new point is %distance% m from the current entrance point (more than 1 km). Use this point anyway?', { distance: Math.round(moved_distance) })) === false) {
+								return;
+							}
+						}
+					}
+					set_point(new_latitude, new_longitude, 15);
+				}
+
+				var locate_button = document.getElementById('coordinate-locate');
+				if (locate_button) {
+					locate_button.addEventListener('click', function () {
+						if (!navigator.geolocation) {
+							window.alert(topo_t('Geolocation is not available in this browser.'));
+							return;
+						}
+						navigator.geolocation.getCurrentPosition(use_geolocation, function () {
+							navigator.geolocation.getCurrentPosition(use_geolocation, function () {
+								window.alert(topo_t('Your position is unavailable.'));
+							}, { enableHighAccuracy: false, timeout: 15000, maximumAge: 300000 });
+						}, { enableHighAccuracy: true, timeout: 15000, maximumAge: 300000 });
+					});
+				}
+			}
+			{% endif %}
+
+			function init_rigging() {
+				var rows = document.querySelector('[data-rigging-rows]');
+				if (rows === null) {
+					return;
+				}
+				var template = document.getElementById('rigging-row-template');
+
+				function autosize_rigging_textarea(textarea) {
+					if (textarea.offsetParent === null) {
+						return;
+					}
+					textarea.style.height = 'auto';
+					textarea.style.height = Math.max(textarea.scrollHeight, 34) + 'px';
+				}
+
+				function autosize_rigging_textareas() {
+					rows.querySelectorAll('textarea[data-field]').forEach(function (textarea) {
+						autosize_rigging_textarea(textarea);
+					});
+				}
+
+				function rigging_renumber() {
+					rows.querySelectorAll('tr.rigging-row').forEach(function (row, index) {
+						row.querySelectorAll('[data-field]').forEach(function (field) {
+							field.name = 'rigging[' + index + '][' + field.dataset.field + ']';
+						});
+					});
+				}
+
+				function next_index() {
+					return rows.querySelectorAll('tr.rigging-row').length;
+				}
+
+				rows.addEventListener('click', function (event) {
+					var button = event.target.closest('button');
+					if (!button) {
+						return;
+					}
+					var row = button.closest('tr.rigging-row');
+					if (!row) {
+						return;
+					}
+					if (button.hasAttribute('data-rigging-up') && row.previousElementSibling !== null) {
+						rows.insertBefore(row, row.previousElementSibling);
+						rigging_renumber();
+					} else if (button.hasAttribute('data-rigging-down') && row.nextElementSibling !== null) {
+						rows.insertBefore(row.nextElementSibling, row);
+						rigging_renumber();
+					} else if (button.hasAttribute('data-rigging-remove')) {
+						row.remove();
+						rigging_renumber();
+					}
+				});
+
+				rows.addEventListener('input', function (event) {
+					if (event.target.matches('textarea[data-field]')) {
+						autosize_rigging_textarea(event.target);
+					}
+				});
+
+				document.querySelectorAll('[data-rigging-add]').forEach(function (add_button) {
+					add_button.addEventListener('click', function () {
+						if (!template) {
+							return;
+						}
+						var html = template.innerHTML.replace(/__i__/g, String(next_index()));
+						var tbody = rows.querySelector('tbody') || rows;
+						var wrapper = document.createElement('tbody');
+						wrapper.innerHTML = html.trim();
+						tbody.appendChild(wrapper.firstElementChild);
+						rigging_renumber();
+						apply_rigging_language(rigging_language);
+					});
+				});
+
+				var rigging_language = '{{ current_language }}';
+
+				function apply_rigging_language(language) {
+					rigging_language = (language === 'fr' || language === 'nl') ? language : 'en';
+					rows.querySelectorAll('.lang-en-input, .lang-fr-input, .lang-nl-input').forEach(function (field) {
+						var input_language = field.classList.contains('lang-fr-input') ? 'fr' : (field.classList.contains('lang-nl-input') ? 'nl' : 'en');
+						field.style.display = input_language === rigging_language ? '' : 'none';
+					});
+					autosize_rigging_textareas();
+					document.querySelectorAll('[data-rigging-language]').forEach(function (button) {
+						var active = button.getAttribute('data-rigging-language') === rigging_language;
+						button.classList.toggle('btn-primary', active);
+						button.classList.toggle('btn-outline-secondary', active === false);
+						button.classList.toggle('active', active);
+					});
+				}
+
+				document.querySelectorAll('[data-rigging-language]').forEach(function (button) {
+					button.addEventListener('click', function () {
+						apply_rigging_language(button.getAttribute('data-rigging-language'));
+					});
+				});
+
+				window.addEventListener('resize', autosize_rigging_textareas);
+				apply_rigging_language(rigging_language);
+			}
+
+			document.addEventListener('DOMContentLoaded', function () {
+				init_rich_text_editors();
+				{% if cave is not null %}
+				init_coordinate_map();
+				{% endif %}
+				init_rigging();
+			});
+		})();
+	</script>
+{% endblock %}

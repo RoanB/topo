@@ -1,0 +1,13 @@
+{% import '_default/macro.tabler.twig' as tabler %}
+{% if env.sticky_session.proposal_result is defined %}
+	{% set proposal_result = env.sticky_session.proposal_result %}
+	{% if proposal_result.submitted is defined and proposal_result.submitted > 0 %}
+		{% set submitted_message = (proposal_result.submitted == 1 ? 'Your proposal was sent for review.' : '%count% proposals were sent for review.')|trans|replace({'%count%': proposal_result.submitted}) %}
+		{{ tabler.alert('success', submitted_message, 'It is not published yet. An admin will review it first.'|trans, true) }}
+	{% endif %}
+	{% if proposal_result.errors is defined and proposal_result.errors is not empty %}
+		{% for error in proposal_result.errors %}
+			{{ tabler.alert('danger', error, '', true) }}
+		{% endfor %}
+	{% endif %}
+{% endif %}

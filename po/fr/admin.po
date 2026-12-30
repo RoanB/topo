@@ -1,0 +1,2050 @@
+# .po file for project "topo" in Français
+
+msgid ""
+msgstr ""
+"Project-Id-Version: topo-fr.1\n"
+"PO-Revision-Date: 2026-12-30 01:26+0100\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fr\n"
+
+msgid "%count% cave"
+msgstr "%count% grotte"
+
+msgid "%count% cave entrance in view"
+msgstr "%count% entrée de grotte visible"
+
+msgid "%count% cave entrances in view"
+msgstr "%count% entrées de grotte visibles"
+
+msgid "%count% caves"
+msgstr "%count% grottes"
+
+msgid "%count% file"
+msgstr "%count% fichier"
+
+msgid "Number in circle = caves"
+msgstr "Nombre dans le cercle = grottes"
+
+msgid "Number on badge = documents"
+msgstr "Nombre sur le badge = documents"
+
+msgid "%count% documents"
+msgstr "%count% documents"
+
+msgid "%count% document"
+msgstr "%count% document"
+
+msgid "%count% file assigned."
+msgstr "%count% fichier attribué."
+
+msgid "%count% file linked to this cave."
+msgstr "%count% fichier lié à cette grotte."
+
+msgid "%count% files"
+msgstr "%count% fichiers"
+
+msgid "%count% files assigned."
+msgstr "%count% fichiers attribués."
+
+msgid "%count% files linked to this cave."
+msgstr "%count% fichiers liés à cette grotte."
+
+msgid "%count% result"
+msgstr "%count% résultat"
+
+msgid "%count% results"
+msgstr "%count% résultats"
+
+msgid "%count% rigging row saved."
+msgstr "%count% ligne d'équipement enregistrée."
+
+msgid "%count% rigging rows saved."
+msgstr "%count% lignes d'équipement enregistrées."
+
+msgid "%length% m development"
+msgstr "%length% m de développement"
+
+msgid "(capped)"
+msgstr "(plafonné)"
+
+msgid "(raster fallback)"
+msgstr "(repli raster)"
+
+msgid "(±%accuracy% m)"
+msgstr "(±%accuracy% m)"
+
+msgid "0 m deep"
+msgstr "0 m de profondeur"
+
+msgid "3D terrain"
+msgstr "Relief 3D"
+
+msgid "A name is required for a rigging list."
+msgstr "Un nom est requis pour une liste d'équipement."
+
+msgid "A name is required."
+msgstr "Un nom est requis."
+
+msgid "Actions"
+msgstr "Actions"
+
+msgid "Actions for %name%"
+msgstr "Actions pour %name%"
+
+msgid "Active"
+msgstr "Actif"
+
+msgid "Active caves"
+msgstr "Grottes actives"
+
+msgid "Active files"
+msgstr "Fichiers actifs"
+
+msgid "Add cave"
+msgstr "Ajouter une grotte"
+
+msgid "Add row"
+msgstr "Ajouter une ligne"
+
+msgid "Admin"
+msgstr "Administration"
+
+msgid "Admin accounts sign in at"
+msgstr "Les comptes administrateur se connectent sur"
+
+msgid "Admin interface"
+msgstr "Interface d'administration"
+
+msgid "Admin password recovery"
+msgstr "Récupération du mot de passe administrateur"
+
+msgid "All"
+msgstr "Tout"
+
+msgid "All caves"
+msgstr "Toutes les grottes"
+
+msgid "All countries"
+msgstr "Tous les pays"
+
+msgid "All folders"
+msgstr "Tous les dossiers"
+
+msgid "Allowed:"
+msgstr "Autorisés :"
+
+msgid "Already linked to this cave as “%name%” (#%id%)."
+msgstr "Déjà lié à cette grotte sous “%name%” (#%id%)."
+
+msgid "also %cave%"
+msgstr "aussi %cave%"
+
+msgid "Also list this topo on the picked cave page"
+msgstr "Aussi afficher ce topo sur la page de la grotte choisie"
+
+msgid "Also show on cave…"
+msgstr "Aussi afficher sur la grotte…"
+
+msgid "Any"
+msgstr "Aucun"
+
+msgid "Apply assignments"
+msgstr "Appliquer les attributions"
+
+msgid "Apply filters"
+msgstr "Appliquer les filtres"
+
+msgid "Approve"
+msgstr "Approuver"
+
+msgid "Approve & edit"
+msgstr "Approuver et modifier"
+
+msgid "approve current row"
+msgstr "approuver la ligne active"
+
+msgid "Approved “%name%”. It is now visible on the front and in the main cave list."
+msgstr "“%name%” approuvée. Elle est maintenant visible sur le front et dans la liste principale."
+
+msgid "Archive"
+msgstr "Archiver"
+
+msgid "archive"
+msgstr "archiver"
+
+msgid "Archive cave"
+msgstr "Archiver la grotte"
+
+msgid "Archive this cave?"
+msgstr "Archiver cette grotte ?"
+
+msgid "Archive this cave? It is a soft delete and can be restored."
+msgstr "Archiver cette grotte ? Il s'agit d'une suppression douce, réversible."
+
+msgid "Archive this link"
+msgstr "Archiver ce lien"
+
+msgid "Archive “%name%”? This is a soft delete and can be restored from the cave edit page."
+msgstr "Archiver “%name%” ? Il s'agit d'une suppression douce, réversible depuis la page de modification de la grotte."
+
+msgid "Archive “%name%”? This is a soft delete: files are unlinked and the cave can be restored."
+msgstr "Archiver “%name%” ? Il s'agit d'une suppression douce : les fichiers sont détachés et la grotte peut être restaurée."
+
+msgid "Archived"
+msgstr "Archivé"
+
+msgid "Archived %date%"
+msgstr "Archivé le %date%"
+
+msgid "archived %date%"
+msgstr "archivé le %date%"
+
+msgid "Archived links"
+msgstr "Liens archivés"
+
+msgid "Archived “%name%” (soft delete)."
+msgstr "“%name%” archivée (suppression douce)."
+
+msgid "As it appears on the topos. This is also the NAS cave folder name for uploads."
+msgstr "Tel qu'il apparaît sur les topos. C'est aussi le nom du dossier de la grotte sur le NAS pour les envois."
+
+msgid "Assign to cave"
+msgstr "Attribuer à une grotte"
+
+msgid "Auto-generated"
+msgstr "Généré automatiquement"
+
+msgid "Auto-generated rigging"
+msgstr "Équipement généré automatiquement"
+
+msgid "Automatic"
+msgstr "Automatique"
+
+msgid "Back to caves"
+msgstr "Retour aux grottes"
+
+msgid "Back to list"
+msgstr "Retour à la liste"
+
+msgid "Back to sign in"
+msgstr "Retour à la connexion"
+
+msgid "Base layer"
+msgstr "Fond de carte"
+
+msgid "Breadcrumbs"
+msgstr "Fil d'Ariane"
+
+msgid "Browse all"
+msgstr "Tout parcourir"
+
+msgid "Browse caves"
+msgstr "Parcourir les grottes"
+
+msgid "Browse the cave catalogue, open survey topos and explore entrances on the terrain map."
+msgstr "Parcourez le catalogue des grottes, ouvrez les topos et explorez les entrées sur la carte du terrain."
+
+msgid "By country"
+msgstr "Par pays"
+
+msgid "Cancel"
+msgstr "Annuler"
+
+msgid "Catalogue"
+msgstr "Catalogue"
+
+msgid "Cave"
+msgstr "Grotte"
+
+msgid "Cave detail"
+msgstr "Détail de la grotte"
+
+msgid "Cave details"
+msgstr "Détails de la grotte"
+
+msgid "Cave entrances and terrain"
+msgstr "Entrées de grottes et relief"
+
+msgid "Cave info"
+msgstr "Infos grotte"
+
+msgid "Cave name"
+msgstr "Nom de la grotte"
+
+msgid "Cave survey archive"
+msgstr "Archive des relevés de grottes"
+
+msgid "Caves"
+msgstr "Grottes"
+
+msgid "Caves with topos"
+msgstr "Grottes avec topos"
+
+msgid "caves you can traverse this system with"
+msgstr "grottes avec lesquelles on peut faire cette traversée"
+
+msgid "Centered on %label%."
+msgstr "Centré sur %label%."
+
+msgid "Choose a cave and files to preview the destination path(s)."
+msgstr "Choisissez une grotte et des fichiers pour prévisualiser les chemins de destination."
+
+msgid "Choose a cave first"
+msgstr "Choisissez d'abord une grotte"
+
+msgid "Choose a cave first."
+msgstr "Choisissez d'abord une grotte."
+
+msgid "Choose a GeoJSON and/or CSV export to import."
+msgstr "Choisissez une exportation GeoJSON et/ou CSV à importer."
+
+msgid "Choose a new admin password"
+msgstr "Choisissez un nouveau mot de passe administrateur"
+
+msgid "Choose a new password"
+msgstr "Choisissez un nouveau mot de passe"
+
+msgid "Choose at least one file to upload."
+msgstr "Choisissez au moins un fichier à envoyer."
+
+msgid "Choose or drop files"
+msgstr "Choisir ou déposer des fichiers"
+
+msgid "CLI equivalent:"
+msgstr "Équivalent en ligne de commande :"
+
+msgid "Click a row to make it current."
+msgstr "Cliquez sur une ligne pour la rendre active."
+
+msgid "Click the map or drag the pin to set the entrance point."
+msgstr "Cliquez sur la carte ou déplacez le marqueur pour placer l'entrée."
+
+msgid "Close"
+msgstr "Fermer"
+
+msgid "Close details"
+msgstr "Fermer les détails"
+
+msgid "Collapse filters"
+msgstr "Replier les filtres"
+
+msgid "Commune"
+msgstr "Commune"
+
+msgid "Commune (free text)"
+msgstr "Commune (texte libre)"
+
+msgid "Commune contains"
+msgstr "Commune contient"
+
+msgid "Commune focus"
+msgstr "Focus commune"
+
+msgid "Condition"
+msgstr "État"
+
+msgid "contributors"
+msgstr "contributeurs"
+
+msgid "Coordinates"
+msgstr "Coordonnées"
+
+msgid "Coordinates saved."
+msgstr "Coordonnées enregistrées."
+
+msgid "Could not link the existing row: %message%"
+msgstr "Impossible de lier la ligne existante : %message%"
+
+msgid "Could not resolve the preview path."
+msgstr "Impossible de déterminer le chemin de prévisualisation."
+
+msgid "Countries"
+msgstr "Pays"
+
+msgid "Country"
+msgstr "Pays"
+
+msgid "Country and province fall back to “%folder%” (province falls back to the commune first)."
+msgstr "Le pays et la province retombent sur “%folder%” (la province retombe d'abord sur la commune)."
+
+msgid "Country folder"
+msgstr "Dossier pays"
+
+msgid "Create rigging list"
+msgstr "Créer une liste d'équipement"
+
+msgid "Created"
+msgstr "Créé"
+
+msgid "CSV export (supplement)"
+msgstr "Exportation CSV (complément)"
+
+msgid "Dark"
+msgstr "Sombre"
+
+msgid "Dashboard"
+msgstr "Tableau de bord"
+
+msgid "Data quality"
+msgstr "Qualité des données"
+
+msgid "Delete list"
+msgstr "Supprimer la liste"
+
+msgid "Delete this row"
+msgstr "Supprimer cette ligne"
+
+msgid "Depth"
+msgstr "Profondeur"
+
+msgid "depth %depth% m"
+msgstr "profondeur %depth% m"
+
+msgid "Depth (m)"
+msgstr "Profondeur (m)"
+
+msgid "Depth ≤"
+msgstr "Profondeur ≤"
+
+msgid "Depth ≥"
+msgstr "Profondeur ≥"
+
+msgid "Description"
+msgstr "Description"
+
+msgid "Description (English)"
+msgstr "Description (anglais)"
+
+msgid "Description (Français)"
+msgstr "Description (français)"
+
+msgid "Description (Nederlands)"
+msgstr "Description (néerlandais)"
+
+msgid "Destination folder"
+msgstr "Dossier de destination"
+
+msgid "Destination preview"
+msgstr "Aperçu de la destination"
+
+msgid "Development"
+msgstr "Développement"
+
+msgid "development %length% m"
+msgstr "développement %length% m"
+
+msgid "Development (m)"
+msgstr "Développement (m)"
+
+msgid "Development ≤"
+msgstr "Développement ≤"
+
+msgid "Development ≥"
+msgstr "Développement ≥"
+
+msgid "Development: %length% m"
+msgstr "Développement : %length% m"
+
+msgid "Download"
+msgstr "Télécharger"
+
+msgid "Drop files here or click to browse"
+msgstr "Déposez des fichiers ici ou cliquez pour parcourir"
+
+msgid "Drop images here or click to upload"
+msgstr "Déposez des images ici ou cliquez pour les envoyer"
+
+msgid "duplicate content"
+msgstr "contenu en double"
+
+msgid "Duplicate content already linked to the same cave is reported and not uploaded."
+msgstr "Le contenu déjà lié à la même grotte est signalé et n'est pas envoyé."
+
+msgid "E-mail address"
+msgstr "Adresse e-mail"
+
+msgid "e.g. 2024"
+msgstr "p. ex. 2024"
+
+msgid "e.g. Belgian Cave Guide"
+msgstr "p. ex. Belgian Cave Guide"
+
+msgid "e.g. Central Part"
+msgstr "p. ex. Partie centrale"
+
+msgid "e.g. plan, coupe, fiche"
+msgstr "p. ex. plan, coupe, fiche"
+
+msgid "Edit"
+msgstr "Modifier"
+
+msgid "edit"
+msgstr "modifier"
+
+msgid "Edit cave"
+msgstr "Modifier la grotte"
+
+msgid "Editing %count% row for %name%. Every list stays editable."
+msgstr "Modification de %count% ligne pour %name%. Toutes les listes restent modifiables."
+
+msgid "Editing %count% rows for %name%. Every list stays editable."
+msgstr "Modification de %count% lignes pour %name%. Toutes les listes restent modifiables."
+
+msgid "Enlarge picture"
+msgstr "Agrandir l'image"
+
+msgid "Enter"
+msgstr "Entrer"
+
+msgid "enter one side, exit the other"
+msgstr "entrer d'un côté, sortir de l'autre"
+
+msgid "Enter the shared password"
+msgstr "Saisissez le mot de passe partagé"
+
+msgid "Enter your e-mail address and you will receive a link to choose a new password."
+msgstr "Saisissez votre adresse e-mail et vous recevrez un lien pour choisir un nouveau mot de passe."
+
+msgid "Entrance"
+msgstr "Entrée"
+
+msgid "Entrance coordinates"
+msgstr "Coordonnées de l'entrée"
+
+msgid "Europe"
+msgstr "Europe"
+
+msgid "European"
+msgstr "Européen"
+
+msgid "Existing folder"
+msgstr "Dossier existant"
+
+msgid "Explore cave entrances with hillshading, contour lines and optional 3D terrain, or switch to a topographic raster map."
+msgstr "Explorez les entrées de grottes avec ombrage, courbes de niveau et relief 3D optionnel, ou passez à une carte raster topographique."
+
+msgid "Explore cave entrances with terrain context. Choose a map layer and filters in the sidebar."
+msgstr "Explorez les entrées de grottes dans leur contexte. Choisissez une couche de carte et des filtres dans la barre latérale."
+
+msgid "Favorite topo"
+msgstr "Topo favori"
+
+msgid "File"
+msgstr "Fichier"
+
+msgid "File or folder"
+msgstr "Fichier ou dossier"
+
+msgid "File preview"
+msgstr "Aperçu du fichier"
+
+msgid "Filename or path"
+msgstr "Nom de fichier ou chemin"
+
+msgid "Files"
+msgstr "Fichiers"
+
+msgid "Filter"
+msgstr "Filtrer"
+
+msgid "Filters"
+msgstr "Filtres"
+
+msgid "Fit the visible caves"
+msgstr "Ajuster aux grottes visibles"
+
+msgid "Focus on commune"
+msgstr "Centrer sur la commune"
+
+msgid "Folder"
+msgstr "Dossier"
+
+msgid "for “%name%”"
+msgstr "pour “%name%”"
+
+msgid "Forgot password"
+msgstr "Mot de passe oublié"
+
+msgid "Forgot password?"
+msgstr "Mot de passe oublié ?"
+
+msgid "Free text"
+msgstr "Texte libre"
+
+msgid "from"
+msgstr "du"
+
+msgid "Full map"
+msgstr "Carte complète"
+
+msgid "Fullscreen"
+msgstr "Plein écran"
+
+msgid "Fullscreen map"
+msgstr "Carte en plein écran"
+
+msgid "Gallery"
+msgstr "Galerie"
+
+msgid "GeoJSON export (master: coordinates and entrance URL)"
+msgstr "Exportation GeoJSON (fichier principal : coordonnées et URL de l'entrée)"
+
+msgid "Geolocation is not available in this browser."
+msgstr "La géolocalisation n'est pas disponible dans ce navigateur."
+
+msgid "Getting your position…"
+msgstr "Localisation de votre position…"
+
+msgid "Grottocenter ID"
+msgstr "ID Grottocenter"
+
+msgid "Grottocenter import"
+msgstr "Import Grottocenter"
+
+msgid "Grottocenter import failed: %message%"
+msgstr "Échec de l'import Grottocenter : %message%"
+
+msgid "Grottocenter import finished: %imported% imported, %updated% updated, %skipped% skipped."
+msgstr "Import Grottocenter terminé : %imported% importés, %updated% mis à jour, %skipped% ignorés."
+
+msgid "Has files"
+msgstr "A des fichiers"
+
+msgid "Has topos"
+msgstr "A des topos"
+
+msgid "Hello,"
+msgstr "Bonjour,"
+
+msgid "Hide filters"
+msgstr "Masquer les filtres"
+
+msgid "How it works"
+msgstr "Fonctionnement"
+
+msgid "If that e-mail address belongs to an account, a reset link has been sent."
+msgstr "Si cette adresse e-mail correspond à un compte, un lien de réinitialisation a été envoyé."
+
+msgid "If this was you, open the following link within two hours to choose a new password:"
+msgstr "Si c'était vous, ouvrez le lien suivant dans les deux heures pour choisir un nouveau mot de passe :"
+
+msgid "If you did not request this, you can safely ignore this mail and your current password will keep working."
+msgstr "Si vous n'êtes pas à l'origine de cette demande, vous pouvez ignorer ce message. Votre mot de passe actuel reste valable."
+
+msgid "Import"
+msgstr "Importer"
+
+msgid "Import & NAS"
+msgstr "Import & NAS"
+
+msgid "In traversée"
+msgstr "En traversée"
+
+msgid "Internal notes"
+msgstr "Notes internes"
+
+msgid "Internal only: shown on the cave detail page, never on the share page or any anonymous endpoint."
+msgstr "Interne uniquement : visible sur la page de détail de la grotte, jamais sur la page de partage ni sur un point d'accès anonyme."
+
+msgid "Informational only; not applied on approval."
+msgstr "À titre indicatif uniquement ; non appliqué lors de l'approbation."
+
+msgid "Invalid CSRF token. Reload the page and try again."
+msgstr "Jeton CSRF invalide. Rechargez la page et réessayez."
+
+msgid "Invalid e-mail or password."
+msgstr "Adresse e-mail ou mot de passe invalide."
+
+msgid "Invalid password."
+msgstr "Mot de passe invalide."
+
+msgid "Keyboard shortcuts:"
+msgstr "Raccourcis clavier :"
+
+msgid "Label (optional)"
+msgstr "Libellé (facultatif)"
+
+msgid "Language"
+msgstr "Langue"
+
+msgid "Latitude"
+msgstr "Latitude"
+
+msgid "Legacy visibility hint: ≥20 m or files."
+msgstr "Ancien indice de visibilité : ≥20 m ou fichiers."
+
+msgid "Light"
+msgstr "Clair"
+
+msgid "Likely interesting"
+msgstr "Probablement intéressant"
+
+msgid "Link another cave…"
+msgstr "Lier une autre grotte…"
+
+msgid "Link archived. The file is unassigned again and will never be matched back to this cave automatically."
+msgstr "Lien archivé. Le fichier est de nouveau non attribué et ne sera plus associé automatiquement à cette grotte."
+
+msgid "Link archived. The file is unassigned again and will not be matched back to this cave automatically."
+msgstr "Lien archivé. Le fichier est de nouveau non attribué et ne sera pas associé automatiquement à cette grotte."
+
+msgid "Link as a traversée"
+msgstr "Lier comme traversée"
+
+msgid "Link existing row"
+msgstr "Lier la ligne existante"
+
+msgid "Link restored."
+msgstr "Lien restauré."
+
+msgid "Link selected files"
+msgstr "Lier les fichiers sélectionnés"
+
+msgid "Link selected sgraffiti"
+msgstr "Lier les sgraffitis sélectionnés"
+
+msgid "Link sgraffiti"
+msgstr "Lier des sgraffitis"
+
+msgid "linked"
+msgstr "lié"
+
+msgid "Linked as a traversée with %cave%."
+msgstr "Lié comme traversée avec %cave%."
+
+msgid "linked to the chosen cave and marked favorite when requested."
+msgstr "lié à la grotte choisie et marqué comme favori si demandé."
+
+msgid "Loading caves in view…"
+msgstr "Chargement des grottes visibles…"
+
+msgid "Show all caves"
+msgstr "Afficher toutes les grottes"
+
+msgid "No caves match the current filters."
+msgstr "Aucune grotte ne correspond aux filtres actuels."
+
+msgid "Loading all caves…"
+msgstr "Chargement de toutes les grottes…"
+
+msgid "Loading description…"
+msgstr "Chargement de la description…"
+
+msgid "Loading more results…"
+msgstr "Chargement de plus de résultats…"
+
+msgid "Loading…"
+msgstr "Chargement…"
+
+msgid "Location (commune)"
+msgstr "Localisation (commune)"
+
+msgid "Log out"
+msgstr "Déconnexion"
+
+msgid "Longitude"
+msgstr "Longitude"
+
+msgid "Map"
+msgstr "Carte"
+
+msgid "Map filters"
+msgstr "Filtres de la carte"
+
+msgid "Map layer"
+msgstr "Couche de carte"
+
+msgid "Map ©"
+msgstr "Carte ©"
+
+msgid "Mark this rigging list as auto-generated. The front shows a warning with an explanation."
+msgstr "Marquez cette liste d'équipement comme générée automatiquement. Le site affiche un avertissement avec une explication."
+
+msgid "Material"
+msgstr "Matériel"
+
+msgid "Material (EN)"
+msgstr "Matériel (EN)"
+
+msgid "Material (FR)"
+msgstr "Matériel (FR)"
+
+msgid "Material (NL)"
+msgstr "Matériel (NL)"
+
+msgid "Max %size% MB per file."
+msgstr "Max %size% Mo par fichier."
+
+msgid "Measurements"
+msgstr "Mesures"
+
+msgid "More actions for %name%"
+msgstr "Plus d'actions pour %name%"
+
+msgid "Move down"
+msgstr "Déplacer vers le bas"
+
+msgid "Move up"
+msgstr "Déplacer vers le haut"
+
+msgid "My position"
+msgstr "Ma position"
+
+msgid "Name"
+msgstr "Nom"
+
+msgid "Name contains"
+msgstr "Nom contient"
+
+msgid "Name or commune"
+msgstr "Nom ou commune"
+
+msgid "NAS & indexing"
+msgstr "NAS & indexation"
+
+msgid "NAS & uploads"
+msgstr "NAS & envois"
+
+msgid "NAS configured"
+msgstr "NAS configuré"
+
+msgid "NAS not configured"
+msgstr "NAS non configuré"
+
+msgid "never on the share page"
+msgstr "jamais sur la page de partage"
+
+msgid "New"
+msgstr "Nouveau"
+
+msgid "New cave"
+msgstr "Nouvelle grotte"
+
+msgid "New list name"
+msgstr "Nom de la nouvelle liste"
+
+msgid "New password"
+msgstr "Nouveau mot de passe"
+
+msgid "New rigging list"
+msgstr "Nouvelle liste d'équipement"
+
+msgid "New rigging list created."
+msgstr "Nouvelle liste d'équipement créée."
+
+msgid "Next"
+msgstr "Suivant"
+
+msgid "No"
+msgstr "Non"
+
+msgid "no"
+msgstr "non"
+
+msgid "No caves match these filters."
+msgstr "Aucune grotte ne correspond à ces filtres."
+
+msgid "No caves yet."
+msgstr "Pas encore de grottes."
+
+msgid "No commune found."
+msgstr "Aucune commune trouvée."
+
+msgid "No country data yet."
+msgstr "Pas encore de données par pays."
+
+msgid "No description available yet."
+msgstr "Pas encore de description disponible."
+
+msgid "No entrance coordinates recorded for this cave."
+msgstr "Aucune coordonnée d'entrée enregistrée pour cette grotte."
+
+msgid "No gallery pictures yet."
+msgstr "Pas encore d'images dans la galerie."
+
+msgid "No linked caves yet."
+msgstr "Pas encore de grottes liées."
+
+msgid "No results found"
+msgstr "Aucun résultat trouvé"
+
+msgid "No rigging list available yet."
+msgstr "Pas encore de liste d'équipement disponible."
+
+msgid "No rigging lists yet for this cave."
+msgstr "Pas encore de liste d'équipement pour cette grotte."
+
+msgid "No topos"
+msgstr "Pas de topos"
+
+msgid "No topos linked to this cave yet."
+msgstr "Pas encore de topos liés à cette grotte."
+
+msgid "No topos linked to this cave yet. Scan the NAS, assign unassigned files, or upload a topo."
+msgstr "Pas encore de topos liés à cette grotte. Scannez le NAS, attribuez des fichiers non attribués ou envoyez un topo."
+
+msgid "No traversée"
+msgstr "Pas de traversée"
+
+msgid "No unassigned files match these filters. The queue is empty."
+msgstr "Aucun fichier non attribué ne correspond à ces filtres. La file est vide."
+
+msgid "No unvalidated caves match these filters."
+msgstr "Aucune grotte non validée ne correspond à ces filtres."
+
+msgid "No validated caves yet."
+msgstr "Pas encore de grottes validées."
+
+msgid "None selected"
+msgstr "Aucune sélection"
+
+msgid "Not found"
+msgstr "Introuvable"
+
+msgid "Note"
+msgstr "Remarque"
+
+msgid "Note (EN)"
+msgstr "Remarque (EN)"
+
+msgid "Note (FR)"
+msgstr "Remarque (FR)"
+
+msgid "Note (NL)"
+msgstr "Remarque (NL)"
+
+msgid "On success a"
+msgstr "En cas de succès, une"
+
+msgid "One language is shown at a time. All languages are saved together."
+msgstr "Une seule langue est affichée à la fois. Toutes les langues sont enregistrées ensemble."
+
+msgid "Open cave"
+msgstr "Ouvrir la grotte"
+
+msgid "Open cave detail"
+msgstr "Ouvrir le détail de la grotte"
+
+msgid "Open file"
+msgstr "Ouvrir le fichier"
+
+msgid "Open full map"
+msgstr "Ouvrir la carte complète"
+
+msgid "Open in Grottocenter"
+msgstr "Ouvrir dans Grottocenter"
+
+msgid "Open user menu"
+msgstr "Ouvrir le menu utilisateur"
+
+msgid "OpenFreeMap vector map with hillshade and contour lines from Mapterhorn, plus optional 3D terrain."
+msgstr "Carte vectorielle OpenFreeMap avec ombrage et courbes de niveau de Mapterhorn, plus relief 3D optionnel."
+
+msgid "OpenStreetMap standard street map, useful as a simple reference background."
+msgstr "Carte routière standard OpenStreetMap, utile comme fond de référence simple."
+
+msgid "OpenTopoMap topographic raster with contour lines and hillshade from OpenStreetMap and SRTM data."
+msgstr "Raster topographique OpenTopoMap avec courbes de niveau et ombrage issus d'OpenStreetMap et des données SRTM."
+
+msgid "Password"
+msgstr "Mot de passe"
+
+msgid "Pick a cave to also list this topo on"
+msgstr "Choisissez une grotte où afficher aussi ce topo"
+
+msgid "Pitch"
+msgstr "Puits"
+
+msgid "Pitch (EN)"
+msgstr "Puits (EN)"
+
+msgid "Pitch (FR)"
+msgstr "Puits (FR)"
+
+msgid "Pitch (NL)"
+msgstr "Puits (NL)"
+
+msgid "Please enter %n% or more characters"
+msgstr "Saisissez au moins %n% caractères"
+
+msgid "Please enter a password."
+msgstr "Saisissez un mot de passe."
+
+msgid "Please enter a valid e-mail address."
+msgstr "Saisissez une adresse e-mail valide."
+
+msgid "Position: %latitude%, %longitude%"
+msgstr "Position : %latitude%, %longitude%"
+
+msgid "Previous"
+msgstr "Précédent"
+
+msgid "Private grotto and cave-survey archive"
+msgstr "Archive privée de grottes et de relevés"
+
+msgid "Private grotto and cave-survey archive. Validated caves appear on the front; unvalidated catalogue rows are triaged separately."
+msgstr "Archive privée de grottes et de relevés. Les grottes validées apparaissent sur le front ; les lignes non validées du catalogue sont triées séparément."
+
+msgid "Private index"
+msgstr "Index privé"
+
+msgid "Province"
+msgstr "Province"
+
+msgid "province"
+msgstr "province"
+
+msgid "Province (optional)"
+msgstr "Province (facultatif)"
+
+msgid "Quality"
+msgstr "Qualité"
+
+msgid "Quick actions"
+msgstr "Actions rapides"
+
+msgid "Recently updated caves"
+msgstr "Grottes mises à jour récemment"
+
+msgid "Recently validated caves"
+msgstr "Grottes validées récemment"
+
+msgid "Record"
+msgstr "Fiche"
+
+msgid "rejected"
+msgstr "rejeté"
+
+msgid "Rematch failed: %message%"
+msgstr "Échec de la nouvelle correspondance : %message%"
+
+msgid "Rematch finished: %files% files scanned, %matched% matched, %unmatched% unmatched."
+msgstr "Nouvelle correspondance terminée : %files% fichiers analysés, %matched% associés, %unmatched% non associés."
+
+msgid "Rematch unassigned files"
+msgstr "Relancer la correspondance des fichiers non attribués"
+
+msgid "Remove the rigging list “%name%”? It disappears from the picker and every page. Its rows stay in the database."
+msgstr "Supprimer la liste d'équipement “%name%” ? Elle disparaît du sélecteur et de toutes les pages. Ses lignes restent dans la base de données."
+
+msgid "Remove the star"
+msgstr "Retirer l'étoile"
+
+msgid "Remove this additional link from this cave?"
+msgstr "Retirer ce lien supplémentaire de cette grotte ?"
+
+msgid "Remove this list from the picker and every page. The rows are kept in the database."
+msgstr "Retirer cette liste du sélecteur et de toutes les pages. Les lignes sont conservées dans la base de données."
+
+msgid "Repeat new password"
+msgstr "Répéter le nouveau mot de passe"
+
+msgid "Reset"
+msgstr "Réinitialiser"
+
+msgid "Reset filters"
+msgstr "Réinitialiser les filtres"
+
+msgid "Rest of the world"
+msgstr "Reste du monde"
+
+msgid "Rest of world"
+msgstr "Reste du monde"
+
+msgid "Restore"
+msgstr "Restaurer"
+
+msgid "Restore archived cave"
+msgstr "Restaurer la grotte archivée"
+
+msgid "Restore the link"
+msgstr "Restaurer le lien"
+
+msgid "Restore this link?"
+msgstr "Restaurer ce lien ?"
+
+msgid "Restore this link? The refusal is lifted and the file is linked to this cave again."
+msgstr "Restaurer ce lien ? Le refus est levé et le fichier est de nouveau lié à cette grotte."
+
+msgid "result"
+msgstr "résultat"
+
+msgid "results"
+msgstr "résultats"
+
+msgid "Results load for the current map view; press Filter to apply the selected filters and fit the map to all matching caves."
+msgstr "Les résultats se chargent pour la vue actuelle de la carte ; appuyez sur Filtrer pour appliquer les filtres choisis et cadrer la carte sur toutes les grottes correspondantes."
+
+msgid "Review"
+msgstr "Vérifier"
+
+msgid "Review queue"
+msgstr "File de vérification"
+
+msgid "Rigging"
+msgstr "Équipement"
+
+msgid "Rigging input language"
+msgstr "Langue de saisie de l'équipement"
+
+msgid "Rigging list"
+msgstr "Liste d'équipement"
+
+msgid "Rigging list removed. Its rows stay in the database."
+msgstr "Liste d'équipement supprimée. Ses lignes restent dans la base de données."
+
+msgid "Rigging lists"
+msgstr "Listes d'équipement"
+
+msgid "Root folder"
+msgstr "Dossier racine"
+
+msgid "Rope length"
+msgstr "Longueur de corde"
+
+msgid "rope lengths per pitch"
+msgstr "longueurs de corde par puits"
+
+msgid "rope lengths per pitch, one list per path"
+msgstr "longueurs de corde par puits, une liste par itinéraire"
+
+msgid "row is indexed with"
+msgstr "ligne est indexée avec"
+
+msgid "Run the matcher over every active unassigned file? Existing links are never changed."
+msgstr "Lancer la correspondance sur chaque fichier actif non attribué ? Les liens existants ne sont jamais modifiés."
+
+msgid "Same name in this commune"
+msgstr "Même nom dans cette commune"
+
+msgid "Save cave"
+msgstr "Enregistrer la grotte"
+
+msgid "Save coordinates"
+msgstr "Enregistrer les coordonnées"
+
+msgid "Save the cave first to add coordinates, files, traversées and rigging lists."
+msgstr "Enregistrez d'abord la grotte pour ajouter des coordonnées, des fichiers, des traversées et des listes d'équipement."
+
+msgid "Save “%name%”"
+msgstr "Enregistrer “%name%”"
+
+msgid "Search"
+msgstr "Rechercher"
+
+msgid "Search a cave…"
+msgstr "Rechercher une grotte…"
+
+msgid "Search a commune…"
+msgstr "Rechercher une commune…"
+
+msgid "Search caves…"
+msgstr "Rechercher des grottes…"
+
+msgid "Search files…"
+msgstr "Rechercher des fichiers…"
+
+msgid "Search options"
+msgstr "Options de recherche"
+
+msgid "Search results"
+msgstr "Résultats de recherche"
+
+msgid "Search triage…"
+msgstr "Rechercher dans le tri…"
+
+msgid "Searching…"
+msgstr "Recherche…"
+
+msgid "Search…"
+msgstr "Rechercher…"
+
+msgid "Section"
+msgstr "Section"
+
+msgid "Section (EN)"
+msgstr "Section (EN)"
+
+msgid "Section (FR)"
+msgstr "Section (FR)"
+
+msgid "Section (NL)"
+msgstr "Section (NL)"
+
+msgid "Send reset link"
+msgstr "Envoyer le lien de réinitialisation"
+
+msgid "Set as favorite topo for this cave"
+msgstr "Définir comme topo favori pour cette grotte"
+
+msgid "Set this point"
+msgstr "Définir ce point"
+
+msgid "Sgraffiti"
+msgstr "Sgraffitis"
+
+msgid "Share page"
+msgstr "Page de partage"
+
+msgid "Show archived"
+msgstr "Afficher les archivées"
+
+msgid "Show filters"
+msgstr "Afficher les filtres"
+
+msgid "Show password"
+msgstr "Afficher le mot de passe"
+
+msgid "Showing caves in the current map view."
+msgstr "Affichage des grottes visibles sur la carte actuelle."
+
+msgid "Sign in"
+msgstr "Se connecter"
+
+msgid "Sign in to the admin interface"
+msgstr "Se connecter à l'interface d'administration"
+
+msgid "Similar in %location%"
+msgstr "Similaire à %location%"
+
+msgid "Similar name in this commune"
+msgstr "Nom similaire dans cette commune"
+
+msgid "Someone requested a password reset for your Topo index admin account."
+msgstr "Quelqu'un a demandé une réinitialisation du mot de passe pour votre compte administrateur Topo index."
+
+msgid "Source (optional)"
+msgstr "Source (facultatif)"
+
+msgid "Star as favorite"
+msgstr "Ajouter aux favoris"
+
+msgid "start as a copy of “%name%”"
+msgstr "commencer comme copie de “%name%”"
+
+msgid "Store new password"
+msgstr "Enregistrer le nouveau mot de passe"
+
+msgid "Street map"
+msgstr "Carte routière"
+
+msgid "Street raster"
+msgstr "Raster routier"
+
+msgid "Style"
+msgstr "Style"
+
+msgid "Suggested"
+msgstr "Suggéré"
+
+msgid "Suggested files"
+msgstr "Fichiers suggérés"
+
+msgid "Terrain map"
+msgstr "Carte du terrain"
+
+msgid "Terrain vector"
+msgstr "Vecteur de terrain"
+
+msgid "That cave already has this topo."
+msgstr "Cette grotte possède déjà ce topo."
+
+msgid "That cave could not be linked as a traversée."
+msgstr "Impossible de lier cette grotte comme traversée."
+
+msgid "That cave has the topo already."
+msgstr "Cette grotte a déjà ce topo."
+
+msgid "That link is no longer here."
+msgstr "Ce lien n'existe plus."
+
+msgid "That link or cave could not be found."
+msgstr "Ce lien ou cette grotte est introuvable."
+
+msgid "That rigging list is no longer here."
+msgstr "Cette liste d'équipement n'existe plus."
+
+msgid "The browser reports an accuracy of ±%accuracy% m (more than 100 m). Use this point anyway?"
+msgstr "Le navigateur signale une précision de ±%accuracy% m (plus de 100 m). Utiliser ce point quand même ?"
+
+msgid "The cave has been archived (soft delete)."
+msgstr "La grotte a été archivée (suppression douce)."
+
+msgid "The cave has been archived (soft delete). You can restore it from the archived filter."
+msgstr "La grotte a été archivée (suppression douce). Vous pouvez la restaurer via le filtre archivé."
+
+msgid "The cave has been restored."
+msgstr "La grotte a été restaurée."
+
+msgid "The cave has been saved."
+msgstr "La grotte a été enregistrée."
+
+msgid "The cave page you asked for does not exist, is archived, or has not been validated."
+msgstr "La page de la grotte demandée n'existe pas, est archivée ou n'a pas été validée."
+
+msgid "The cave page you asked for does not exist."
+msgstr "La page de la grotte demandée n'existe pas."
+
+msgid "The cave was approved and is now visible on the front."
+msgstr "La grotte a été approuvée et est maintenant visible sur le front."
+
+msgid "The caves could not be loaded."
+msgstr "Les grottes n'ont pas pu être chargées."
+
+msgid "The coordinates are invalid."
+msgstr "Les coordonnées sont invalides."
+
+msgid "The destination is"
+msgstr "La destination est"
+
+msgid "The existing file row was linked to the cave."
+msgstr "La ligne de fichier existante a été liée à la grotte."
+
+msgid "The file could not be loaded from the NAS."
+msgstr "Le fichier n'a pas pu être chargé depuis le NAS."
+
+msgid "The file could not be loaded."
+msgstr "Le fichier n'a pas pu être chargé."
+
+msgid "The file is no longer available on the NAS."
+msgstr "Le fichier n'est plus disponible sur le NAS."
+
+msgid "The file is validated (extension, finfo MIME, zero-byte and size limits) before any NAS write. It is uploaded to a temporary remote name and renamed into place atomically; any failure removes the temporary local and remote files and leaves"
+msgstr "Le fichier est validé (extension, MIME finfo, limites de taille et de zéro octet) avant toute écriture sur le NAS. Il est envoyé sous un nom distant temporaire puis renommé atomiquement ; en cas d'échec, les fichiers temporaires locaux et distants sont supprimés et"
+
+msgid "The full NAS walk runs from the command line:"
+msgstr "Le parcours complet du NAS se lance en ligne de commande :"
+
+msgid "The NAS could not be reached: %message%"
+msgstr "Impossible d'atteindre le NAS : %message%"
+
+msgid "The NAS could not be reached: the file cannot be streamed right now."
+msgstr "Impossible d'atteindre le NAS : le fichier ne peut pas être diffusé tout de suite."
+
+msgid "The NAS is not configured in config/environment.php."
+msgstr "Le NAS n'est pas configuré dans config/environment.php."
+
+msgid "The NAS is not configured in config/environment.php; uploads will fail until it is."
+msgstr "Le NAS n'est pas configuré dans config/environment.php ; les envois échoueront tant que ce ne sera pas fait."
+
+msgid "The new point is %distance% m from the current entrance point (more than 1 km). Use this point anyway?"
+msgstr "Le nouveau point est à %distance% m de l'entrée actuelle (plus de 1 km). Utiliser ce point quand même ?"
+
+msgid "The password must be at least 8 characters."
+msgstr "Le mot de passe doit contenir au moins 8 caractères."
+
+msgid "The passwords do not match."
+msgstr "Les mots de passe ne correspondent pas."
+
+msgid "The same import is available from the command line:"
+msgstr "La même importation est disponible en ligne de commande :"
+
+msgid "The shared front password is not configured yet. Set it with <code>php util/bin/front-password &lt;password&gt;</code>."
+msgstr "Le mot de passe partagé du front n'est pas encore configuré. Définissez-le avec <code>php util/bin/front-password &lt;password&gt;</code>."
+
+msgid "The topo is no longer listed on %cave%."
+msgstr "Le topo n'est plus listé sur %cave%."
+
+msgid "The topo is now also listed on %cave%."
+msgstr "Le topo est maintenant aussi listé sur %cave%."
+
+msgid "Theme"
+msgstr "Thème"
+
+msgid "There already is a rigging list with that name for this cave."
+msgstr "Il existe déjà une liste d'équipement de ce nom pour cette grotte."
+
+msgid "There is deliberately no web scan button. Run the incremental NAS scan from the shared-host shell:"
+msgstr "Il n'y a volontairement pas de bouton de scan web. Lancez le scan incrémental du NAS depuis le shell de l'hôte partagé :"
+
+msgid "This account does not have access to the admin interface."
+msgstr "Ce compte n'a pas accès à l'interface d'administration."
+
+msgid "This link does not resolve"
+msgstr "Ce lien ne mène nulle part"
+
+msgid "This list holds no rows yet."
+msgstr "Cette liste ne contient encore aucune ligne."
+
+msgid "This page does not resolve"
+msgstr "Cette page ne mène nulle part"
+
+msgid "This report has already been submitted"
+msgstr "Ce rapport a déjà été soumis"
+
+msgid "This reset link is not valid anymore. Request a new one below."
+msgstr "Ce lien de réinitialisation n'est plus valide. Demandez-en un nouveau ci-dessous."
+
+msgid "This rigging list was generated automatically from the available topo sources. It may be incomplete or contain errors. Always check it against the original topo before using it."
+msgstr "Cette liste d'équipement a été générée automatiquement à partir des sources topographiques disponibles. Elle peut être incomplète ou contenir des erreurs. Vérifiez-la toujours par rapport au topo original avant de l'utiliser."
+
+msgid "till"
+msgstr "au"
+
+msgid "Toggle navigation"
+msgstr "Basculer la navigation"
+
+msgid "Too many failed attempts. Wait 15 minutes and try again."
+msgstr "Trop de tentatives échouées. Attendez 15 minutes et réessayez."
+
+msgid "Topo index"
+msgstr "Topo index"
+
+msgid "Topo index admin"
+msgstr "Topo index administration"
+
+msgid "Topo index: password reset"
+msgstr "Topo index : réinitialisation du mot de passe"
+
+msgid "topo of %cave%"
+msgstr "topo de %cave%"
+
+msgid "Topographic map"
+msgstr "Carte topographique"
+
+msgid "Topographic raster"
+msgstr "Raster topographique"
+
+msgid "Topos"
+msgstr "Topos"
+
+msgid "Topos available"
+msgstr "Topos disponibles"
+
+msgid "Transport"
+msgstr "Transport"
+
+msgid "Traversée link removed."
+msgstr "Lien traversée supprimé."
+
+msgid "Triage"
+msgstr "Tri"
+
+msgid "Triage (%count%)"
+msgstr "Tri (%count%)"
+
+msgid "Triage queue"
+msgstr "File de tri"
+
+msgid "Unarchive"
+msgstr "Désarchiver"
+
+msgid "unarchive"
+msgstr "désarchiver"
+
+msgid "Unarchived “%name%”. It is back in the triage queue."
+msgstr "“%name%” désarchivée. Elle est de retour dans la file de triage."
+
+msgid "Unassigned"
+msgstr "Non attribué"
+
+msgid "Unassigned files"
+msgstr "Fichiers non attribués"
+
+msgid "unknown error"
+msgstr "erreur inconnue"
+
+msgid "Unlink"
+msgstr "Détacher"
+
+msgid "Unlink %cave% from this traversée?"
+msgstr "Détacher %cave% de cette traversée ?"
+
+msgid "Unlink from %cave%"
+msgstr "Détacher de %cave%"
+
+msgid "Unlink from this cave"
+msgstr "Détacher de cette grotte"
+
+msgid "Unlink this file from this cave? It returns to the unassigned pool and will never be matched back to this cave automatically."
+msgstr "Détacher ce fichier de cette grotte ? Il retourne dans le pool des fichiers non attribués et ne sera plus associé automatiquement à cette grotte."
+
+msgid "Unlink this file from this cave? It returns to the unassigned pool and will never be matched to this cave again. Restore it from the archived links below."
+msgstr "Détacher ce fichier de cette grotte ? Il retourne dans le pool des fichiers non attribués et ne sera plus jamais associé à cette grotte. Restaurez-le via les liens archivés ci-dessous."
+
+msgid "Unlink this topo from %cave%?"
+msgstr "Détacher ce topo de %cave% ?"
+
+msgid "unlinked %date%"
+msgstr "détaché le %date%"
+
+msgid "unlinked from this cave. Never matched back automatically."
+msgstr "détaché de cette grotte. Plus jamais associé automatiquement."
+
+msgid "untouched."
+msgstr "intact."
+
+msgid "Unvalidated"
+msgstr "Non validé"
+
+msgid "unvalidated"
+msgstr "non validé"
+
+msgid "Unvalidated caves"
+msgstr "Grottes non validées"
+
+msgid "Unvalidated only"
+msgstr "Non validées uniquement"
+
+msgid "Unvalidated triage"
+msgstr "Tri des non-validées"
+
+msgid "Updated"
+msgstr "Mis à jour"
+
+msgid "updated %date%"
+msgstr "mis à jour le %date%"
+
+msgid "upload"
+msgstr "envoi"
+
+msgid "Upload"
+msgstr "Envoyer"
+
+msgid "Upload & index"
+msgstr "Envoyer & indexer"
+
+msgid "Upload failed"
+msgstr "Échec de l'envoi"
+
+msgid "Upload failed (error %code%)"
+msgstr "Échec de l'envoi (erreur %code%)"
+
+msgid "Upload failed: %message%"
+msgstr "Échec de l'envoi : %message%"
+
+msgid "Upload files to the NAS"
+msgstr "Envoyer des fichiers vers le NAS"
+
+msgid "Upload results"
+msgstr "Résultats de l'envoi"
+
+msgid "Upload the GeoJSON master export and/or the CSV supplement. Existing values are never overwritten, archived caves are left untouched and re-running is idempotent."
+msgstr "Envoyez l'exportation principale GeoJSON et/ou le complément CSV. Les valeurs existantes ne sont jamais écrasées, les grottes archivées restent intactes et une nouvelle exécution est idempotente."
+
+msgid "Upload topo"
+msgstr "Envoyer un topo"
+
+msgid "uploaded"
+msgstr "envoyé"
+
+msgid "Uploaded files"
+msgstr "Fichiers envoyés"
+
+msgid "Uploaded files:"
+msgstr "Fichiers envoyés :"
+
+msgid "Use the arrow keys to move between viewable files."
+msgstr "Utilisez les flèches pour passer d'un fichier affichable à l'autre."
+
+msgid "Use the filters to narrow the list, then select one or more sgraffiti."
+msgstr "Utilisez les filtres pour réduire la liste, puis sélectionnez un ou plusieurs sgraffitis."
+
+msgid "Used for the NAS upload folder; falls back to the commune."
+msgstr "Utilisé pour le dossier d'envoi sur le NAS ; retombe sur la commune."
+
+msgid "Validated"
+msgstr "Validé"
+
+msgid "Validated by country"
+msgstr "Validées par pays"
+
+msgid "Validated caves"
+msgstr "Grottes validées"
+
+msgid "Validated only"
+msgstr "Validées uniquement"
+
+msgid "View"
+msgstr "Voir"
+
+msgid "View in the lightbox"
+msgstr "Voir dans la visionneuse"
+
+msgid "With coordinates"
+msgstr "Avec coordonnées"
+
+msgid "with topos"
+msgstr "avec topos"
+
+msgid "With topos"
+msgstr "Avec topos"
+
+msgid "With topos only"
+msgstr "Avec topos uniquement"
+
+msgid "Without"
+msgstr "Sans"
+
+msgid "Year (optional)"
+msgstr "Année (facultative)"
+
+msgid "Yes"
+msgstr "Oui"
+
+msgid "yes"
+msgstr "oui"
+
+msgid "You can only select %n% item"
+msgstr "Vous ne pouvez sélectionner que %n% élément"
+
+msgid "You can only select %n% items"
+msgstr "Vous ne pouvez sélectionner que %n% éléments"
+
+msgid "Your new password was successfully stored. You can sign in now."
+msgstr "Votre nouveau mot de passe a été enregistré. Vous pouvez maintenant vous connecter."
+
+msgid "Your password"
+msgstr "Votre mot de passe"
+
+msgid "Your position is unavailable."
+msgstr "Votre position n'est pas disponible."
+
+msgid "Your position is unavailable. Allow location access (https only) and try again."
+msgstr "Votre position n'est pas disponible. Autorisez l'accès à la localisation (https uniquement) et réessayez."
+
+msgid "— Not set —"
+msgstr "— Non défini —"
+
+msgid "− %depth% m deep"
+msgstr "− %depth% m de profondeur"
+
+msgid "Navigate"
+msgstr "Naviguer"
+
+msgid "Editing is disabled."
+msgstr "La modification est désactivée."
+
+msgid "Your proposal was sent for review."
+msgstr "Votre proposition a été envoyée pour examen."
+
+msgid "%count% proposals were sent for review."
+msgstr "%count% propositions ont été envoyées pour examen."
+
+msgid "It is not published yet. An admin will review it first."
+msgstr "Ce n'est pas encore publié. Un administrateur l'examinera d'abord."
+
+msgid "Propose a change"
+msgstr "Proposer une modification"
+
+msgid "Proposals are reviewed by an admin first. Nothing is published to the NAS or the catalogue until approved."
+msgstr "Les propositions sont d'abord examinées par un administrateur. Rien n'est publié sur le NAS ni dans le catalogue avant approbation."
+
+msgid "Upload a topo"
+msgstr "Téléverser un topo"
+
+msgid "Suggest an edit"
+msgstr "Proposer une modification"
+
+msgid "One proposal is created per file."
+msgstr "Une proposition est créée par fichier."
+
+msgid "Mark as favorite topo"
+msgstr "Marquer comme topo favori"
+
+msgid "Note (optional)"
+msgstr "Remarque (facultative)"
+
+msgid "Your name (optional)"
+msgstr "Votre nom (facultatif)"
+
+msgid "Contact (optional)"
+msgstr "Contact (facultatif)"
+
+msgid "Send upload proposal"
+msgstr "Envoyer la proposition de téléversement"
+
+msgid "Send edit proposal"
+msgstr "Envoyer la proposition de modification"
+
+msgid "Only changed fields are proposed. Empty fields are ignored."
+msgstr "Seuls les champs modifiés sont proposés. Les champs vides sont ignorés."
+
+msgid "Too many proposals submitted. Wait 15 minutes and try again."
+msgstr "Trop de propositions envoyées. Patientez 15 minutes et réessayez."
+
+msgid "Choose at least one file to propose."
+msgstr "Choisissez au moins un fichier à proposer."
+
+msgid "Proposed changes"
+msgstr "Modifications proposées"
+
+msgid "Proposed"
+msgstr "Proposé"
+
+msgid "All types"
+msgstr "Tous les types"
+
+msgid "Cave or submitter"
+msgstr "Grotte ou auteur"
+
+msgid "From"
+msgstr "Du"
+
+msgid "To"
+msgstr "Au"
+
+msgid "Pending"
+msgstr "En attente"
+
+msgid "Approved"
+msgstr "Approuvé"
+
+msgid "Rejected"
+msgstr "Rejeté"
+
+msgid "Type"
+msgstr "Type"
+
+msgid "Topo upload"
+msgstr "Téléversement de topo"
+
+msgid "Cave edit"
+msgstr "Modification de grotte"
+
+msgid "Summary"
+msgstr "Résumé"
+
+msgid "Submitter"
+msgstr "Auteur"
+
+msgid "Work queue"
+msgstr "File de travail"
+
+msgid "%count% proposal"
+msgstr "%count% proposition"
+
+msgid "%count% proposals"
+msgstr "%count% propositions"
+
+msgid "No proposed changes match these filters."
+msgstr "Aucune modification proposée ne correspond à ces filtres."
+
+msgid "Reject"
+msgstr "Rejeter"
+
+msgid "Back to queue"
+msgstr "Retour à la file"
+
+msgid "Proposal review"
+msgstr "Révision de la proposition"
+
+msgid "Proposal #%id%"
+msgstr "Proposition #%id%"
+
+msgid "Target cave"
+msgstr "Grotte cible"
+
+msgid "Cave not found"
+msgstr "Grotte introuvable"
+
+msgid "Submitted"
+msgstr "Envoyé"
+
+msgid "Proposed upload"
+msgstr "Téléversement proposé"
+
+msgid "Filename"
+msgstr "Nom du fichier"
+
+msgid "Label"
+msgstr "Libellé"
+
+msgid "Source"
+msgstr "Source"
+
+msgid "Year"
+msgstr "Année"
+
+msgid "Auto-generated folder"
+msgstr "Dossier généré automatiquement"
+
+msgid "Download staged file"
+msgstr "Télécharger le fichier en attente"
+
+msgid "The staged upload file is missing. This proposal cannot be approved until the file is restored."
+msgstr "Le fichier téléversé en attente est manquant. Cette proposition ne peut pas être approuvée tant que le fichier n'est pas restauré."
+
+msgid "Duplicate content is already linked to this cave as “%name%” (#%id%)."
+msgstr "Un contenu identique est déjà lié à cette grotte sous “%name%” (#%id%)."
+
+msgid "Duplicate content already linked to this cave as “%name%” (#%id%)."
+msgstr "Un contenu identique est déjà lié à cette grotte sous “%name%” (#%id%)."
+
+msgid "Approving will not upload another copy. Link the existing file instead, or reject this proposal."
+msgstr "Approuver n'enverra pas une autre copie. Liez le fichier existant ou rejetez cette proposition."
+
+msgid "Link existing file instead"
+msgstr "Lier le fichier existant"
+
+msgid "Field"
+msgstr "Champ"
+
+msgid "Current value"
+msgstr "Valeur actuelle"
+
+msgid "Proposed value"
+msgstr "Valeur proposée"
+
+msgid "Changed since submission to:"
+msgstr "Modifié depuis l'envoi, maintenant :"
+
+msgid "The cave changed since this proposal was submitted."
+msgstr "La grotte a changé depuis l'envoi de cette proposition."
+
+msgid "Review the conflicting fields above. Confirming the conflict applies the proposed values over the newer live values."
+msgstr "Consultez les champs en conflit ci-dessus. Confirmer le conflit applique les valeurs proposées à la place des valeurs actuelles plus récentes."
+
+msgid "Adjust proposed values before approving"
+msgstr "Ajuster les valeurs proposées avant approbation"
+
+msgid "Save proposed values"
+msgstr "Enregistrer les valeurs proposées"
+
+msgid "Decision"
+msgstr "Décision"
+
+msgid "I reviewed the conflict and want to apply the proposed values."
+msgstr "J'ai examiné le conflit et je veux appliquer les valeurs proposées."
+
+msgid "Approve and apply changes"
+msgstr "Approuver et appliquer les modifications"
+
+msgid "Approve and upload to NAS"
+msgstr "Approuver et téléverser sur le NAS"
+
+msgid "Reason (optional)"
+msgstr "Motif (facultatif)"
+
+msgid "Reject proposal"
+msgstr "Rejeter la proposition"
+
+msgid "Reviewed"
+msgstr "Révisé"
+
+msgid "Reviewer"
+msgstr "Réviseur"
+
+msgid "Decision note"
+msgstr "Note de décision"
+
+msgid "Resulting file"
+msgstr "Fichier résultant"
+
+msgid "Published as file #%id%."
+msgstr "Publié comme fichier #%id%."
+
+msgid "Proposal not found."
+msgstr "Proposition introuvable."
+
+msgid "This proposal was already reviewed or no longer exists."
+msgstr "Cette proposition a déjà été révisée ou n'existe plus."
+
+msgid "The action failed: %message%"
+msgstr "L'action a échoué : %message%"
+
+msgid "Upload approved and published as file #%id%."
+msgstr "Téléversement approuvé et publié comme fichier #%id%."
+
+msgid "Cave edit approved and applied to “%name%”."
+msgstr "Modification de grotte approuvée et appliquée à “%name%”."
+
+msgid "Linked existing file #%id% to “%name%”."
+msgstr "Fichier existant #%id% lié à “%name%”."
+
+msgid "Proposal rejected and its staged file removed."
+msgstr "Proposition rejetée et son fichier en attente supprimé."
+
+msgid "Proposed values updated."
+msgstr "Valeurs proposées mises à jour."
+
+msgid "The proposal payload is unreadable."
+msgstr "Le contenu de la proposition est illisible."
+
+msgid "Link the existing file or reject this proposal."
+msgstr "Liez le fichier existant ou rejetez cette proposition."
+
+msgid "This cave is not available for proposals"
+msgstr "Cette grotte n'est pas disponible pour des propositions."
+
+msgid "This cave already has too many pending upload proposals"
+msgstr "Cette grotte a déjà trop de propositions de téléversement en attente."
+
+msgid "The upload did not complete"
+msgstr "Le téléversement ne s'est pas terminé."
+
+msgid "The upload file could not be read"
+msgstr "Le fichier téléversé n'a pas pu être lu."
+
+msgid "Could not hash the upload file"
+msgstr "Impossible de calculer l'empreinte du fichier téléversé."
+
+msgid "Proposal storage is full; try again later"
+msgstr "Le stockage des propositions est plein ; réessayez plus tard."
+
+msgid "Destination folder is not allowed for this cave"
+msgstr "Le dossier de destination n'est pas autorisé pour cette grotte."
+
+msgid "Could not store the proposal file locally"
+msgstr "Le fichier de proposition n'a pas pu être enregistré localement."
+
+msgid "No changes were proposed"
+msgstr "Aucune modification n'a été proposée."
+
+msgid "Only pending cave edit proposals can be edited"
+msgstr "Seules les propositions de modification de grotte en attente peuvent être modifiées."
+
+msgid "No changes remain in this proposal"
+msgstr "Il ne reste aucune modification dans cette proposition."
+
+msgid "This proposal has no staged file"
+msgstr "Cette proposition n'a pas de fichier en attente."
+
+msgid "The staged upload file is missing"
+msgstr "Le fichier téléversé en attente est manquant."
+
+msgid "The staged upload file changed since submission"
+msgstr "Le fichier téléversé en attente a changé depuis l'envoi."
+
+msgid "Not an upload proposal"
+msgstr "Ce n'est pas une proposition de téléversement."
+
+msgid "The target cave is no longer available"
+msgstr "La grotte cible n'est plus disponible."
+
+msgid "No duplicate file exists for this cave"
+msgstr "Aucun fichier en double n'existe pour cette grotte."
+
+msgid "Not a cave edit proposal"
+msgstr "Ce n'est pas une proposition de modification de grotte."
+
+msgid "The proposal contains no changes"
+msgstr "La proposition ne contient aucune modification."
+
+msgid "The cave changed since this proposal was submitted. Confirm the conflict to apply the new values."
+msgstr "La grotte a changé depuis l'envoi de cette proposition. Confirmez le conflit pour appliquer les nouvelles valeurs."
+
+msgid "The cave name cannot be empty"
+msgstr "Le nom de la grotte ne peut pas être vide."
+
+msgid "Invalid latitude"
+msgstr "Latitude invalide."
+
+msgid "Invalid longitude"
+msgstr "Longitude invalide."
+
+msgid "This proposal was already reviewed or no longer exists"
+msgstr "Cette proposition a déjà été révisée ou n'existe plus."
+
+msgid "Approved proposals"
+msgstr "Propositions approuvées"
+
+msgid "Submitted by"
+msgstr "Envoyé par"
+
+msgid "Rigging notes"
+msgstr "Notes de rigging"
+
+msgid "Free-form rich text rigging notes shown on the front and share pages above the rigging lists."
+msgstr "Notes de rigging en texte enrichi libre, affichées sur les pages front et partage au-dessus des listes de rigging."
+
+msgid "Save rigging notes"
+msgstr "Enregistrer les notes de rigging"
+
+msgid "Rigging notes saved."
+msgstr "Notes de rigging enregistrées."
+
+msgid "Settings"
+msgstr "Paramètres"
+
+msgid "Front interface passwords"
+msgstr "Mots de passe de l'interface front"
+
+msgid "These passwords give access to the private front interface. Visitors enter any active password on the login page. Share links do not require a password. Passwords are stored hashed and cannot be viewed; set a new password on an entry to replace it."
+msgstr "Ces mots de passe donnent accès à l'interface front privée. Les visiteurs saisissent n'importe quel mot de passe actif sur la page de connexion. Les liens de partage ne demandent pas de mot de passe. Les mots de passe sont stockés hachés et ne peuvent pas être affichés ; définissez un nouveau mot de passe sur une entrée pour le remplacer."
+
+msgid "No database passwords yet. The legacy config password is still accepted as a fallback. Add one here to move management into Settings."
+msgstr "Aucun mot de passe en base pour l'instant. L'ancien mot de passe de configuration reste accepté en secours. Ajoutez-en un ici pour déplacer la gestion vers Paramètres."
+
+msgid "No front password is configured yet. Add one below so the front interface can be opened."
+msgstr "Aucun mot de passe front n'est encore configuré. Ajoutez-en un ci-dessous pour ouvrir l'interface front."
+
+msgid "No front passwords configured yet."
+msgstr "Aucun mot de passe front configuré pour l'instant."
+
+msgid "Created by"
+msgstr "Créé par"
+
+msgid "Delete password"
+msgstr "Supprimer le mot de passe"
+
+msgid "Delete the password “%description%”? Visitors using it can no longer log in."
+msgstr "Supprimer le mot de passe « %description% » ? Les visiteurs qui l'utilisent ne pourront plus se connecter."
+
+msgid "New password (optional)"
+msgstr "Nouveau mot de passe (facultatif)"
+
+msgid "Leave blank to keep the current password."
+msgstr "Laissez vide pour conserver le mot de passe actuel."
+
+msgid "Add password"
+msgstr "Ajouter un mot de passe"
+
+msgid "Who or what is this password for?"
+msgstr "À qui ou à quoi sert ce mot de passe ?"
+
+msgid "At least %count% characters."
+msgstr "Au moins %count% caractères."
+
+msgid "Description is required."
+msgstr "La description est obligatoire."
+
+msgid "Password must be at least 8 characters."
+msgstr "Le mot de passe doit contenir au moins 8 caractères."
+
+msgid "At least one active front password is required."
+msgstr "Au moins un mot de passe front actif est requis."
+
+msgid "Password added."
+msgstr "Mot de passe ajouté."
+
+msgid "Password updated."
+msgstr "Mot de passe mis à jour."
+
+msgid "Password deleted."
+msgstr "Mot de passe supprimé."
+
+msgid "Password not found."
+msgstr "Mot de passe introuvable."
+
+msgid "Enter a front access password"
+msgstr "Saisissez un mot de passe front"
+
+msgid "No front password is configured yet. Add one in Admin → Settings."
+msgstr "Aucun mot de passe front n'est encore configuré. Ajoutez-en un dans Administration → Paramètres."
+
+msgid "Save"
+msgstr "Enregistrer"
+
+msgid "Last used"
+msgstr "Dernière utilisation"
+
+msgid "Never"
+msgstr "Jamais"
+
+msgid "Recent front logins"
+msgstr "Connexions front récentes"
+
+msgid "Time"
+msgstr "Heure"
+
+msgid "IP address"
+msgstr "Adresse IP"
+
+msgid "User agent"
+msgstr "User agent"
+
+msgid "No front logins recorded yet."
+msgstr "Aucune connexion front enregistrée pour l'instant."

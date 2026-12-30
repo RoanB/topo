@@ -1,0 +1,109 @@
+{% extends '_default/layout.base.twig' %}
+{% import '_default/macro.tabler.twig' as tabler %}
+
+{% block title %}{{ 'Unassigned files'|trans }} · {{ 'Topo index admin'|trans }}{% endblock %}
+{% block header_title %}{{ 'Unassigned files'|trans }}{% endblock %}
+{% block header_breadcrumb %}<li class="breadcrumb-item active" aria-current="page">{{ 'Unassigned'|trans }}</li>{% endblock %}
+
+{% block content %}
+	{% if env.sticky_session.unassigned_result is defined and env.sticky_session.unassigned_result.assigned is defined %}
+		{% set assigned_count = env.sticky_session.unassigned_result.assigned %}
+		{% set assigned_message = (assigned_count == 1 ? '%count% file assigned.' : '%count% files assigned.')|trans|replace({'%count%': assigned_count}) %}
+		{{ tabler.alert('success', assigned_message, '', true) }}
+	{% endif %}
+
+	<div class="row g-3">
+		<aside class="col-12 col-lg-3{% if advanced_search != 'true' %} d-none{% endif %}" id="filter-card">
+			<div class="filter-sidebar">
+				<div class="card">
+					<div class="card-header d-flex align-items-center justify-content-between gap-2">
+						<h3 class="card-title mb-0">{{ tabler.icon('adjustments-horizontal', 'me-1') }}{{ 'Filters'|trans }}</h3>
+						<button type="button" class="btn btn-sm btn-outline-secondary btn-icon" data-advanced-toggle aria-expanded="{{ advanced_search == 'true' ? 'true' : 'false' }}" title="{{ 'Hide filters'|trans }}"><i class="ti ti-chevron-left"></i></button>
+					</div>
+					<form method="get" action="/unassigned">
+						<div class="card-body">
+							<div class="mb-3">
+								<label class="form-label" for="unassigned-q">{{ 'File or folder'|trans }}</label>
+								<input type="text" id="unassigned-q" name="q" class="form-control" value="{{ filter_search }}" placeholder="{{ 'Filename or path'|trans }}">
+							</div>
+							<div class="mb-3">
+								<label class="form-label" for="unassigned-country">{{ 'Country folder'|trans }}</label>
+								<select id="unassigned-country" name="country" class="form-select">
+									<option value="">{{ 'All folders'|trans }}</option>
+									{% for folder in folders %}
+										<option value="{{ folder.folder }}" {% if filter_country == folder.folder %}selected{% endif %}>{{ folder.folder }} ({{ folder.count }})</option>
+									{% endfor %}
+								</select>
+							</div>
+							<div class="filter-actions">
+								<button type="submit" class="btn btn-primary">{{ tabler.icon('filter', 'me-1') }}{{ 'Apply filters'|trans }}</button>
+								<a href="/unassigned" class="btn btn-outline-secondary">{{ 'Reset'|trans }}</a>
+							</div>
+						</div>
+					</form>
+				</div>
+			</div>
+		</aside>
+
+		<div class="{% if advanced_search == 'true' %}col-12 col-lg-9{% else %}col-12{% endif %}" id="result-card">
+			<div class="card">
+				<div class="card-header flex-wrap gap-2">
+					<div class="d-flex align-items-center gap-2 flex-wrap">
+						<div id="small-search" class="d-flex align-items-center gap-2 flex-wrap{% if advanced_search == 'true' %} d-none{% endif %}">
+							<button type="button" class="btn btn-sm btn-primary btn-icon" data-advanced-toggle aria-expanded="false" title="{{ 'Show filters'|trans }}">{{ tabler.icon('adjustments-horizontal') }}</button>
+							<form method="get" action="/unassigned" class="quick-search d-flex align-items-center gap-1">
+								<input type="hidden" name="country" value="{{ filter_country }}">
+								<input type="text" name="q" class="form-control form-control-sm" value="{{ filter_search }}" placeholder="{{ 'Search files…'|trans }}">
+								<button type="submit" class="btn btn-sm btn-outline-secondary btn-icon" title="{{ 'Search'|trans }}">{{ tabler.icon('search') }}</button>
+							</form>
+						</div>
+						<h3 class="card-title mb-0">{{ tabler.icon('files', 'me-1') }}{{ 'Review queue'|trans }} <span class="text-secondary fw-normal fs-6 ms-1">{{ (pager.item_count == 1 ? '%count% file' : '%count% files')|trans|replace({'%count%': pager.item_count}) }}</span></h3>
+					</div>
+					<div class="card-actions">
+						<button type="submit" form="unassigned-form" class="btn btn-sm btn-primary">{{ tabler.icon('check', 'me-1') }}{{ 'Apply assignments'|trans }}</button>
+					</div>
+				</div>
+				<form method="post" action="/unassigned?action=save" id="unassigned-form">
+					<input type="hidden" name="return_to" value="{{ current_uri }}">
+					{% if pager.items|length > 0 %}
+						<div class="table-responsive">
+							<table class="table card-table table-vcenter table-hover table-compact unassigned-table">
+								<thead>
+									<tr>
+										<th>{{ header_filename|raw }}</th>
+										<th>{{ header_folder|raw }}</th>
+										<th style="min-width: 300px;">{{ 'Assign to cave'|trans }}</th>
+									</tr>
+								</thead>
+								<tbody>
+									{% for file in pager.items %}
+										<tr>
+											<td>
+												<div class="fw-semibold text-truncate" title="{{ file.filename }}">{{ file.filename }}</div>
+												<small class="text-secondary">#{{ file.id }} &middot; {{ file.size_bytes|number_format(0, ',', ' ') }} bytes &middot; {{ file.mime_type }}</small>
+											</td>
+											<td class="text-secondary"><small>{{ file.relative_path }}</small></td>
+											<td>
+												<select name="assignments[{{ file.id }}]" class="form-select form-select-sm assignment-select" data-ajax="{{ base_uri }}/unassigned?action=suggest_caves" data-placeholder="{{ 'Search a cave…'|trans }}" data-no-submit>
+													<option value=""></option>
+												</select>
+											</td>
+										</tr>
+									{% endfor %}
+								</tbody>
+							</table>
+						</div>
+					{% else %}
+						<div class="card-body text-secondary">{{ 'No unassigned files match these filters. The queue is empty.'|trans }}</div>
+					{% endif %}
+					<div class="card-footer d-flex align-items-center">
+						<p class="m-0 text-secondary">{{ (pager.item_count == 1 ? '%count% result' : '%count% results')|trans|replace({'%count%': pager.item_count}) }}</p>
+						{% if pager.items|length > 0 %}
+							<div class="ms-auto">{{ pager.links|raw }}</div>
+						{% endif %}
+					</div>
+				</form>
+			</div>
+		</div>
+	</div>
+{% endblock %}

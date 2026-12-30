@@ -1,0 +1,72 @@
+{% import "_default/macro.tabler.twig" as tabler %}
+{% extends "_default/layout.login.twig" %}
+{% block content %}
+	<div class="auth-page">
+		<div class="auth-wrap">
+			{% if env.sticky_session.message == 'password_reset_sent' %}
+				{{ tabler.alert('success', 'If that e-mail address belongs to an account, a reset link has been sent.'|trans) }}
+			{% elseif env.sticky_session.message == 'password_reset_invalid' %}
+				{{ tabler.alert('warning', 'This reset link is not valid anymore. Request a new one below.'|trans) }}
+			{% elseif env.sticky_session.message == 'password_reset_success' %}
+				{{ tabler.alert('success', 'Your new password was successfully stored. You can sign in now.'|trans) }}
+			{% elseif env.sticky_session.message == 'no_access' %}
+				{{ tabler.alert('danger', 'This account does not have access to the admin interface.'|trans) }}
+			{% endif %}
+
+			<div class="auth-brand">
+				<img src="/cave-logo-dark.png" alt="" class="auth-logo logo-for-light">
+				<img src="/cave-logo-light.png" alt="" class="auth-logo logo-for-dark">
+				<h1>Topo index</h1>
+				<p>{{ 'Private grotto and cave-survey archive'|trans }}</p>
+			</div>
+
+			<div class="card auth-card">
+				<div class="card-body">
+					<h2>{{ 'Sign in to the admin interface'|trans }}</h2>
+					{% if errors.password is defined or errors.login is defined %}
+						{{ tabler.alert('danger', 'Invalid e-mail or password.'|trans) }}
+					{% endif %}
+					<form action="" method="post">
+						<div class="mb-3">
+							<label for="email" class="form-label">{{ 'E-mail address'|trans }}</label>
+							<input type="email" class="form-control{% if errors.login is defined %} is-invalid{% endif %}" id="email" placeholder="your@email.com" name="login" value="{{ env.post.login|default('') }}" autofocus>
+						</div>
+						<div class="mb-3">
+							<label class="form-label" for="password-input">{{ 'Password'|trans }}</label>
+							<div class="input-group has-validation">
+								<input name="password" id="password-input" type="password" class="form-control{% if errors.password is defined %} is-invalid{% endif %}" placeholder="{{ 'Your password'|trans }}" autocomplete="current-password">
+								<span class="input-group-text">
+									<a href="#" class="link-secondary" id="show-password" aria-label="{{ 'Show password'|trans }}">{{ tabler.icon('eye') }}</a>
+								</span>
+							</div>
+						</div>
+						<div class="d-grid">
+							<button type="submit" class="btn btn-primary">{{ 'Sign in'|trans }}</button>
+						</div>
+						<div class="text-center mt-3">
+							<a href="/login?action=forgot_password" class="small">{{ 'Forgot password?'|trans }}</a>
+						</div>
+					</form>
+				</div>
+			</div>
+		</div>
+	</div>
+{% endblock content %}
+{% block footer_js %}
+	<script>
+		document.addEventListener('DOMContentLoaded', function () {
+			var toggle = document.getElementById('show-password');
+			if (!toggle) {
+				return;
+			}
+			toggle.addEventListener('click', function (event) {
+				event.preventDefault();
+				var input = document.getElementById('password-input');
+				if (!input) {
+					return;
+				}
+				input.type = input.type === 'password' ? 'text' : 'password';
+			});
+		});
+	</script>
+{% endblock %}

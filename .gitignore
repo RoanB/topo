@@ -2,6 +2,9 @@
 /config/environment.php
 /app/*/config/environment.php
 
+# Generated anti-indexing declaration (created/synced on the host)
+/robots.txt
+
 # Generated and environment-specific paths
 /tmp/*
 /store/*

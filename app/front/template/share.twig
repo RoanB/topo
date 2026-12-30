@@ -1,0 +1,215 @@
+{% extends '_default/layout.base.twig' %}
+{% import '_default/macro.tabler.twig' as tabler %}
+
+{% block title %}{{ cave.name }} · {{ 'Cave info'|trans }}{% endblock %}
+
+{% block header_css %}
+	<link rel="stylesheet" href="/leaflet/dist/leaflet.css">
+	<link rel="stylesheet" href="/map.css?v=20261231t">
+{% endblock %}
+
+{% block content %}
+	{% include '_proposal_result.twig' %}
+	<div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-3">
+		<div class="min-width-0">
+			<h1 class="page-heading mb-1 d-flex align-items-center flex-wrap gap-2">
+				<span class="cave-icon text-secondary" aria-hidden="true"></span>
+				{{ cave.name }}
+			</h1>
+			<div class="text-secondary d-flex flex-wrap align-items-center gap-2">
+				{% if cave.location is not empty %}<span><i class="ti ti-map-pin me-1"></i>{{ cave.location }}</span>{% endif %}
+				{% if cave.province is not null and cave.province is not empty %}<span>· {{ cave.province }}</span>{% endif %}
+				{% if cave.country is not empty %}<span>· <i class="ti ti-world me-1"></i>{{ cave.country }}</span>{% endif %}
+				{% if cave.depth_m is not null %}<span>· {{ 'depth %depth% m'|trans|replace({'%depth%': cave.depth_m}) }}</span>{% endif %}
+				{% if cave.length_m is not null %}<span>· {{ 'development %length% m'|trans|replace({'%length%': cave.length_m}) }}</span>{% endif %}
+			</div>
+		</div>
+		<div class="btn-list">
+			<button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#proposal-modal">{{ tabler.icon('file-pencil', 'me-1') }}{{ 'Propose a change'|trans }}</button>
+			{% if front_authenticated is defined and front_authenticated %}
+				<a href="/cave/{{ cave.uuid }}" class="btn btn-outline-secondary">{{ tabler.icon('arrow-left', 'me-1') }}{{ 'Cave detail'|trans }}</a>
+			{% else %}
+				<a href="/login" class="btn btn-outline-secondary">{{ tabler.icon('lock', 'me-1') }}{{ 'Private index'|trans }}</a>
+			{% endif %}
+		</div>
+	</div>
+
+	<div class="row g-3">
+		<div class="col-12 col-lg-8">
+			<div class="card mb-3">
+				<div class="card-header">
+					<h3 class="card-title">{{ tabler.icon('file-text', 'me-1') }}{{ 'Description'|trans }}</h3>
+				</div>
+				<div class="card-body">
+					{% set desc = cave.get_description_for_language(current_language) %}
+					{% if desc is not empty %}
+						{% if desc matches '/<[a-z][^>]*>/i' %}
+							<div class="text-wrap text-break cave-prose">{{ desc|raw }}</div>
+						{% else %}
+							<div class="text-wrap cave-prose">{{ desc|nl2br }}</div>
+						{% endif %}
+					{% else %}
+						<p class="text-secondary mb-0">{{ 'No description available yet.'|trans }}</p>
+					{% endif %}
+				</div>
+			</div>
+
+			<div class="card mb-3">
+				<div class="card-header">
+					<h3 class="card-title">{{ tabler.icon('arrows-left-right', 'me-1') }}Traversée</h3>
+					<span class="text-secondary small ms-1">{{ 'enter one side, exit the other'|trans }}</span>
+				</div>
+				<div class="card-body">
+					{% if traversee_caves is empty %}
+						<p class="text-secondary small mb-0">{{ 'No linked caves yet.'|trans }}</p>
+					{% else %}
+						<div class="d-flex flex-wrap gap-2">
+							{% for linked_cave in traversee_caves %}
+								<span class="badge badge-ochre">{{ linked_cave.name }}</span>
+							{% endfor %}
+						</div>
+					{% endif %}
+				</div>
+			</div>
+
+			<div class="card mb-3">
+				<div class="card-header">
+					<h3 class="card-title">{{ tabler.icon('files', 'me-1') }}{{ 'Topos'|trans }} <span class="text-secondary fw-normal fs-5 ms-1">{{ files|length }}</span></h3>
+				</div>
+				{% if files is empty %}
+					<div class="card-body text-secondary">{{ 'No topos linked to this cave yet.'|trans }}</div>
+				{% else %}
+					<div class="list-group list-group-flush">
+						{% for file in files %}
+							<div class="list-group-item">
+								<div class="d-flex align-items-start gap-2 flex-wrap">
+									<span class="avatar avatar-sm bg-secondary-lt flex-shrink-0">
+										<i class="{% if file.mime_type starts with 'application/pdf' %}ti ti-file-type-pdf{% elseif file.mime_type starts with 'image/' %}ti ti-photo{% else %}ti ti-file{% endif %}"></i>
+									</span>
+									<div class="flex-fill min-width-0">
+										<div class="fw-medium d-flex align-items-center gap-1 min-width-0">
+											<span class="text-truncate min-width-0" title="{{ file.filename }}">{{ file.filename }}</span>
+										</div>
+										<div class="text-secondary small mt-1">{{ file.size_bytes|number_format(0, ',', ' ') }} bytes · {{ file.mime_type }}</div>
+									</div>
+									<div class="btn-list flex-nowrap flex-shrink-0">
+										{% if file.is_viewable() %}
+											<button type="button" class="btn btn-sm btn-outline-secondary topo-view-btn btn-icon" data-file-id="{{ file.id }}" data-file-url="/share?action=file&amp;uuid={{ cave.uuid }}&amp;topo_file_id={{ file.id }}" data-mime="{{ file.mime_type }}" data-filename="{{ file.filename }}" data-file-size="{{ file.size_bytes }}" title="{{ 'View in the lightbox'|trans }}"><i class="ti ti-eye"></i></button>
+										{% endif %}
+										<a href="/share?action=file&amp;uuid={{ cave.uuid }}&amp;topo_file_id={{ file.id }}&amp;download=1" class="btn btn-sm btn-outline-secondary btn-icon" title="{{ 'Download'|trans }}" data-no-loader><i class="ti ti-download"></i></a>
+									</div>
+								</div>
+							</div>
+						{% endfor %}
+					</div>
+				{% endif %}
+			</div>
+
+			<div class="card mb-3">
+				<div class="card-header">
+					<h3 class="card-title">{{ tabler.icon('ladder', 'me-1') }}{{ 'Rigging'|trans }}</h3>
+					<span class="text-secondary small ms-1">{{ 'rope lengths per pitch'|trans }}</span>
+				</div>
+				<div class="card-body">
+					{% set has_rigging_rich = cave.rigging is not null and cave.rigging is not empty %}
+					{% if has_rigging_rich %}
+						<div class="text-wrap text-break cave-prose mb-3">{{ cave.rigging|raw }}</div>
+					{% endif %}
+					{% if rigging_lists is empty %}
+						{% if not has_rigging_rich %}<p class="text-secondary mb-0">{{ 'No rigging list available yet.'|trans }}</p>{% endif %}
+					{% else %}
+						{% for list in rigging_lists %}
+							<h4 class="mt-3 mb-2{% if loop.first and not has_rigging_rich %} mt-0{% endif %} d-flex align-items-center flex-wrap gap-2">
+								<i class="ti ti-list"></i>
+								{{ list.get_name_for_language(current_language) }}
+								{% if list.is_auto_generated() %}
+									<span class="badge bg-warning text-dark"><i class="ti ti-alert-triangle me-1"></i>{{ 'Auto-generated'|trans }}</span>
+								{% endif %}
+							</h4>
+							{% if list.is_auto_generated() %}
+								{{ tabler.alert('warning', 'Auto-generated rigging'|trans, 'This rigging list was generated automatically from the available topo sources. It may be incomplete or contain errors. Always check it against the original topo before using it.'|trans) }}
+							{% endif %}
+							{% set list_items = list.get_items() %}
+							{% if list_items is empty %}
+								<p class="text-secondary mb-2">{{ 'This list holds no rows yet.'|trans }}</p>
+							{% else %}
+								<div class="table-responsive mb-3">
+									<table class="table table-sm card-table table-vcenter mb-0 rigging-table">
+										<thead>
+											<tr>
+												<th>{{ 'Pitch'|trans }}</th>
+												<th>{{ 'Rope length'|trans }}</th>
+												<th class="d-none d-sm-table-cell">{{ 'Material'|trans }}</th>
+												<th class="d-none d-md-table-cell">{{ 'Note'|trans }}</th>
+											</tr>
+										</thead>
+										<tbody>
+											{% set previous_section = null %}
+											{% for item in list_items %}
+												{% set item_section = item.get_text_for_language('section', current_language) %}
+												{% set item_title = item.get_text_for_language('title', current_language) %}
+												{% set item_material = item.get_text_for_language('material', current_language) %}
+												{% set item_note = item.get_text_for_language('note', current_language) %}
+												{% if item_section is not empty and item_section != previous_section %}
+													<tr class="table-secondary">
+														<td colspan="4" class="fw-bold"><i class="ti ti-folder me-1"></i>{{ item_section }}</td>
+													</tr>
+													{% set previous_section = item_section %}
+												{% endif %}
+												<tr>
+													<td>{{ item_title is not empty ? item_title : '—' }}</td>
+													<td>{{ item.rope_length is not empty ? item.rope_length : '—' }}</td>
+													<td class="d-none d-sm-table-cell text-secondary">{{ item_material }}</td>
+													<td class="d-none d-md-table-cell text-secondary">{{ item_note }}</td>
+												</tr>
+											{% endfor %}
+										</tbody>
+									</table>
+								</div>
+							{% endif %}
+						{% endfor %}
+					{% endif %}
+				</div>
+			</div>
+		</div>
+
+		<div class="col-12 col-lg-4">
+			<div class="card">
+				<div class="card-header">
+					<h3 class="card-title">{{ tabler.icon('map-pin', 'me-1') }}{{ 'Entrance'|trans }}</h3>
+				</div>
+				{% if cave.latitude is not null and cave.longitude is not null %}
+					<div class="card-body p-2">
+						<div class="entrance-map" data-entrance-map
+							data-lat="{{ cave.latitude }}"
+							data-lng="{{ cave.longitude }}"
+							data-name="{{ cave.name }}"></div>
+					</div>
+					<div class="card-body border-top pt-2">
+						<p class="small text-secondary mb-2">
+							{{ cave.latitude }}, {{ cave.longitude }}
+						</p>
+						{% if navigation_links is not empty %}
+							<div class="d-flex flex-wrap gap-1">
+								{% for provider, link in navigation_links %}
+									<a href="{{ link }}" target="_blank" rel="noopener" class="btn btn-sm btn-outline-secondary">{{ provider }}</a>
+								{% endfor %}
+							</div>
+						{% endif %}
+					</div>
+				{% else %}
+					<div class="card-body text-secondary small">{{ 'No entrance coordinates recorded for this cave.'|trans }}</div>
+				{% endif %}
+			</div>
+		</div>
+	</div>
+
+	{% include '_proposal_modal.twig' %}
+{% endblock %}
+
+{% block footer_js %}
+	<script src="/tabler--core/dist/libs/hugerte/hugerte.min.js"></script>
+	<script src="/leaflet/dist/leaflet.js"></script>
+	<script src="/entrance-map.js?v=20261231m"></script>
+	<script src="/proposal.js?v=20261231a"></script>
+{% endblock %}

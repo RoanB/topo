@@ -1,0 +1,100 @@
+{% extends '_default/layout.base.twig' %}
+{% import '_default/macro.tabler.twig' as tabler %}
+
+{% block title %}{{ 'Import & NAS'|trans }} · {{ 'Topo index admin'|trans }}{% endblock %}
+{% block header_title %}{{ 'Import & NAS'|trans }}{% endblock %}
+{% block header_breadcrumb %}<li class="breadcrumb-item active" aria-current="page">{{ 'Import & NAS'|trans }}</li>{% endblock %}
+
+{% block content %}
+	{% if env.sticky_session.import_result is defined %}
+		{% set import_result = env.sticky_session.import_result %}
+		{% if import_result.imported is defined %}
+			{{ tabler.alert('success', 'Grottocenter import finished: %imported% imported, %updated% updated, %skipped% skipped.'|trans|replace({'%imported%': import_result.imported.imported, '%updated%': import_result.imported.updated, '%skipped%': import_result.imported.skipped}), '', true) }}
+		{% endif %}
+		{% if import_result.rematch is defined %}
+			{{ tabler.alert('success', 'Rematch finished: %files% files scanned, %matched% matched, %unmatched% unmatched.'|trans|replace({'%files%': import_result.rematch.files, '%matched%': import_result.rematch.matched, '%unmatched%': import_result.rematch.unmatched}), '', true) }}
+		{% endif %}
+		{% if import_result.error is defined %}
+			{% if import_result.error == 'no_import_file' %}
+				{{ tabler.alert('warning', 'Choose a GeoJSON and/or CSV export to import.'|trans, '', true) }}
+			{% elseif import_result.error == 'import_failed' %}
+				{{ tabler.alert('danger', 'Grottocenter import failed: %message%'|trans|replace({'%message%': import_result.message|default('unknown error'|trans)}), '', true) }}
+			{% elseif import_result.error == 'nas_not_configured' %}
+				{{ tabler.alert('warning', 'The NAS is not configured in config/environment.php.'|trans, '', true) }}
+			{% elseif import_result.error == 'rematch_failed' %}
+				{{ tabler.alert('danger', 'Rematch failed: %message%'|trans|replace({'%message%': import_result.message|default('unknown error'|trans)}), '', true) }}
+			{% endif %}
+		{% endif %}
+	{% endif %}
+
+	<div class="row g-3 mb-3">
+		{% for item in [
+			{ icon: 'cave', label: 'Active caves'|trans, value: stats.caves },
+			{ icon: 'rosette-check', label: 'Validated'|trans, value: stats.validated },
+			{ icon: 'alert-triangle', label: 'Unvalidated'|trans, value: stats.unvalidated },
+			{ icon: 'file-description', label: 'Active files'|trans, value: stats.files },
+			{ icon: 'files', label: 'Unassigned'|trans, value: stats.unassigned },
+			{ icon: 'upload', label: 'Uploaded files'|trans, value: stats.uploaded }
+		] %}
+			<div class="col-6 col-lg-2">
+				<div class="card h-100">
+					<div class="card-body">
+						<div class="topo-stat-label">{{ item.label }}</div>
+						<div class="topo-stat-value">{{ item.value }}</div>
+					</div>
+				</div>
+			</div>
+		{% endfor %}
+	</div>
+
+	<div class="row g-3">
+		<div class="col-12 col-lg-7">
+			<div class="card h-100">
+				<div class="card-header">
+					<h3 class="card-title">{{ tabler.icon('database-import', 'me-1') }}{{ 'Grottocenter import'|trans }}</h3>
+				</div>
+				<div class="card-body">
+					<p class="text-secondary">{{ 'Upload the GeoJSON master export and/or the CSV supplement. Existing values are never overwritten, archived caves are left untouched and re-running is idempotent.'|trans }}</p>
+					<form method="post" action="/import?action=grottocenter" enctype="multipart/form-data">
+						<div class="mb-3">
+							<label class="form-label" for="geojson_file">{{ 'GeoJSON export (master: coordinates and entrance URL)'|trans }}</label>
+							<input type="file" id="geojson_file" name="geojson_file" class="form-control" accept=".geojson,.json,application/geo+json,application/json">
+						</div>
+						<div class="mb-3">
+							<label class="form-label" for="csv_file">{{ 'CSV export (supplement)'|trans }}</label>
+							<input type="file" id="csv_file" name="csv_file" class="form-control" accept=".csv,text/csv">
+						</div>
+						<button type="submit" class="btn btn-primary">{{ tabler.icon('upload', 'me-1') }}{{ 'Import'|trans }}</button>
+					</form>
+					<hr>
+					<p class="small text-secondary mb-0">{{ 'The same import is available from the command line:'|trans }} <code>php util/bin/topos_import.php --execute --dir=util/tmp</code></p>
+				</div>
+			</div>
+		</div>
+
+		<div class="col-12 col-lg-5">
+			<div class="card h-100">
+				<div class="card-header">
+					<h3 class="card-title">{{ tabler.icon('server', 'me-1') }}{{ 'NAS & indexing'|trans }}</h3>
+				</div>
+				<div class="card-body">
+					{% if nas_configured %}
+						<p><span class="badge badge-cave">{{ 'NAS configured'|trans }}</span></p>
+					{% else %}
+						<p><span class="badge bg-warning-lt">{{ 'NAS not configured'|trans }}</span></p>
+					{% endif %}
+					<p class="small mb-1"><span class="text-secondary">{{ 'Transport'|trans }}:</span> {{ nas_transport }}</p>
+					<p class="small mb-3"><span class="text-secondary">{{ 'Root folder'|trans }}:</span> <code>{{ nas_folder_path }}</code></p>
+					<p class="text-secondary small">{{ 'There is deliberately no web scan button. Run the incremental NAS scan from the shared-host shell:'|trans }}</p>
+					<ul class="small">
+						<li><code>php util/bin/topos_scan.php --quiet</code></li>
+						<li><code>php util/bin/topos_upload.php --cave=&lt;id&gt; --file=&lt;path&gt; --execute</code></li>
+					</ul>
+					<form method="post" action="/import?action=rematch" data-confirm="{{ 'Run the matcher over every active unassigned file? Existing links are never changed.'|trans }}">
+						<button type="submit" class="btn btn-outline-secondary btn-sm">{{ tabler.icon('refresh', 'me-1') }}{{ 'Rematch unassigned files'|trans }}</button>
+					</form>
+				</div>
+			</div>
+		</div>
+	</div>
+{% endblock %}

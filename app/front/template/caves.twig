@@ -1,0 +1,173 @@
+{% extends '_default/layout.base.twig' %}
+{% import '_default/macro.tabler.twig' as tabler %}
+
+{% block title %}{{ 'Caves'|trans }} · Topo index{% endblock %}
+
+{% block content %}
+	<div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-3">
+		<div>
+			<h1 class="page-heading mb-1"><span class="cave-icon me-1" aria-hidden="true"></span>{{ 'Caves'|trans }}</h1>
+			{% set caves_label = (stats.caves == 1 ? '%count% cave' : '%count% caves')|trans|replace({'%count%': stats.caves}) %}
+			{% set files_label = (stats.file_count == 1 ? '%count% file' : '%count% files')|trans|replace({'%count%': stats.file_count}) %}
+			<p class="text-secondary mb-0">{{ caves_label }} · {{ stats.caves_with_files }} {{ 'with topos'|trans }} · {{ files_label }}</p>
+		</div>
+		<div class="btn-list">
+			<a href="/map/full" class="btn btn-outline-secondary">{{ tabler.icon('map-2', 'me-1') }}{{ 'Open full map'|trans }}</a>
+		</div>
+	</div>
+
+	<div class="row g-3">
+		<aside class="col-12 col-lg-3{% if advanced_search != 'true' %} d-none{% endif %}" id="filter-card">
+			<div class="filter-sidebar">
+				<div class="card">
+					<div class="card-header d-flex align-items-center justify-content-between gap-2">
+						<h3 class="card-title mb-0">{{ tabler.icon('adjustments-horizontal', 'me-1') }}{{ 'Filters'|trans }}</h3>
+						<button type="button" class="btn btn-sm btn-outline-secondary btn-icon" data-advanced-toggle aria-expanded="{{ advanced_search == 'true' ? 'true' : 'false' }}" title="{{ 'Hide filters'|trans }}"><i class="ti ti-chevron-left"></i></button>
+					</div>
+					<form method="get" action="/cave">
+						<div class="card-body">
+							<div class="mb-3">
+								<label class="form-label" for="cave-name">{{ 'Name contains'|trans }}</label>
+								<input type="text" id="cave-name" name="name" class="form-control" value="{{ filters.name }}" placeholder="{{ 'Cave name'|trans }}" data-autocomplete="{{ base_uri }}/map/suggest?field=name">
+							</div>
+							<div class="mb-3">
+								<label class="form-label" for="cave-location">{{ 'Commune contains'|trans }}</label>
+								<input type="text" id="cave-location" name="location" class="form-control" value="{{ filters.location }}" placeholder="{{ 'Commune'|trans }}" data-autocomplete="{{ base_uri }}/map/suggest?field=location">
+							</div>
+							<div class="mb-3">
+								<label class="form-label" for="cave-country">{{ 'Country'|trans }}</label>
+								<select id="cave-country" name="country" class="form-select">
+									<option value="">{{ 'All countries'|trans }}</option>
+									{% for country in countries %}
+										<option value="{{ country }}" {% if filters.country == country %}selected{% endif %}>{{ country }}</option>
+									{% endfor %}
+								</select>
+							</div>
+							<div class="mb-3">
+								<label class="form-label" for="cave-files">{{ 'Files'|trans }}</label>
+								<select id="cave-files" name="has_files" class="form-select">
+									<option value="">{{ 'Any'|trans }}</option>
+									<option value="yes" {% if filters.has_files == 'yes' %}selected{% endif %}>{{ 'With topos'|trans }}</option>
+									<option value="no" {% if filters.has_files == 'no' %}selected{% endif %}>{{ 'No topos'|trans }}</option>
+								</select>
+							</div>
+							<div class="mb-3">
+								<label class="form-label" for="cave-traversee">Traversée</label>
+								<select id="cave-traversee" name="traversee" class="form-select">
+									<option value="">{{ 'Any'|trans }}</option>
+									<option value="yes" {% if filters.traversee == 'yes' %}selected{% endif %}>{{ 'Yes'|trans }}</option>
+									<option value="no" {% if filters.traversee == 'no' %}selected{% endif %}>{{ 'No'|trans }}</option>
+								</select>
+							</div>
+							<div class="mb-3">
+								<label class="form-label" for="cave-coords">{{ 'Coordinates'|trans }}</label>
+								<select id="cave-coords" name="has_coordinates" class="form-select">
+									<option value="">{{ 'Any'|trans }}</option>
+									<option value="yes" {% if filters.has_coordinates == 'yes' %}selected{% endif %}>{{ 'With coordinates'|trans }}</option>
+									<option value="no" {% if filters.has_coordinates == 'no' %}selected{% endif %}>{{ 'Without'|trans }}</option>
+								</select>
+							</div>
+							<div class="row g-2 mb-3">
+								<div class="col-6">
+									<label class="form-label" for="cave-depth-min">{{ 'Depth ≥'|trans }}</label>
+									<input type="number" id="cave-depth-min" name="depth_min" class="form-control" value="{{ filters.depth_min }}" min="0">
+								</div>
+								<div class="col-6">
+									<label class="form-label" for="cave-depth-max">{{ 'Depth ≤'|trans }}</label>
+									<input type="number" id="cave-depth-max" name="depth_max" class="form-control" value="{{ filters.depth_max }}" min="0">
+								</div>
+								<div class="col-6">
+									<label class="form-label" for="cave-length-min">{{ 'Development ≥'|trans }}</label>
+									<input type="number" id="cave-length-min" name="length_min" class="form-control" value="{{ filters.length_min }}" min="0">
+								</div>
+								<div class="col-6">
+									<label class="form-label" for="cave-length-max">{{ 'Development ≤'|trans }}</label>
+									<input type="number" id="cave-length-max" name="length_max" class="form-control" value="{{ filters.length_max }}" min="0">
+								</div>
+							</div>
+							<div class="filter-actions">
+								<button type="submit" class="btn btn-primary">{{ tabler.icon('filter', 'me-1') }}{{ 'Apply filters'|trans }}</button>
+								<a href="/cave" class="btn btn-outline-secondary">{{ 'Reset'|trans }}</a>
+							</div>
+						</div>
+					</form>
+				</div>
+			</div>
+		</aside>
+
+		<div class="{% if advanced_search == 'true' %}col-12 col-lg-9{% else %}col-12{% endif %}" id="result-card">
+			<div class="card">
+				<div class="card-header flex-wrap gap-2">
+					<div class="d-flex align-items-center gap-2 flex-wrap">
+						<div id="small-search" class="d-flex align-items-center gap-2 flex-wrap{% if advanced_search == 'true' %} d-none{% endif %}">
+							<button type="button" class="btn btn-sm btn-primary btn-icon" data-advanced-toggle aria-expanded="false" title="{{ 'Show filters'|trans }}">{{ tabler.icon('adjustments-horizontal') }}</button>
+							<form method="get" action="/cave" class="quick-search d-flex align-items-center gap-1">
+								<input type="hidden" name="location" value="{{ filters.location }}">
+								<input type="hidden" name="country" value="{{ filters.country }}">
+								<input type="hidden" name="has_files" value="{{ filters.has_files }}">
+								<input type="hidden" name="traversee" value="{{ filters.traversee }}">
+								<input type="hidden" name="has_coordinates" value="{{ filters.has_coordinates }}">
+								<input type="hidden" name="depth_min" value="{{ filters.depth_min }}">
+								<input type="hidden" name="depth_max" value="{{ filters.depth_max }}">
+								<input type="hidden" name="length_min" value="{{ filters.length_min }}">
+								<input type="hidden" name="length_max" value="{{ filters.length_max }}">
+								<input type="text" name="name" class="form-control form-control-sm" value="{{ filters.name }}" placeholder="{{ 'Search caves…'|trans }}" data-autocomplete="{{ base_uri }}/map/suggest?field=name">
+								<button type="submit" class="btn btn-sm btn-outline-secondary btn-icon" title="{{ 'Search'|trans }}">{{ tabler.icon('search') }}</button>
+							</form>
+						</div>
+						<h3 class="card-title mb-0">{{ tabler.icon('list', 'me-1') }}{{ 'Catalogue'|trans }} <span class="text-secondary fw-normal fs-6 ms-1">{{ (pager.item_count == 1 ? '%count% result' : '%count% results')|trans|replace({'%count%': pager.item_count}) }}</span></h3>
+					</div>
+				</div>
+				{% if pager.items|length > 0 %}
+					<div class="table-responsive">
+						<table class="table card-table table-vcenter table-hover topo-table-wide">
+							<thead>
+								<tr>
+									<th>{{ header_name|raw }}</th>
+									<th>{{ header_location|raw }}</th>
+									<th>{{ header_country|raw }}</th>
+									<th>{{ 'Province'|trans }}</th>
+									<th class="text-end">{{ header_depth|raw }}</th>
+									<th class="text-end">{{ header_length|raw }}</th>
+									<th class="text-center">{{ 'Files'|trans }}</th>
+									<th class="w-1"></th>
+								</tr>
+							</thead>
+							<tbody>
+								{% for cave in pager.items %}
+									<tr>
+										<td class="name-cell"><a href="/cave/{{ cave.uuid }}" class="fw-semibold">{{ cave.name }}</a></td>
+										<td>{{ cave.location }}</td>
+										<td class="cell-nowrap">{{ cave.country }}</td>
+										<td class="cell-nowrap">{{ cave.province is not null and cave.province is not empty ? cave.province : '—' }}</td>
+										<td class="text-end">{{ cave.get_depth_display() }}</td>
+										<td class="text-end">{{ cave.get_development_display() }}</td>
+										<td class="text-center">
+											{% set file_count = cave.get_file_count() %}
+											{% if file_count > 0 %}
+												<span class="badge badge-cave">{{ file_count }}</span>
+											{% else %}
+												<span class="text-secondary">0</span>
+											{% endif %}
+										</td>
+										<td class="text-end">
+											<a href="/cave/{{ cave.uuid }}" class="btn btn-sm btn-outline-secondary btn-icon" title="{{ 'Cave detail'|trans }}">{{ tabler.icon('eye') }}</a>
+										</td>
+									</tr>
+								{% endfor %}
+							</tbody>
+						</table>
+					</div>
+				{% else %}
+					<div class="card-body text-secondary">{{ 'No caves match these filters.'|trans }}</div>
+				{% endif %}
+				<div class="card-footer d-flex align-items-center">
+					<p class="m-0 text-secondary">{{ (pager.item_count == 1 ? '%count% result' : '%count% results')|trans|replace({'%count%': pager.item_count}) }}</p>
+					{% if pager.items|length > 0 %}
+						<div class="ms-auto">{{ pager.links|raw }}</div>
+					{% endif %}
+				</div>
+			</div>
+		</div>
+	</div>
+{% endblock %}

@@ -1,0 +1,2038 @@
+# .po file for project "topo" in Nederlands
+
+msgid ""
+msgstr ""
+"Project-Id-Version: topo-nl.1\n"
+"PO-Revision-Date: 2026-12-30 01:26+0100\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: nl\n"
+
+msgid "%count% cave"
+msgstr "%count% grot"
+
+msgid "%count% cave entrance in view"
+msgstr "%count% grotingang in beeld"
+
+msgid "%count% cave entrances in view"
+msgstr "%count% grotingangen in beeld"
+
+msgid "%count% caves"
+msgstr "%count% grotten"
+
+msgid "%count% file"
+msgstr "%count% bestand"
+
+msgid "Number in circle = caves"
+msgstr "Getal in cirkel = grotten"
+
+msgid "Number on badge = documents"
+msgstr "Getal op badge = documenten"
+
+msgid "%count% documents"
+msgstr "%count% documenten"
+
+msgid "%count% document"
+msgstr "%count% document"
+
+msgid "%count% file assigned."
+msgstr "%count% bestand toegewezen."
+
+msgid "%count% file linked to this cave."
+msgstr "%count% bestand gelinkt aan deze grot."
+
+msgid "%count% files"
+msgstr "%count% bestanden"
+
+msgid "%count% files assigned."
+msgstr "%count% bestanden toegewezen."
+
+msgid "%count% files linked to this cave."
+msgstr "%count% bestanden gelinkt aan deze grot."
+
+msgid "%count% result"
+msgstr "%count% resultaat"
+
+msgid "%count% results"
+msgstr "%count% resultaten"
+
+msgid "%count% rigging row saved."
+msgstr "%count% riggingrij opgeslagen."
+
+msgid "%count% rigging rows saved."
+msgstr "%count% riggingrijen opgeslagen."
+
+msgid "%length% m development"
+msgstr "%length% m ontwikkeling"
+
+msgid "(capped)"
+msgstr "(beperkt)"
+
+msgid "(raster fallback)"
+msgstr "(rasterterugval)"
+
+msgid "(±%accuracy% m)"
+msgstr "(±%accuracy% m)"
+
+msgid "0 m deep"
+msgstr "0 m diep"
+
+msgid "3D terrain"
+msgstr "3D-terrein"
+
+msgid "A name is required for a rigging list."
+msgstr "Een naam is verplicht voor een rigginglijst."
+
+msgid "A name is required."
+msgstr "Een naam is verplicht."
+
+msgid "Actions"
+msgstr "Acties"
+
+msgid "Actions for %name%"
+msgstr "Acties voor %name%"
+
+msgid "Active"
+msgstr "Actief"
+
+msgid "Active caves"
+msgstr "Actieve grotten"
+
+msgid "Active files"
+msgstr "Actieve bestanden"
+
+msgid "Add cave"
+msgstr "Grot toevoegen"
+
+msgid "Add row"
+msgstr "Rij toevoegen"
+
+msgid "Admin"
+msgstr "Beheer"
+
+msgid "Admin accounts sign in at"
+msgstr "Beheerders melden zich aan via"
+
+msgid "Admin interface"
+msgstr "Beheerinterface"
+
+msgid "Admin password recovery"
+msgstr "Beheerderswachtwoord herstellen"
+
+msgid "All"
+msgstr "Alles"
+
+msgid "All caves"
+msgstr "Alle grotten"
+
+msgid "All countries"
+msgstr "Alle landen"
+
+msgid "All folders"
+msgstr "Alle mappen"
+
+msgid "Allowed:"
+msgstr "Toegestaan:"
+
+msgid "Already linked to this cave as “%name%” (#%id%)."
+msgstr "Al gelinkt aan deze grot als “%name%” (#%id%)."
+
+msgid "also %cave%"
+msgstr "ook %cave%"
+
+msgid "Also list this topo on the picked cave page"
+msgstr "Dit topo ook op de gekozen grotpagina tonen"
+
+msgid "Also show on cave…"
+msgstr "Ook tonen op grot…"
+
+msgid "Any"
+msgstr "Alle"
+
+msgid "Apply assignments"
+msgstr "Toewijzingen toepassen"
+
+msgid "Apply filters"
+msgstr "Filters toepassen"
+
+msgid "Approve"
+msgstr "Goedkeuren"
+
+msgid "Approve & edit"
+msgstr "Goedkeuren en bewerken"
+
+msgid "approve current row"
+msgstr "huidige rij goedkeuren"
+
+msgid "Approved “%name%”. It is now visible on the front and in the main cave list."
+msgstr "“%name%” goedgekeurd. De grot is nu zichtbaar op de front en in de hoofdlijst."
+
+msgid "Archive"
+msgstr "Archiveren"
+
+msgid "archive"
+msgstr "archiveren"
+
+msgid "Archive cave"
+msgstr "Grot archiveren"
+
+msgid "Archive this cave?"
+msgstr "Deze grot archiveren?"
+
+msgid "Archive this cave? It is a soft delete and can be restored."
+msgstr "Deze grot archiveren? Dit is een zachte verwijdering die ongedaan kan worden gemaakt."
+
+msgid "Archive this link"
+msgstr "Deze link archiveren"
+
+msgid "Archive “%name%”? This is a soft delete and can be restored from the cave edit page."
+msgstr "“%name%” archiveren? Dit is een zachte verwijdering die je kan herstellen op de bewerkpagina van de grot."
+
+msgid "Archive “%name%”? This is a soft delete: files are unlinked and the cave can be restored."
+msgstr "“%name%” archiveren? Dit is een zachte verwijdering: bestanden worden ontkoppeld en de grot kan worden hersteld."
+
+msgid "Archived"
+msgstr "Gearchiveerd"
+
+msgid "Archived %date%"
+msgstr "Gearchiveerd op %date%"
+
+msgid "archived %date%"
+msgstr "gearchiveerd op %date%"
+
+msgid "Archived links"
+msgstr "Gearchiveerde links"
+
+msgid "Archived “%name%” (soft delete)."
+msgstr "“%name%” gearchiveerd (zachte verwijdering)."
+
+msgid "As it appears on the topos. This is also the NAS cave folder name for uploads."
+msgstr "Zoals op de topos staat. Dit is ook de mapnaam van de grot op de NAS voor uploads."
+
+msgid "Assign to cave"
+msgstr "Aan grot toewijzen"
+
+msgid "Auto-generated"
+msgstr "Automatisch gegenereerd"
+
+msgid "Auto-generated rigging"
+msgstr "Automatisch gegenereerde rigging"
+
+msgid "Automatic"
+msgstr "Automatisch"
+
+msgid "Back to caves"
+msgstr "Terug naar grotten"
+
+msgid "Back to list"
+msgstr "Terug naar de lijst"
+
+msgid "Back to sign in"
+msgstr "Terug naar aanmelden"
+
+msgid "Base layer"
+msgstr "Basislaag"
+
+msgid "Breadcrumbs"
+msgstr "Kruimelpad"
+
+msgid "Browse all"
+msgstr "Alles bekijken"
+
+msgid "Browse caves"
+msgstr "Grotten bekijken"
+
+msgid "Browse the cave catalogue, open survey topos and explore entrances on the terrain map."
+msgstr "Blader door de grotcatalogus, open topo's en verken ingangen op de terreinkaart."
+
+msgid "By country"
+msgstr "Per land"
+
+msgid "Cancel"
+msgstr "Annuleren"
+
+msgid "Catalogue"
+msgstr "Catalogue"
+
+msgid "Cave"
+msgstr "Grot"
+
+msgid "Cave detail"
+msgstr "Grot detail"
+
+msgid "Cave details"
+msgstr "Grotgegevens"
+
+msgid "Cave entrances and terrain"
+msgstr "Grot-ingangen en terrein"
+
+msgid "Cave info"
+msgstr "Grotinfo"
+
+msgid "Cave name"
+msgstr "Grotnaam"
+
+msgid "Cave survey archive"
+msgstr "Grotopname-archief"
+
+msgid "Caves"
+msgstr "Grotten"
+
+msgid "Caves with topos"
+msgstr "Grotten met topo's"
+
+msgid "caves you can traverse this system with"
+msgstr "grotten waarmee je dit systeem kan doorkruisen"
+
+msgid "Centered on %label%."
+msgstr "Gecentreerd op %label%."
+
+msgid "Choose a cave and files to preview the destination path(s)."
+msgstr "Kies een grot en bestanden om de bestemmingspaden te bekijken."
+
+msgid "Choose a cave first"
+msgstr "Kies eerst een grot"
+
+msgid "Choose a cave first."
+msgstr "Kies eerst een grot."
+
+msgid "Choose a GeoJSON and/or CSV export to import."
+msgstr "Kies een GeoJSON- en/of CSV-export om te importeren."
+
+msgid "Choose a new admin password"
+msgstr "Kies een nieuw beheerderswachtwoord"
+
+msgid "Choose a new password"
+msgstr "Kies een nieuw wachtwoord"
+
+msgid "Choose at least one file to upload."
+msgstr "Kies minstens één bestand om te uploaden."
+
+msgid "Choose or drop files"
+msgstr "Kies of sleep bestanden"
+
+msgid "CLI equivalent:"
+msgstr "Equivalent op de CLI:"
+
+msgid "Click a row to make it current."
+msgstr "Klik op een rij om die actief te maken."
+
+msgid "Click the map or drag the pin to set the entrance point."
+msgstr "Klik op de kaart of sleep de pin om de ingang te plaatsen."
+
+msgid "Close"
+msgstr "Sluiten"
+
+msgid "Close details"
+msgstr "Gegevens sluiten"
+
+msgid "Collapse filters"
+msgstr "Filters samenvouwen"
+
+msgid "Commune"
+msgstr "Gemeente"
+
+msgid "Commune (free text)"
+msgstr "Gemeente (vrije tekst)"
+
+msgid "Commune contains"
+msgstr "Gemeente bevat"
+
+msgid "Commune focus"
+msgstr "Gemeente focus"
+
+msgid "Condition"
+msgstr "Staat"
+
+msgid "contributors"
+msgstr "medewerkers"
+
+msgid "Coordinates"
+msgstr "Coördinaten"
+
+msgid "Coordinates saved."
+msgstr "Coördinaten opgeslagen."
+
+msgid "Could not link the existing row: %message%"
+msgstr "Bestaande rij kon niet worden gelinkt: %message%"
+
+msgid "Could not resolve the preview path."
+msgstr "Kan het voorbeeldpad niet bepalen."
+
+msgid "Countries"
+msgstr "Landen"
+
+msgid "Country"
+msgstr "Land"
+
+msgid "Country and province fall back to “%folder%” (province falls back to the commune first)."
+msgstr "Land en provincie vallen terug op “%folder%” (provincie valt eerst terug op de gemeente)."
+
+msgid "Country folder"
+msgstr "Landmap"
+
+msgid "Create rigging list"
+msgstr "Rigginglijst maken"
+
+msgid "Created"
+msgstr "Aangemaakt"
+
+msgid "CSV export (supplement)"
+msgstr "CSV-export (aanvulling)"
+
+msgid "Dark"
+msgstr "Donker"
+
+msgid "Dashboard"
+msgstr "Dashboard"
+
+msgid "Delete list"
+msgstr "Lijst verwijderen"
+
+msgid "Delete this row"
+msgstr "Deze rij verwijderen"
+
+msgid "Depth"
+msgstr "Diepte"
+
+msgid "depth %depth% m"
+msgstr "diepte %depth% m"
+
+msgid "Depth (m)"
+msgstr "Diepte (m)"
+
+msgid "Depth ≤"
+msgstr "Diepte ≤"
+
+msgid "Depth ≥"
+msgstr "Diepte ≥"
+
+msgid "Description"
+msgstr "Beschrijving"
+
+msgid "Description (English)"
+msgstr "Beschrijving (Engels)"
+
+msgid "Description (Français)"
+msgstr "Beschrijving (Frans)"
+
+msgid "Description (Nederlands)"
+msgstr "Beschrijving (Nederlands)"
+
+msgid "Destination folder"
+msgstr "Bestemmingsmap"
+
+msgid "Destination preview"
+msgstr "Bestemmingsvoorbeeld"
+
+msgid "Development"
+msgstr "Ontwikkeling"
+
+msgid "development %length% m"
+msgstr "ontwikkeling %length% m"
+
+msgid "Development (m)"
+msgstr "Ontwikkeling (m)"
+
+msgid "Development ≤"
+msgstr "Ontwikkeling ≤"
+
+msgid "Development ≥"
+msgstr "Ontwikkeling ≥"
+
+msgid "Development: %length% m"
+msgstr "Ontwikkeling: %length% m"
+
+msgid "Download"
+msgstr "Downloaden"
+
+msgid "Drop files here or click to browse"
+msgstr "Sleep bestanden hierheen of klik om te bladeren"
+
+msgid "Drop images here or click to upload"
+msgstr "Sleep afbeeldingen hierheen of klik om te uploaden"
+
+msgid "duplicate content"
+msgstr "inhoud al aanwezig"
+
+msgid "Duplicate content already linked to the same cave is reported and not uploaded."
+msgstr "Inhoud die al aan dezelfde grot is gelinkt, wordt gemeld en niet geüpload."
+
+msgid "E-mail address"
+msgstr "E-mailadres"
+
+msgid "e.g. 2024"
+msgstr "bv. 2024"
+
+msgid "e.g. Belgian Cave Guide"
+msgstr "bv. Belgian Cave Guide"
+
+msgid "e.g. Central Part"
+msgstr "bv. Centraal Deel"
+
+msgid "e.g. plan, coupe, fiche"
+msgstr "bv. plan, coupe, fiche"
+
+msgid "Edit"
+msgstr "Bewerken"
+
+msgid "edit"
+msgstr "bewerken"
+
+msgid "Edit cave"
+msgstr "Grot bewerken"
+
+msgid "Editing %count% row for %name%. Every list stays editable."
+msgstr "%count% rij bewerken voor %name%. Elke lijst blijft bewerkbaar."
+
+msgid "Editing %count% rows for %name%. Every list stays editable."
+msgstr "%count% rijen bewerken voor %name%. Elke lijst blijft bewerkbaar."
+
+msgid "Enlarge picture"
+msgstr "Afbeelding vergroten"
+
+msgid "Enter"
+msgstr "Openen"
+
+msgid "enter one side, exit the other"
+msgstr "één kant in, andere kant uit"
+
+msgid "Enter the shared password"
+msgstr "Voer het gedeelde wachtwoord in"
+
+msgid "Enter your e-mail address and you will receive a link to choose a new password."
+msgstr "Vul je e-mailadres in en je krijgt een link om een nieuw wachtwoord te kiezen."
+
+msgid "Entrance"
+msgstr "Ingang"
+
+msgid "Entrance coordinates"
+msgstr "Coördinaten van de ingang"
+
+msgid "Europe"
+msgstr "Europa"
+
+msgid "European"
+msgstr "Europees"
+
+msgid "Existing folder"
+msgstr "Bestaande map"
+
+msgid "Explore cave entrances with hillshading, contour lines and optional 3D terrain, or switch to a topographic raster map."
+msgstr "Verken grotingangen met reliëfschaduw, hoogtelijnen en optioneel 3D-terrein, of schakel over naar een topografische rasterkaart."
+
+msgid "Explore cave entrances with terrain context. Choose a map layer and filters in the sidebar."
+msgstr "Verken grotingangen in hun terreincontext. Kies een kaartlaag en filters in de zijbalk."
+
+msgid "Favorite topo"
+msgstr "Favoriete topo"
+
+msgid "File"
+msgstr "Bestand"
+
+msgid "File or folder"
+msgstr "Bestand of map"
+
+msgid "File preview"
+msgstr "Bestandsvoorbeeld"
+
+msgid "Filename or path"
+msgstr "Bestandsnaam of pad"
+
+msgid "Files"
+msgstr "Bestanden"
+
+msgid "Filter"
+msgstr "Filter"
+
+msgid "Filters"
+msgstr "Filters"
+
+msgid "Fit the visible caves"
+msgstr "Zichtbare grotten inpassen"
+
+msgid "Focus on commune"
+msgstr "Focus op gemeente"
+
+msgid "Folder"
+msgstr "Map"
+
+msgid "for “%name%”"
+msgstr "voor “%name%”"
+
+msgid "Forgot password"
+msgstr "Wachtwoord vergeten"
+
+msgid "Forgot password?"
+msgstr "Wachtwoord vergeten?"
+
+msgid "Free text"
+msgstr "Vrije tekst"
+
+msgid "from"
+msgstr "van"
+
+msgid "Full map"
+msgstr "Volledige kaart"
+
+msgid "Fullscreen"
+msgstr "Volledig scherm"
+
+msgid "Fullscreen map"
+msgstr "Volledig scherm kaart"
+
+msgid "Gallery"
+msgstr "Galerij"
+
+msgid "GeoJSON export (master: coordinates and entrance URL)"
+msgstr "GeoJSON-export (hoofdbestand: coördinaten en ingangs-URL)"
+
+msgid "Geolocation is not available in this browser."
+msgstr "Geolocatie is niet beschikbaar in deze browser."
+
+msgid "Getting your position…"
+msgstr "Je positie ophalen…"
+
+msgid "Grottocenter ID"
+msgstr "Grottocenter-ID"
+
+msgid "Grottocenter import"
+msgstr "Grottocenter-import"
+
+msgid "Grottocenter import failed: %message%"
+msgstr "Grottocenter-import mislukt: %message%"
+
+msgid "Grottocenter import finished: %imported% imported, %updated% updated, %skipped% skipped."
+msgstr "Grottocenter-import klaar: %imported% geïmporteerd, %updated% bijgewerkt, %skipped% overgeslagen."
+
+msgid "Has files"
+msgstr "Heeft bestanden"
+
+msgid "Has topos"
+msgstr "Heeft topo's"
+
+msgid "Hello,"
+msgstr "Hallo,"
+
+msgid "Hide filters"
+msgstr "Filters verbergen"
+
+msgid "How it works"
+msgstr "Hoe het werkt"
+
+msgid "If that e-mail address belongs to an account, a reset link has been sent."
+msgstr "Als dat e-mailadres bij een account hoort, is er een herstellink verstuurd."
+
+msgid "If this was you, open the following link within two hours to choose a new password:"
+msgstr "Als jij dit was, open dan binnen twee uur de volgende link om een nieuw wachtwoord te kiezen:"
+
+msgid "If you did not request this, you can safely ignore this mail and your current password will keep working."
+msgstr "Als je dit niet hebt aangevraagd, kan je deze mail gewoon negeren. Je huidige wachtwoord blijft werken."
+
+msgid "Import"
+msgstr "Importeren"
+
+msgid "Import & NAS"
+msgstr "Import & NAS"
+
+msgid "In traversée"
+msgstr "In traversée"
+
+msgid "Internal notes"
+msgstr "Interne notities"
+
+msgid "Internal only: shown on the cave detail page, never on the share page or any anonymous endpoint."
+msgstr "Alleen intern: zichtbaar op de grotdetailpagina, nooit op de deelpagina of een anoniem eindpunt."
+
+msgid "Invalid CSRF token. Reload the page and try again."
+msgstr "Ongeldig CSRF-token. Herlaad de pagina en probeer opnieuw."
+
+msgid "Invalid e-mail or password."
+msgstr "Ongeldig e-mailadres of wachtwoord."
+
+msgid "Invalid password."
+msgstr "Ongeldig wachtwoord."
+
+msgid "Keyboard shortcuts:"
+msgstr "Sneltoetsen:"
+
+msgid "Label (optional)"
+msgstr "Label (optioneel)"
+
+msgid "Language"
+msgstr "Taal"
+
+msgid "Latitude"
+msgstr "Breedtegraad"
+
+msgid "Legacy visibility hint: ≥20 m or files."
+msgstr "Oude zichtbaarheidshint: ≥20 m of bestanden."
+
+msgid "Light"
+msgstr "Licht"
+
+msgid "Likely interesting"
+msgstr "Waarschijnlijk interessant"
+
+msgid "Link another cave…"
+msgstr "Link een andere grot…"
+
+msgid "Link archived. The file is unassigned again and will never be matched back to this cave automatically."
+msgstr "Link gearchiveerd. Het bestand is opnieuw niet toegewezen en wordt nooit automatisch opnieuw aan deze grot gekoppeld."
+
+msgid "Link archived. The file is unassigned again and will not be matched back to this cave automatically."
+msgstr "Link gearchiveerd. Het bestand is opnieuw niet toegewezen en wordt niet automatisch opnieuw aan deze grot gekoppeld."
+
+msgid "Link as a traversée"
+msgstr "Linken als traversée"
+
+msgid "Link existing row"
+msgstr "Bestaande rij linken"
+
+msgid "Link restored."
+msgstr "Link hersteld."
+
+msgid "Link selected files"
+msgstr "Geselecteerde bestanden linken"
+
+msgid "Link selected sgraffiti"
+msgstr "Geselecteerde sgraffiti linken"
+
+msgid "Link sgraffiti"
+msgstr "Sgraffiti linken"
+
+msgid "linked"
+msgstr "gelinkt"
+
+msgid "Linked as a traversée with %cave%."
+msgstr "Gelinkt als traversée met %cave%."
+
+msgid "linked to the chosen cave and marked favorite when requested."
+msgstr "gelinkt aan de gekozen grot en als favoriet gemarkeerd indien gevraagd."
+
+msgid "Loading caves in view…"
+msgstr "Grotten in beeld laden…"
+
+msgid "Show all caves"
+msgstr "Alle grotten tonen"
+
+msgid "No caves match the current filters."
+msgstr "Geen grotten gevonden met de huidige filters."
+
+msgid "Loading all caves…"
+msgstr "Alle grotten laden…"
+
+msgid "Loading description…"
+msgstr "Beschrijving laden…"
+
+msgid "Loading more results…"
+msgstr "Meer resultaten laden…"
+
+msgid "Loading…"
+msgstr "Laden…"
+
+msgid "Location (commune)"
+msgstr "Locatie (gemeente)"
+
+msgid "Log out"
+msgstr "Afmelden"
+
+msgid "Longitude"
+msgstr "Lengtegraad"
+
+msgid "Map"
+msgstr "Kaart"
+
+msgid "Map filters"
+msgstr "Kaartfilters"
+
+msgid "Map layer"
+msgstr "Kaartlaag"
+
+msgid "Map ©"
+msgstr "Kaart ©"
+
+msgid "Mark this rigging list as auto-generated. The front shows a warning with an explanation."
+msgstr "Markeer deze rigginglijst als automatisch gegenereerd. De front toont een waarschuwing met uitleg."
+
+msgid "Material"
+msgstr "Materiaal"
+
+msgid "Material (EN)"
+msgstr "Materiaal (EN)"
+
+msgid "Material (FR)"
+msgstr "Materiaal (FR)"
+
+msgid "Material (NL)"
+msgstr "Materiaal (NL)"
+
+msgid "Max %size% MB per file."
+msgstr "Max %size% MB per bestand."
+
+msgid "Measurements"
+msgstr "Metingen"
+
+msgid "More actions for %name%"
+msgstr "Meer acties voor %name%"
+
+msgid "Move down"
+msgstr "Omlaag verplaatsen"
+
+msgid "Move up"
+msgstr "Omhoog verplaatsen"
+
+msgid "My position"
+msgstr "Mijn positie"
+
+msgid "Name"
+msgstr "Naam"
+
+msgid "Name contains"
+msgstr "Naam bevat"
+
+msgid "Name or commune"
+msgstr "Naam of gemeente"
+
+msgid "NAS & indexing"
+msgstr "NAS & indexering"
+
+msgid "NAS & uploads"
+msgstr "NAS & uploads"
+
+msgid "NAS configured"
+msgstr "NAS geconfigureerd"
+
+msgid "NAS not configured"
+msgstr "NAS niet geconfigureerd"
+
+msgid "never on the share page"
+msgstr "nooit op de deelpagina"
+
+msgid "New"
+msgstr "Nieuw"
+
+msgid "New cave"
+msgstr "Nieuwe grot"
+
+msgid "New list name"
+msgstr "Naam nieuwe lijst"
+
+msgid "New password"
+msgstr "Nieuw wachtwoord"
+
+msgid "New rigging list"
+msgstr "Nieuwe rigginglijst"
+
+msgid "New rigging list created."
+msgstr "Nieuwe rigginglijst gemaakt."
+
+msgid "Next"
+msgstr "Volgende"
+
+msgid "No"
+msgstr "Nee"
+
+msgid "no"
+msgstr "nee"
+
+msgid "No caves match these filters."
+msgstr "Geen grotten gevonden voor deze filters."
+
+msgid "No caves yet."
+msgstr "Nog geen grotten."
+
+msgid "No commune found."
+msgstr "Geen gemeente gevonden."
+
+msgid "No country data yet."
+msgstr "Nog geen landgegevens."
+
+msgid "No description available yet."
+msgstr "Nog geen beschrijving beschikbaar."
+
+msgid "No entrance coordinates recorded for this cave."
+msgstr "Geen ingangscoördinaten opgenomen voor deze grot."
+
+msgid "No gallery pictures yet."
+msgstr "Nog geen galerijafbeeldingen."
+
+msgid "No linked caves yet."
+msgstr "Nog geen gelinkte grotten."
+
+msgid "No results found"
+msgstr "Geen resultaten gevonden"
+
+msgid "No rigging list available yet."
+msgstr "Nog geen rigginglijst beschikbaar."
+
+msgid "No rigging lists yet for this cave."
+msgstr "Nog geen rigginglijsten voor deze grot."
+
+msgid "No topos"
+msgstr "Geen topo's"
+
+msgid "No topos linked to this cave yet."
+msgstr "Nog geen topo's gelinkt aan deze grot."
+
+msgid "No topos linked to this cave yet. Scan the NAS, assign unassigned files, or upload a topo."
+msgstr "Nog geen topo's gelinkt aan deze grot. Scan de NAS, wijs niet-toegewezen bestanden toe of upload een topo."
+
+msgid "No traversée"
+msgstr "Geen traversée"
+
+msgid "No unassigned files match these filters. The queue is empty."
+msgstr "Geen niet-toegewezen bestanden voor deze filters. De wachtrij is leeg."
+
+msgid "No unvalidated caves match these filters."
+msgstr "Geen niet-gevalideerde grotten voor deze filters."
+
+msgid "No validated caves yet."
+msgstr "Nog geen gevalideerde grotten."
+
+msgid "None selected"
+msgstr "Niets geselecteerd"
+
+msgid "Not found"
+msgstr "Niet gevonden"
+
+msgid "Note"
+msgstr "Opmerking"
+
+msgid "Note (EN)"
+msgstr "Opmerking (EN)"
+
+msgid "Note (FR)"
+msgstr "Opmerking (FR)"
+
+msgid "Note (NL)"
+msgstr "Opmerking (NL)"
+
+msgid "On success a"
+msgstr "Bij succes wordt een"
+
+msgid "One language is shown at a time. All languages are saved together."
+msgstr "Er wordt telkens één taal getoond. Alle talen worden samen opgeslagen."
+
+msgid "Open cave"
+msgstr "Grot openen"
+
+msgid "Open cave detail"
+msgstr "Grotgegevens openen"
+
+msgid "Open file"
+msgstr "Bestand openen"
+
+msgid "Open full map"
+msgstr "Volledige kaart openen"
+
+msgid "Open in Grottocenter"
+msgstr "Openen in Grottocenter"
+
+msgid "Open user menu"
+msgstr "Gebruikersmenu openen"
+
+msgid "OpenFreeMap vector map with hillshade and contour lines from Mapterhorn, plus optional 3D terrain."
+msgstr "OpenFreeMap-vectorkaart met reliëfschaduw en hoogtelijnen van Mapterhorn, plus optioneel 3D-terrein."
+
+msgid "OpenStreetMap standard street map, useful as a simple reference background."
+msgstr "Standaard stratenkaart van OpenStreetMap, nuttig als eenvoudige referentieachtergrond."
+
+msgid "OpenTopoMap topographic raster with contour lines and hillshade from OpenStreetMap and SRTM data."
+msgstr "Topografische rasterkaart van OpenTopoMap met hoogtelijnen en reliëfschaduw van OpenStreetMap en SRTM-gegevens."
+
+msgid "Password"
+msgstr "Wachtwoord"
+
+msgid "Pick a cave to also list this topo on"
+msgstr "Kies een grot waarop je dit topo ook wil tonen"
+
+msgid "Pitch"
+msgstr "Put"
+
+msgid "Pitch (EN)"
+msgstr "Put (EN)"
+
+msgid "Pitch (FR)"
+msgstr "Put (FR)"
+
+msgid "Pitch (NL)"
+msgstr "Put (NL)"
+
+msgid "Please enter %n% or more characters"
+msgstr "Voer minstens %n% tekens in"
+
+msgid "Please enter a password."
+msgstr "Voer een wachtwoord in."
+
+msgid "Please enter a valid e-mail address."
+msgstr "Voer een geldig e-mailadres in."
+
+msgid "Position: %latitude%, %longitude%"
+msgstr "Positie: %latitude%, %longitude%"
+
+msgid "Previous"
+msgstr "Vorige"
+
+msgid "Private grotto and cave-survey archive"
+msgstr "Privéarchief voor grotten en grotopnames"
+
+msgid "Private grotto and cave-survey archive. Validated caves appear on the front; unvalidated catalogue rows are triaged separately."
+msgstr "Privéarchief voor grotten en grotopnames. Gevalideerde grotten verschijnen op de front; niet-gevalideerde catalogusrijen worden apart getriageerd."
+
+msgid "Private index"
+msgstr "Privé-index"
+
+msgid "Province"
+msgstr "Provincie"
+
+msgid "province"
+msgstr "provincie"
+
+msgid "Province (optional)"
+msgstr "Provincie (optioneel)"
+
+msgid "Quick actions"
+msgstr "Snelacties"
+
+msgid "Recently updated caves"
+msgstr "Onlangs bijgewerkte grotten"
+
+msgid "Recently validated caves"
+msgstr "Onlangs gevalideerde grotten"
+
+msgid "Record"
+msgstr "Record"
+
+msgid "rejected"
+msgstr "geweigerd"
+
+msgid "Rematch failed: %message%"
+msgstr "Opnieuw matchen mislukt: %message%"
+
+msgid "Rematch finished: %files% files scanned, %matched% matched, %unmatched% unmatched."
+msgstr "Opnieuw matchen klaar: %files% bestanden gescand, %matched% gematcht, %unmatched% niet gematcht."
+
+msgid "Rematch unassigned files"
+msgstr "Opnieuw matchen van niet-toegewezen bestanden"
+
+msgid "Remove the rigging list “%name%”? It disappears from the picker and every page. Its rows stay in the database."
+msgstr "Rigginglijst “%name%” verwijderen? Ze verdwijnt uit de keuzelijst en van elke pagina. De rijen blijven in de database."
+
+msgid "Remove the star"
+msgstr "Ster verwijderen"
+
+msgid "Remove this additional link from this cave?"
+msgstr "Deze extra link van deze grot verwijderen?"
+
+msgid "Remove this list from the picker and every page. The rows are kept in the database."
+msgstr "Deze lijst uit de keuzelijst en van elke pagina verwijderen. De rijen blijven bewaard in de database."
+
+msgid "Repeat new password"
+msgstr "Herhaal nieuw wachtwoord"
+
+msgid "Reset"
+msgstr "Resetten"
+
+msgid "Reset filters"
+msgstr "Filters resetten"
+
+msgid "Rest of the world"
+msgstr "Rest van de wereld"
+
+msgid "Rest of world"
+msgstr "Rest van de wereld"
+
+msgid "Restore"
+msgstr "Herstellen"
+
+msgid "Restore archived cave"
+msgstr "Gearchiveerde grot herstellen"
+
+msgid "Restore the link"
+msgstr "Link herstellen"
+
+msgid "Restore this link?"
+msgstr "Deze link herstellen?"
+
+msgid "Restore this link? The refusal is lifted and the file is linked to this cave again."
+msgstr "Deze link herstellen? De weigering wordt opgeheven en het bestand wordt opnieuw aan deze grot gelinkt."
+
+msgid "result"
+msgstr "resultaat"
+
+msgid "results"
+msgstr "resultaten"
+
+msgid "Results load for the current map view; press Filter to apply the selected filters and fit the map to all matching caves."
+msgstr "Resultaten laden voor het huidige kaartbeeld; druk op Filter om de gekozen filters toe te passen en de kaart op alle overeenkomende grotten te richten."
+
+msgid "Review"
+msgstr "Controleren"
+
+msgid "Review queue"
+msgstr "Controlewachtrij"
+
+msgid "Rigging"
+msgstr "Rigging"
+
+msgid "Rigging input language"
+msgstr "Invoertaal rigging"
+
+msgid "Rigging list"
+msgstr "Rigginglijst"
+
+msgid "Rigging list removed. Its rows stay in the database."
+msgstr "Rigginglijst verwijderd. De rijen blijven in de database."
+
+msgid "Rigging lists"
+msgstr "Rigginglijsten"
+
+msgid "Root folder"
+msgstr "Hoofdmap"
+
+msgid "Rope length"
+msgstr "Touwlengte"
+
+msgid "rope lengths per pitch"
+msgstr "touwlengtes per put"
+
+msgid "rope lengths per pitch, one list per path"
+msgstr "touwlengtes per put, één lijst per route"
+
+msgid "row is indexed with"
+msgstr "rij wordt geïndexeerd met"
+
+msgid "Run the matcher over every active unassigned file? Existing links are never changed."
+msgstr "De matcher over elk actief niet-toegewezen bestand uitvoeren? Bestaande links worden nooit gewijzigd."
+
+msgid "Same name in this commune"
+msgstr "Zelfde naam in deze gemeente"
+
+msgid "Save cave"
+msgstr "Grot opslaan"
+
+msgid "Save coordinates"
+msgstr "Coördinaten opslaan"
+
+msgid "Save the cave first to add coordinates, files, traversées and rigging lists."
+msgstr "Sla eerst de grot op om coördinaten, bestanden, traversées en rigginglijsten toe te voegen."
+
+msgid "Save “%name%”"
+msgstr "“%name%” opslaan"
+
+msgid "Search"
+msgstr "Zoeken"
+
+msgid "Search a cave…"
+msgstr "Zoek een grot…"
+
+msgid "Search a commune…"
+msgstr "Zoek een gemeente…"
+
+msgid "Search caves…"
+msgstr "Grotten zoeken…"
+
+msgid "Search files…"
+msgstr "Bestanden zoeken…"
+
+msgid "Search options"
+msgstr "Zoekopties"
+
+msgid "Search results"
+msgstr "Zoekresultaten"
+
+msgid "Search triage…"
+msgstr "Triage doorzoeken…"
+
+msgid "Searching…"
+msgstr "Zoeken…"
+
+msgid "Search…"
+msgstr "Zoeken…"
+
+msgid "Section"
+msgstr "Sectie"
+
+msgid "Section (EN)"
+msgstr "Sectie (EN)"
+
+msgid "Section (FR)"
+msgstr "Sectie (FR)"
+
+msgid "Section (NL)"
+msgstr "Sectie (NL)"
+
+msgid "Send reset link"
+msgstr "Herstellink sturen"
+
+msgid "Set as favorite topo for this cave"
+msgstr "Instellen als favoriete topo voor deze grot"
+
+msgid "Set this point"
+msgstr "Dit punt instellen"
+
+msgid "Sgraffiti"
+msgstr "Sgraffiti"
+
+msgid "Share page"
+msgstr "Deelpagina"
+
+msgid "Show filters"
+msgstr "Filters tonen"
+
+msgid "Show password"
+msgstr "Wachtwoord tonen"
+
+msgid "Showing caves in the current map view."
+msgstr "Grotten in het huidige kaartbeeld worden getoond."
+
+msgid "Sign in"
+msgstr "Aanmelden"
+
+msgid "Sign in to the admin interface"
+msgstr "Aanmelden voor de beheerinterface"
+
+msgid "Similar in %location%"
+msgstr "Gelijkaardig in %location%"
+
+msgid "Similar name in this commune"
+msgstr "Gelijkaardige naam in deze gemeente"
+
+msgid "Someone requested a password reset for your Topo index admin account."
+msgstr "Iemand heeft een wachtwoordreset aangevraagd voor je Topo index-beheeraccount."
+
+msgid "Source (optional)"
+msgstr "Bron (optioneel)"
+
+msgid "Star as favorite"
+msgstr "Als favoriet markeren"
+
+msgid "start as a copy of “%name%”"
+msgstr "beginnen als kopie van “%name%”"
+
+msgid "Store new password"
+msgstr "Nieuw wachtwoord opslaan"
+
+msgid "Street map"
+msgstr "Stratenkaart"
+
+msgid "Street raster"
+msgstr "Stratenraster"
+
+msgid "Style"
+msgstr "Stijl"
+
+msgid "Suggested"
+msgstr "Voorgesteld"
+
+msgid "Suggested files"
+msgstr "Voorgestelde bestanden"
+
+msgid "Terrain map"
+msgstr "Terreinkaart"
+
+msgid "Terrain vector"
+msgstr "Terreinvector"
+
+msgid "That cave already has this topo."
+msgstr "Die grot heeft dit topo al."
+
+msgid "That cave could not be linked as a traversée."
+msgstr "Die grot kon niet als traversée worden gelinkt."
+
+msgid "That cave has the topo already."
+msgstr "Die grot heeft de topo al."
+
+msgid "That link is no longer here."
+msgstr "Die link bestaat niet meer."
+
+msgid "That link or cave could not be found."
+msgstr "Die link of grot kon niet worden gevonden."
+
+msgid "That rigging list is no longer here."
+msgstr "Die rigginglijst bestaat niet meer."
+
+msgid "The browser reports an accuracy of ±%accuracy% m (more than 100 m). Use this point anyway?"
+msgstr "De browser meldt een nauwkeurigheid van ±%accuracy% m (meer dan 100 m). Dit punt toch gebruiken?"
+
+msgid "The cave has been archived (soft delete)."
+msgstr "De grot is gearchiveerd (zachte verwijdering)."
+
+msgid "The cave has been archived (soft delete). You can restore it from the archived filter."
+msgstr "De grot is gearchiveerd (zachte verwijdering). Je kan ze herstellen via het gearchiveerd-filter."
+
+msgid "The cave has been restored."
+msgstr "De grot is hersteld."
+
+msgid "The cave has been saved."
+msgstr "De grot is opgeslagen."
+
+msgid "The cave page you asked for does not exist, is archived, or has not been validated."
+msgstr "De grot waar je naar vroeg bestaat niet, is gearchiveerd of is niet gevalideerd."
+
+msgid "The cave page you asked for does not exist."
+msgstr "De grot waar je naar vroeg bestaat niet."
+
+msgid "The cave was approved and is now visible on the front."
+msgstr "De grot is goedgekeurd en nu zichtbaar op de front."
+
+msgid "The caves could not be loaded."
+msgstr "De grotten konden niet worden geladen."
+
+msgid "The coordinates are invalid."
+msgstr "De coördinaten zijn ongeldig."
+
+msgid "The destination is"
+msgstr "De bestemming is"
+
+msgid "The existing file row was linked to the cave."
+msgstr "De bestaande bestandsrij is aan de grot gelinkt."
+
+msgid "The file could not be loaded from the NAS."
+msgstr "Het bestand kon niet van de NAS worden geladen."
+
+msgid "The file could not be loaded."
+msgstr "Het bestand kon niet worden geladen."
+
+msgid "The file is no longer available on the NAS."
+msgstr "Het bestand staat niet meer op de NAS."
+
+msgid "The file is validated (extension, finfo MIME, zero-byte and size limits) before any NAS write. It is uploaded to a temporary remote name and renamed into place atomically; any failure removes the temporary local and remote files and leaves"
+msgstr "Het bestand wordt gevalideerd (extensie, finfo MIME, nul-byte- en groottelimieten) vooraleer er iets naar de NAS wordt geschreven. Het wordt onder een tijdelijke externe naam geüpload en atomair op zijn plaats hernoemd; bij een fout worden de tijdelijke lokale en externe bestanden verwijderd en blijft"
+
+msgid "The full NAS walk runs from the command line:"
+msgstr "De volledige NAS-wandeling start op de commandoregel:"
+
+msgid "The NAS could not be reached: %message%"
+msgstr "De NAS was niet bereikbaar: %message%"
+
+msgid "The NAS could not be reached: the file cannot be streamed right now."
+msgstr "De NAS was niet bereikbaar: het bestand kan nu niet worden doorgestuurd."
+
+msgid "The NAS is not configured in config/environment.php."
+msgstr "De NAS is niet geconfigureerd in config/environment.php."
+
+msgid "The NAS is not configured in config/environment.php; uploads will fail until it is."
+msgstr "De NAS is niet geconfigureerd in config/environment.php; uploads mislukken totdat dat wel zo is."
+
+msgid "The new point is %distance% m from the current entrance point (more than 1 km). Use this point anyway?"
+msgstr "Het nieuwe punt ligt %distance% m van de huidige ingang (meer dan 1 km). Dit punt toch gebruiken?"
+
+msgid "The password must be at least 8 characters."
+msgstr "Het wachtwoord moet minstens 8 tekens bevatten."
+
+msgid "The passwords do not match."
+msgstr "De wachtwoorden komen niet overeen."
+
+msgid "The same import is available from the command line:"
+msgstr "Dezelfde import is beschikbaar op de commandoregel:"
+
+msgid "The shared front password is not configured yet. Set it with <code>php util/bin/front-password &lt;password&gt;</code>."
+msgstr "Het gedeelde front-wachtwoord is nog niet ingesteld. Stel het in met <code>php util/bin/front-password &lt;password&gt;</code>."
+
+msgid "The topo is no longer listed on %cave%."
+msgstr "Het topo staat niet langer bij %cave%."
+
+msgid "The topo is now also listed on %cave%."
+msgstr "Het topo staat nu ook bij %cave%."
+
+msgid "Theme"
+msgstr "Thema"
+
+msgid "There already is a rigging list with that name for this cave."
+msgstr "Er bestaat al een rigginglijst met die naam voor deze grot."
+
+msgid "There is deliberately no web scan button. Run the incremental NAS scan from the shared-host shell:"
+msgstr "Er is bewust geen webknop om te scannen. Start de incrementele NAS-scan vanaf de shell van de gedeelde host:"
+
+msgid "This account does not have access to the admin interface."
+msgstr "Dit account heeft geen toegang tot de beheerinterface."
+
+msgid "This link does not resolve"
+msgstr "Deze link werkt niet"
+
+msgid "This list holds no rows yet."
+msgstr "Deze lijst bevat nog geen rijen."
+
+msgid "This page does not resolve"
+msgstr "Deze pagina werkt niet"
+
+msgid "This report has already been submitted"
+msgstr "Dit rapport is al ingediend"
+
+msgid "This reset link is not valid anymore. Request a new one below."
+msgstr "Deze herstellink is niet meer geldig. Vraag hieronder een nieuwe aan."
+
+msgid "This rigging list was generated automatically from the available topo sources. It may be incomplete or contain errors. Always check it against the original topo before using it."
+msgstr "Deze rigginglijst is automatisch gegenereerd op basis van de beschikbare topo's. Ze kan onvolledig zijn of fouten bevatten. Controleer ze altijd tegen de originele topo voordat je ze gebruikt."
+
+msgid "till"
+msgstr "tot"
+
+msgid "Toggle navigation"
+msgstr "Navigatie wisselen"
+
+msgid "Too many failed attempts. Wait 15 minutes and try again."
+msgstr "Te veel mislukte pogingen. Wacht 15 minuten en probeer opnieuw."
+
+msgid "Topo index"
+msgstr "Topo index"
+
+msgid "Topo index admin"
+msgstr "Topo index beheer"
+
+msgid "Topo index: password reset"
+msgstr "Topo index: wachtwoord resetten"
+
+msgid "topo of %cave%"
+msgstr "topo van %cave%"
+
+msgid "Topographic map"
+msgstr "Topografische kaart"
+
+msgid "Topographic raster"
+msgstr "Topografische rasterkaart"
+
+msgid "Topos"
+msgstr "Topo's"
+
+msgid "Topos available"
+msgstr "Beschikbare topo's"
+
+msgid "Transport"
+msgstr "Transport"
+
+msgid "Traversée link removed."
+msgstr "Traversée-link verwijderd."
+
+msgid "Triage"
+msgstr "Triage"
+
+msgid "Triage (%count%)"
+msgstr "Triage (%count%)"
+
+msgid "Triage queue"
+msgstr "Triagewachtrij"
+
+msgid "Unarchive"
+msgstr "Dearchiveren"
+
+msgid "unarchive"
+msgstr "dearchiveren"
+
+msgid "Unarchived “%name%”. It is back in the triage queue."
+msgstr "“%name%” gedearchiveerd. De grot staat terug in de triagewachtrij."
+
+msgid "Unassigned"
+msgstr "Niet toegewezen"
+
+msgid "Unassigned files"
+msgstr "Niet-toegewezen bestanden"
+
+msgid "unknown error"
+msgstr "onbekende fout"
+
+msgid "Unlink"
+msgstr "Ontkoppelen"
+
+msgid "Unlink %cave% from this traversée?"
+msgstr "%cave% van deze traversée ontkoppelen?"
+
+msgid "Unlink from %cave%"
+msgstr "Ontkoppelen van %cave%"
+
+msgid "Unlink from this cave"
+msgstr "Van deze grot ontkoppelen"
+
+msgid "Unlink this file from this cave? It returns to the unassigned pool and will never be matched back to this cave automatically."
+msgstr "Dit bestand van deze grot ontkoppelen? Het keert terug naar de niet-toegewezen pool en wordt nooit automatisch opnieuw aan deze grot gekoppeld."
+
+msgid "Unlink this file from this cave? It returns to the unassigned pool and will never be matched to this cave again. Restore it from the archived links below."
+msgstr "Dit bestand van deze grot ontkoppelen? Het keert terug naar de niet-toegewezen pool en wordt nooit meer aan deze grot gekoppeld. Herstel het via de gearchiveerde links hieronder."
+
+msgid "Unlink this topo from %cave%?"
+msgstr "Dit topo van %cave% ontkoppelen?"
+
+msgid "unlinked %date%"
+msgstr "ontkoppeld op %date%"
+
+msgid "unlinked from this cave. Never matched back automatically."
+msgstr "ontkoppeld van deze grot. Wordt nooit automatisch opnieuw gekoppeld."
+
+msgid "untouched."
+msgstr "onaangeroerd."
+
+msgid "Unvalidated"
+msgstr "Niet gevalideerd"
+
+msgid "unvalidated"
+msgstr "niet gevalideerd"
+
+msgid "Unvalidated caves"
+msgstr "Niet-gevalideerde grotten"
+
+msgid "Unvalidated only"
+msgstr "Alleen niet-gevalideerd"
+
+msgid "Unvalidated triage"
+msgstr "Niet-gevalideerde triage"
+
+msgid "Updated"
+msgstr "Bijgewerkt"
+
+msgid "updated %date%"
+msgstr "bijgewerkt op %date%"
+
+msgid "upload"
+msgstr "upload"
+
+msgid "Upload"
+msgstr "Upload"
+
+msgid "Upload & index"
+msgstr "Uploaden & indexeren"
+
+msgid "Upload failed"
+msgstr "Upload mislukt"
+
+msgid "Upload failed (error %code%)"
+msgstr "Upload mislukt (fout %code%)"
+
+msgid "Upload failed: %message%"
+msgstr "Upload mislukt: %message%"
+
+msgid "Upload files to the NAS"
+msgstr "Bestanden naar de NAS uploaden"
+
+msgid "Upload results"
+msgstr "Uploadresultaten"
+
+msgid "Upload the GeoJSON master export and/or the CSV supplement. Existing values are never overwritten, archived caves are left untouched and re-running is idempotent."
+msgstr "Upload de GeoJSON-hoofdexport en/of de CSV-aanvulling. Bestaande waarden worden nooit overschreven, gearchiveerde grotten blijven onaangeroerd en opnieuw uitvoeren is idempotent."
+
+msgid "Upload topo"
+msgstr "Topo uploaden"
+
+msgid "uploaded"
+msgstr "geüpload"
+
+msgid "Uploaded files"
+msgstr "Geüploade bestanden"
+
+msgid "Uploaded files:"
+msgstr "Geüploade bestanden:"
+
+msgid "Use the arrow keys to move between viewable files."
+msgstr "Gebruik de pijltjestoetsen om tussen zichtbare bestanden te wisselen."
+
+msgid "Use the filters to narrow the list, then select one or more sgraffiti."
+msgstr "Gebruik de filters om de lijst te verfijnen en selecteer dan een of meer sgraffiti."
+
+msgid "Used for the NAS upload folder; falls back to the commune."
+msgstr "Gebruikt voor de NAS-uploadmap; valt terug op de gemeente."
+
+msgid "Validated"
+msgstr "Gevalideerd"
+
+msgid "Validated by country"
+msgstr "Gevalideerd per land"
+
+msgid "Validated caves"
+msgstr "Gevalideerde grotten"
+
+msgid "Validated only"
+msgstr "Alleen gevalideerd"
+
+msgid "View"
+msgstr "Bekijken"
+
+msgid "View in the lightbox"
+msgstr "Bekijken in de lightbox"
+
+msgid "With coordinates"
+msgstr "Met coördinaten"
+
+msgid "with topos"
+msgstr "met topo's"
+
+msgid "With topos"
+msgstr "Met topo's"
+
+msgid "With topos only"
+msgstr "Alleen met topo's"
+
+msgid "Without"
+msgstr "Zonder"
+
+msgid "Year (optional)"
+msgstr "Jaar (optioneel)"
+
+msgid "Yes"
+msgstr "Ja"
+
+msgid "yes"
+msgstr "ja"
+
+msgid "You can only select %n% item"
+msgstr "Je kan slechts %n% item selecteren"
+
+msgid "You can only select %n% items"
+msgstr "Je kan slechts %n% items selecteren"
+
+msgid "Your new password was successfully stored. You can sign in now."
+msgstr "Je nieuwe wachtwoord is opgeslagen. Je kan nu aanmelden."
+
+msgid "Your password"
+msgstr "Je wachtwoord"
+
+msgid "Your position is unavailable."
+msgstr "Je positie is niet beschikbaar."
+
+msgid "Your position is unavailable. Allow location access (https only) and try again."
+msgstr "Je positie is niet beschikbaar. Sta locatietoegang toe (alleen https) en probeer opnieuw."
+
+msgid "— Not set —"
+msgstr "— Niet ingesteld —"
+
+msgid "− %depth% m deep"
+msgstr "− %depth% m diep"
+
+msgid "Navigate"
+msgstr "Navigeren"
+
+msgid "Editing is disabled."
+msgstr "Bewerken is uitgeschakeld."
+
+msgid "Your proposal was sent for review."
+msgstr "Je voorstel is verstuurd voor controle."
+
+msgid "%count% proposals were sent for review."
+msgstr "%count% voorstellen zijn verstuurd voor controle."
+
+msgid "It is not published yet. An admin will review it first."
+msgstr "Het is nog niet gepubliceerd. Een beheerder bekijkt het eerst."
+
+msgid "Propose a change"
+msgstr "Een wijziging voorstellen"
+
+msgid "Proposals are reviewed by an admin first. Nothing is published to the NAS or the catalogue until approved."
+msgstr "Voorstellen worden eerst door een beheerder bekeken. Er komt niets op de NAS of in de catalogus voor het goedgekeurd is."
+
+msgid "Upload a topo"
+msgstr "Topo uploaden"
+
+msgid "Suggest an edit"
+msgstr "Een aanpassing voorstellen"
+
+msgid "One proposal is created per file."
+msgstr "Per bestand wordt één voorstel aangemaakt."
+
+msgid "Mark as favorite topo"
+msgstr "Als favoriete topo markeren"
+
+msgid "Note (optional)"
+msgstr "Opmerking (optioneel)"
+
+msgid "Your name (optional)"
+msgstr "Je naam (optioneel)"
+
+msgid "Contact (optional)"
+msgstr "Contact (optioneel)"
+
+msgid "Send upload proposal"
+msgstr "Uploadvoorstel versturen"
+
+msgid "Send edit proposal"
+msgstr "Aanpassingsvoorstel versturen"
+
+msgid "Only changed fields are proposed. Empty fields are ignored."
+msgstr "Alleen gewijzigde velden worden voorgesteld. Lege velden worden genegeerd."
+
+msgid "Too many proposals submitted. Wait 15 minutes and try again."
+msgstr "Te veel voorstellen verstuurd. Wacht 15 minuten en probeer opnieuw."
+
+msgid "Choose at least one file to propose."
+msgstr "Kies minstens één bestand om voor te stellen."
+
+msgid "Proposed changes"
+msgstr "Voorgestelde wijzigingen"
+
+msgid "Proposed"
+msgstr "Voorgesteld"
+
+msgid "All types"
+msgstr "Alle types"
+
+msgid "Cave or submitter"
+msgstr "Grot of indiener"
+
+msgid "From"
+msgstr "Van"
+
+msgid "To"
+msgstr "Tot"
+
+msgid "Pending"
+msgstr "In afwachting"
+
+msgid "Approved"
+msgstr "Goedgekeurd"
+
+msgid "Rejected"
+msgstr "Afgewezen"
+
+msgid "Type"
+msgstr "Type"
+
+msgid "Topo upload"
+msgstr "Topo-upload"
+
+msgid "Cave edit"
+msgstr "Grotbewerking"
+
+msgid "Summary"
+msgstr "Samenvatting"
+
+msgid "Submitter"
+msgstr "Indiener"
+
+msgid "Work queue"
+msgstr "Werkqueue"
+
+msgid "%count% proposal"
+msgstr "%count% voorstel"
+
+msgid "%count% proposals"
+msgstr "%count% voorstellen"
+
+msgid "No proposed changes match these filters."
+msgstr "Geen voorgestelde wijzigingen voor deze filters."
+
+msgid "Reject"
+msgstr "Afwijzen"
+
+msgid "Back to queue"
+msgstr "Terug naar wachtrij"
+
+msgid "Proposal review"
+msgstr "Voorstel controleren"
+
+msgid "Proposal #%id%"
+msgstr "Voorstel #%id%"
+
+msgid "Target cave"
+msgstr "Doelgrot"
+
+msgid "Cave not found"
+msgstr "Grot niet gevonden"
+
+msgid "Submitted"
+msgstr "Ingediend"
+
+msgid "Proposed upload"
+msgstr "Voorgestelde upload"
+
+msgid "Filename"
+msgstr "Bestandsnaam"
+
+msgid "Label"
+msgstr "Label"
+
+msgid "Source"
+msgstr "Bron"
+
+msgid "Year"
+msgstr "Jaar"
+
+msgid "Auto-generated folder"
+msgstr "Automatisch gegenereerde map"
+
+msgid "Download staged file"
+msgstr "Klaarstaand bestand downloaden"
+
+msgid "The staged upload file is missing. This proposal cannot be approved until the file is restored."
+msgstr "Het klaarstaande uploadbestand ontbreekt. Dit voorstel kan niet goedgekeurd worden tot het bestand terug is."
+
+msgid "Duplicate content is already linked to this cave as “%name%” (#%id%)."
+msgstr "Dubbele inhoud is al aan deze grot gekoppeld als “%name%” (#%id%)."
+
+msgid "Duplicate content already linked to this cave as “%name%” (#%id%)."
+msgstr "Dubbele inhoud is al aan deze grot gekoppeld als “%name%” (#%id%)."
+
+msgid "Approving will not upload another copy. Link the existing file instead, or reject this proposal."
+msgstr "Goedkeuren uploadt geen tweede kopie. Koppel het bestaande bestand of wijs dit voorstel af."
+
+msgid "Link existing file instead"
+msgstr "Bestaand bestand koppelen"
+
+msgid "Field"
+msgstr "Veld"
+
+msgid "Current value"
+msgstr "Huidige waarde"
+
+msgid "Proposed value"
+msgstr "Voorgestelde waarde"
+
+msgid "Changed since submission to:"
+msgstr "Gewijzigd sinds indiening naar:"
+
+msgid "The cave changed since this proposal was submitted."
+msgstr "De grot is gewijzigd sinds dit voorstel ingediend werd."
+
+msgid "Review the conflicting fields above. Confirming the conflict applies the proposed values over the newer live values."
+msgstr "Bekijk de conflicterende velden hierboven. Het conflict bevestigen past de voorgestelde waarden toe boven de nieuwere live waarden."
+
+msgid "Adjust proposed values before approving"
+msgstr "Voorgestelde waarden aanpassen voor goedkeuring"
+
+msgid "Save proposed values"
+msgstr "Voorgestelde waarden opslaan"
+
+msgid "Decision"
+msgstr "Beslissing"
+
+msgid "I reviewed the conflict and want to apply the proposed values."
+msgstr "Ik heb het conflict bekeken en wil de voorgestelde waarden toepassen."
+
+msgid "Approve and apply changes"
+msgstr "Goedkeuren en wijzigingen toepassen"
+
+msgid "Approve and upload to NAS"
+msgstr "Goedkeuren en naar NAS uploaden"
+
+msgid "Reason (optional)"
+msgstr "Reden (optioneel)"
+
+msgid "Reject proposal"
+msgstr "Voorstel afwijzen"
+
+msgid "Reviewed"
+msgstr "Nagekeken"
+
+msgid "Reviewer"
+msgstr "Nakijker"
+
+msgid "Decision note"
+msgstr "Beslissingsnota"
+
+msgid "Resulting file"
+msgstr "Resulterend bestand"
+
+msgid "Published as file #%id%."
+msgstr "Gepubliceerd als bestand #%id%."
+
+msgid "Proposal not found."
+msgstr "Voorstel niet gevonden."
+
+msgid "This proposal was already reviewed or no longer exists."
+msgstr "Dit voorstel is al nagekeken of bestaat niet meer."
+
+msgid "The action failed: %message%"
+msgstr "De actie mislukte: %message%"
+
+msgid "Upload approved and published as file #%id%."
+msgstr "Upload goedgekeurd en gepubliceerd als bestand #%id%."
+
+msgid "Cave edit approved and applied to “%name%”."
+msgstr "Grotbewerking goedgekeurd en toegepast op “%name%”."
+
+msgid "Linked existing file #%id% to “%name%”."
+msgstr "Bestaand bestand #%id% gekoppeld aan “%name%”."
+
+msgid "Proposal rejected and its staged file removed."
+msgstr "Voorstel afgewezen en het klaarstaande bestand verwijderd."
+
+msgid "Proposed values updated."
+msgstr "Voorgestelde waarden bijgewerkt."
+
+msgid "The proposal payload is unreadable."
+msgstr "De inhoud van het voorstel is onleesbaar."
+
+msgid "Link the existing file or reject this proposal."
+msgstr "Koppel het bestaande bestand of wijs dit voorstel af."
+
+msgid "This cave is not available for proposals"
+msgstr "Deze grot is niet beschikbaar voor voorstellen."
+
+msgid "This cave already has too many pending upload proposals"
+msgstr "Deze grot heeft al te veel openstaande uploadvoorstellen."
+
+msgid "The upload did not complete"
+msgstr "De upload is niet voltooid."
+
+msgid "The upload file could not be read"
+msgstr "Het uploadbestand kon niet gelezen worden."
+
+msgid "Could not hash the upload file"
+msgstr "Het uploadbestand kon niet gehasht worden."
+
+msgid "Proposal storage is full; try again later"
+msgstr "De voorstelopslag is vol. Probeer het later opnieuw."
+
+msgid "Destination folder is not allowed for this cave"
+msgstr "De bestemmingsmap is niet toegestaan voor deze grot."
+
+msgid "Could not store the proposal file locally"
+msgstr "Het voorstelbestand kon niet lokaal opgeslagen worden."
+
+msgid "No changes were proposed"
+msgstr "Er werden geen wijzigingen voorgesteld."
+
+msgid "Only pending cave edit proposals can be edited"
+msgstr "Alleen openstaande voorstellen voor grotwijziging kunnen aangepast worden."
+
+msgid "No changes remain in this proposal"
+msgstr "Er blijven geen wijzigingen over in dit voorstel."
+
+msgid "This proposal has no staged file"
+msgstr "Dit voorstel heeft geen klaarstaand bestand."
+
+msgid "The staged upload file is missing"
+msgstr "Het klaarstaande uploadbestand ontbreekt."
+
+msgid "The staged upload file changed since submission"
+msgstr "Het klaarstaande uploadbestand is gewijzigd sinds het indienen."
+
+msgid "Not an upload proposal"
+msgstr "Dit is geen uploadvoorstel."
+
+msgid "The target cave is no longer available"
+msgstr "De doelgrot is niet langer beschikbaar."
+
+msgid "No duplicate file exists for this cave"
+msgstr "Er bestaat geen dubbel bestand voor deze grot."
+
+msgid "Not a cave edit proposal"
+msgstr "Dit is geen voorstel voor grotwijziging."
+
+msgid "The proposal contains no changes"
+msgstr "Het voorstel bevat geen wijzigingen."
+
+msgid "The cave changed since this proposal was submitted. Confirm the conflict to apply the new values."
+msgstr "De grot is gewijzigd sinds dit voorstel ingediend werd. Bevestig het conflict om de nieuwe waarden toe te passen."
+
+msgid "The cave name cannot be empty"
+msgstr "De naam van de grot mag niet leeg zijn."
+
+msgid "Invalid latitude"
+msgstr "Ongeldige breedtegraad."
+
+msgid "Invalid longitude"
+msgstr "Ongeldige lengtegraad."
+
+msgid "This proposal was already reviewed or no longer exists"
+msgstr "Dit voorstel is al nagekeken of bestaat niet meer."
+
+msgid "Approved proposals"
+msgstr "Goedgekeurde voorstellen"
+
+msgid "Submitted by"
+msgstr "Ingediend door"
+
+msgid "Rigging notes"
+msgstr "Riggingnotities"
+
+msgid "Free-form rich text rigging notes shown on the front and share pages above the rigging lists."
+msgstr "Vrije rich text-riggingnotities, getoond op de front- en deelpagina's boven de rigginglijsten."
+
+msgid "Save rigging notes"
+msgstr "Riggingnotities opslaan"
+
+msgid "Rigging notes saved."
+msgstr "Riggingnotities opgeslagen."
+
+msgid "Settings"
+msgstr "Instellingen"
+
+msgid "Front interface passwords"
+msgstr "Frontwachtwoorden"
+
+msgid "These passwords give access to the private front interface. Visitors enter any active password on the login page. Share links do not require a password. Passwords are stored hashed and cannot be viewed; set a new password on an entry to replace it."
+msgstr "Deze wachtwoorden geven toegang tot de private frontinterface. Bezoekers voeren op de loginpagina een actief wachtwoord in. Deelliinks hebben geen wachtwoord nodig. Wachtwoorden worden gehasht opgeslagen en kunnen niet bekeken worden; stel een nieuw wachtwoord in op een invoer om het te vervangen."
+
+msgid "No database passwords yet. The legacy config password is still accepted as a fallback. Add one here to move management into Settings."
+msgstr "Er zijn nog geen databankwachtwoorden. Het oude configuratiewachtwoord blijft werken als terugvaloptie. Voeg hier een wachtwoord toe om het beheer naar Instellingen te verplaatsen."
+
+msgid "No front password is configured yet. Add one below so the front interface can be opened."
+msgstr "Er is nog geen frontwachtwoord ingesteld. Voeg er hieronder een toe zodat de frontinterface geopend kan worden."
+
+msgid "No front passwords configured yet."
+msgstr "Nog geen frontwachtwoorden ingesteld."
+
+msgid "Created by"
+msgstr "Aangemaakt door"
+
+msgid "Delete password"
+msgstr "Wachtwoord verwijderen"
+
+msgid "Delete the password “%description%”? Visitors using it can no longer log in."
+msgstr "Wachtwoord “%description%” verwijderen? Bezoekers die het gebruiken kunnen niet meer inloggen."
+
+msgid "New password (optional)"
+msgstr "Nieuw wachtwoord (optioneel)"
+
+msgid "Leave blank to keep the current password."
+msgstr "Laat leeg om het huidige wachtwoord te behouden."
+
+msgid "Add password"
+msgstr "Wachtwoord toevoegen"
+
+msgid "Who or what is this password for?"
+msgstr "Voor wie of wat is dit wachtwoord?"
+
+msgid "At least %count% characters."
+msgstr "Minstens %count% tekens."
+
+msgid "Description is required."
+msgstr "Beschrijving is verplicht."
+
+msgid "Password must be at least 8 characters."
+msgstr "Het wachtwoord moet minstens 8 tekens lang zijn."
+
+msgid "At least one active front password is required."
+msgstr "Er is minstens één actief frontwachtwoord nodig."
+
+msgid "Password added."
+msgstr "Wachtwoord toegevoegd."
+
+msgid "Password updated."
+msgstr "Wachtwoord bijgewerkt."
+
+msgid "Password deleted."
+msgstr "Wachtwoord verwijderd."
+
+msgid "Password not found."
+msgstr "Wachtwoord niet gevonden."
+
+msgid "Enter a front access password"
+msgstr "Voer een frontwachtwoord in"
+
+msgid "No front password is configured yet. Add one in Admin → Settings."
+msgstr "Er is nog geen frontwachtwoord ingesteld. Voeg er een toe in Beheer → Instellingen."
+
+msgid "Save"
+msgstr "Opslaan"
+
+msgid "Last used"
+msgstr "Laatst gebruikt"
+
+msgid "Never"
+msgstr "Nooit"
+
+msgid "Recent front logins"
+msgstr "Recente frontaanmeldingen"
+
+msgid "Time"
+msgstr "Tijd"
+
+msgid "IP address"
+msgstr "IP-adres"
+
+msgid "User agent"
+msgstr "User agent"
+
+msgid "No front logins recorded yet."
+msgstr "Nog geen frontaanmeldingen vastgelegd."

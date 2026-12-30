@@ -1,0 +1,91 @@
+{% import '_default/macro.tabler.twig' as tabler %}
+<div class="modal fade" id="proposal-modal" tabindex="-1" aria-hidden="true">
+	<div class="modal-dialog modal-lg modal-dialog-scrollable">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h4 class="modal-title">{{ tabler.icon('file-pencil', 'me-1') }}{{ 'Propose a change'|trans }}</h4>
+				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{{ 'Close'|trans }}"></button>
+			</div>
+			<div class="modal-body">
+				<p class="text-secondary small">{{ 'Proposals are reviewed by an admin first. Nothing is published to the NAS or the catalogue until approved.'|trans }}</p>
+				<ul class="nav nav-tabs mb-3" role="tablist">
+					<li class="nav-item" role="presentation"><button class="nav-link active" id="proposal-upload-tab" data-bs-toggle="tab" data-bs-target="#proposal-upload-pane" type="button" role="tab">{{ 'Upload a topo'|trans }}</button></li>
+					<li class="nav-item" role="presentation"><button class="nav-link" id="proposal-edit-tab" data-bs-toggle="tab" data-bs-target="#proposal-edit-pane" type="button" role="tab">{{ 'Suggest an edit'|trans }}</button></li>
+				</ul>
+				<div class="tab-content">
+					<div class="tab-pane fade show active" id="proposal-upload-pane" role="tabpanel">
+						<form method="post" action="/proposal?action=submit_upload" enctype="multipart/form-data">
+							<input type="hidden" name="cave_uuid" value="{{ cave.uuid }}">
+							<input type="hidden" name="origin" value="{{ proposal_origin|default('cave') }}">
+							<div class="mb-3">
+								<label class="form-label" for="proposal-files">{{ 'Files'|trans }}</label>
+								<input type="file" id="proposal-files" name="files[]" class="form-control" multiple required accept=".{{ proposal_allowed_extensions|join(',.') }}">
+								<div class="form-hint">{{ 'Allowed:'|trans }} {{ proposal_allowed_extensions|join(', ') }}. {{ 'Max %size% MB per file.'|trans|replace({'%size%': (proposal_max_bytes / 1048576)|round(0)}) }} {{ 'One proposal is created per file.'|trans }}</div>
+							</div>
+							<div class="row g-2 mb-3">
+								<div class="col-md-4"><label class="form-label" for="proposal-label">{{ 'Label (optional)'|trans }}</label><input type="text" id="proposal-label" name="label" class="form-control" maxlength="120"></div>
+								<div class="col-md-4"><label class="form-label" for="proposal-source">{{ 'Source (optional)'|trans }}</label><input type="text" id="proposal-source" name="source" class="form-control" maxlength="120"></div>
+								<div class="col-md-4"><label class="form-label" for="proposal-year">{{ 'Year (optional)'|trans }}</label><input type="text" id="proposal-year" name="year" class="form-control" maxlength="40"></div>
+							</div>
+							<div class="form-check mb-3">
+								<input type="checkbox" id="proposal-favorite" name="favorite" value="1" class="form-check-input">
+								<label class="form-check-label" for="proposal-favorite">{{ 'Mark as favorite topo'|trans }}</label>
+							</div>
+							<div class="mb-3"><label class="form-label" for="proposal-upload-note">{{ 'Note (optional)'|trans }}</label><textarea id="proposal-upload-note" name="note" class="form-control" rows="2" maxlength="5000"></textarea></div>
+							<div class="row g-2 mb-3">
+								<div class="col-md-6"><label class="form-label" for="proposal-upload-name">{{ 'Your name (optional)'|trans }}</label><input type="text" id="proposal-upload-name" name="submitted_name" class="form-control" maxlength="120"></div>
+								<div class="col-md-6"><label class="form-label" for="proposal-upload-contact">{{ 'Contact (optional)'|trans }}</label><input type="text" id="proposal-upload-contact" name="submitted_contact" class="form-control" maxlength="255"></div>
+							</div>
+							<button type="submit" class="btn btn-primary">{{ tabler.icon('send', 'me-1') }}{{ 'Send upload proposal'|trans }}</button>
+						</form>
+					</div>
+					<div class="tab-pane fade" id="proposal-edit-pane" role="tabpanel">
+						<form method="post" action="/proposal?action=submit_edit">
+							<input type="hidden" name="cave_uuid" value="{{ cave.uuid }}">
+							<input type="hidden" name="origin" value="{{ proposal_origin|default('cave') }}">
+							<p class="text-secondary small">{{ 'Only changed fields are proposed. Empty fields are ignored.'|trans }}</p>
+							<div class="row g-2 mb-3">
+								<div class="col-md-6"><label class="form-label" for="proposal-name">{{ 'Name'|trans }}</label><input type="text" id="proposal-name" name="name" class="form-control" value="{{ cave.name }}"></div>
+								<div class="col-md-6"><label class="form-label" for="proposal-location">{{ 'Commune'|trans }}</label><input type="text" id="proposal-location" name="location" class="form-control" value="{{ cave.location }}"></div>
+								<div class="col-md-6"><label class="form-label" for="proposal-country">{{ 'Country'|trans }}</label><input type="text" id="proposal-country" name="country" class="form-control" value="{{ cave.country }}"></div>
+								<div class="col-md-6"><label class="form-label" for="proposal-province">{{ 'Province'|trans }}</label><input type="text" id="proposal-province" name="province" class="form-control" value="{{ cave.province }}"></div>
+							</div>
+							<div class="mb-3">
+								<label class="form-label">{{ 'Entrance coordinates'|trans }}</label>
+								<div id="proposal-entrance-map" class="mb-2"
+									data-lat="{{ cave.latitude is not null ? cave.latitude : '' }}"
+									data-lng="{{ cave.longitude is not null ? cave.longitude : '' }}"></div>
+								<div class="row g-2">
+									<div class="col-6"><label class="form-label" for="proposal-latitude">{{ 'Latitude'|trans }}</label><input type="text" id="proposal-latitude" name="latitude" class="form-control" value="{{ cave.latitude }}"></div>
+									<div class="col-6"><label class="form-label" for="proposal-longitude">{{ 'Longitude'|trans }}</label><input type="text" id="proposal-longitude" name="longitude" class="form-control" value="{{ cave.longitude }}"></div>
+								</div>
+								<div class="d-flex flex-wrap gap-2 mt-2">
+									<button type="button" class="btn btn-outline-secondary btn-sm" id="proposal-coordinate-locate">{{ tabler.icon('current-location', 'me-1') }}{{ 'Set this point'|trans }}</button>
+									<select id="proposal-coordinate-layer" class="form-select form-select-sm" style="max-width: 170px;" data-no-clear aria-label="{{ 'Base layer'|trans }}">
+										<option value="terrain">{{ 'Topographic map'|trans }}</option>
+										<option value="street">{{ 'Street map'|trans }}</option>
+									</select>
+								</div>
+								<div class="text-secondary small mt-1">{{ 'Click the map or drag the pin to set the entrance point.'|trans }}</div>
+							</div>
+							<div class="row g-2 mb-3">
+								<div class="col-md-3"><label class="form-label" for="proposal-depth">{{ 'Depth'|trans }}</label><input type="number" id="proposal-depth" name="depth_m" class="form-control" value="{{ cave.depth_m }}"></div>
+								<div class="col-md-3"><label class="form-label" for="proposal-length">{{ 'Development'|trans }}</label><input type="number" id="proposal-length" name="length_m" class="form-control" value="{{ cave.length_m }}"></div>
+							</div>
+							<div class="mb-3"><label class="form-label" for="proposal-description">{{ 'Description (English)'|trans }}</label><textarea id="proposal-description" name="description" class="form-control rte-editor" rows="4">{{ proposal_description_html }}</textarea></div>
+							<div class="mb-3"><label class="form-label" for="proposal-description-fr">{{ 'Description (Français)'|trans }}</label><textarea id="proposal-description-fr" name="description_fr" class="form-control rte-editor" rows="4">{{ proposal_description_fr_html }}</textarea></div>
+							<div class="mb-3"><label class="form-label" for="proposal-description-nl">{{ 'Description (Nederlands)'|trans }}</label><textarea id="proposal-description-nl" name="description_nl" class="form-control rte-editor" rows="4">{{ proposal_description_nl_html }}</textarea></div>
+							<div class="mb-3"><label class="form-label" for="proposal-rigging">{{ 'Rigging'|trans }}</label><textarea id="proposal-rigging" name="rigging" class="form-control rte-editor" rows="4">{{ proposal_rigging_html }}</textarea></div>
+							<div class="mb-3"><label class="form-label" for="proposal-edit-note">{{ 'Note (optional)'|trans }}</label><textarea id="proposal-edit-note" name="note" class="form-control" rows="2" maxlength="5000"></textarea></div>
+							<div class="row g-2 mb-3">
+								<div class="col-md-6"><label class="form-label" for="proposal-edit-name">{{ 'Your name (optional)'|trans }}</label><input type="text" id="proposal-edit-name" name="submitted_name" class="form-control" maxlength="120"></div>
+								<div class="col-md-6"><label class="form-label" for="proposal-edit-contact">{{ 'Contact (optional)'|trans }}</label><input type="text" id="proposal-edit-contact" name="submitted_contact" class="form-control" maxlength="255"></div>
+							</div>
+							<button type="submit" class="btn btn-primary">{{ tabler.icon('send', 'me-1') }}{{ 'Send edit proposal'|trans }}</button>
+						</form>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>

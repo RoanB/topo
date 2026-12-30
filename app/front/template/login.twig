@@ -1,0 +1,41 @@
+{% import "_default/macro.tabler.twig" as tabler %}
+{% extends "_default/layout.login.twig" %}
+{% block content %}
+	<div class="auth-page">
+		<div class="auth-wrap">
+			<div class="auth-brand">
+				<img src="/cave-logo-dark.png" alt="" class="auth-logo logo-for-light">
+				<img src="/cave-logo-light.png" alt="" class="auth-logo logo-for-dark">
+				<h1>Topo index</h1>
+				<p>{{ 'Private grotto and cave-survey archive'|trans }}</p>
+			</div>
+
+			<div class="card auth-card">
+				<div class="card-body">
+					<h2>{{ 'Enter a front access password'|trans }}</h2>
+					{% if password_configured == false %}
+						{{ tabler.alert('warning', 'No front password is configured yet. Add one in Admin → Settings.'|trans) }}
+					{% endif %}
+					{% if errors.password is defined %}
+						{% if errors.password == 'throttled' %}
+							{{ tabler.alert('danger', 'Too many failed attempts. Wait 15 minutes and try again.'|trans) }}
+						{% else %}
+							{{ tabler.alert('danger', 'Invalid password.'|trans) }}
+						{% endif %}
+					{% endif %}
+					<form action="/login" method="post">
+						<input type="hidden" name="redirect_uri" value="{{ redirect_uri }}">
+						<div class="mb-3">
+							<label for="front-password" class="form-label">{{ 'Password'|trans }}</label>
+							<input type="password" id="front-password" name="password" class="form-control{% if errors.password is defined %} is-invalid{% endif %}" autocomplete="current-password" autofocus>
+						</div>
+						<div class="d-grid">
+							<button type="submit" class="btn btn-primary">{{ 'Enter'|trans }}</button>
+						</div>
+					</form>
+					<p class="text-secondary small text-center mb-0 mt-3">{{ 'Admin accounts sign in at'|trans }} <a href="/admin/login">/admin/login</a>.</p>
+				</div>
+			</div>
+		</div>
+	</div>
+{% endblock content %}

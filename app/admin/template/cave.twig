@@ -1,0 +1,188 @@
+{% extends '_default/layout.base.twig' %}
+{% import '_default/macro.tabler.twig' as tabler %}
+
+{% block title %}{{ 'Caves'|trans }} · {{ 'Topo index admin'|trans }}{% endblock %}
+{% block header_title %}{{ 'Caves'|trans }}{% endblock %}
+{% block header_breadcrumb %}<li class="breadcrumb-item active" aria-current="page">{{ 'Caves'|trans }}</li>{% endblock %}
+
+{% block content %}
+	{% if env.sticky_session.cave_result.archived is defined %}
+		{{ tabler.alert('info', 'The cave has been archived (soft delete). You can restore it from the archived filter.'|trans, '', true) }}
+	{% endif %}
+	{% if env.sticky_session.cave_result.restored is defined %}
+		{{ tabler.alert('success', 'The cave has been restored.'|trans, '', true) }}
+	{% endif %}
+
+	<div class="row g-3">
+		<aside class="col-12 col-lg-3{% if advanced_search != 'true' %} d-none{% endif %}" id="filter-card">
+			<div class="filter-sidebar">
+				<div class="card">
+					<div class="card-header d-flex align-items-center justify-content-between gap-2">
+						<h3 class="card-title mb-0">{{ tabler.icon('adjustments-horizontal', 'me-1') }}{{ 'Filters'|trans }}</h3>
+						<button type="button" class="btn btn-sm btn-outline-secondary btn-icon" data-advanced-toggle aria-expanded="{{ advanced_search == 'true' ? 'true' : 'false' }}" title="{{ 'Hide filters'|trans }}"><i class="ti ti-chevron-left"></i></button>
+					</div>
+					<form method="get" action="/cave">
+						<div class="card-body">
+							<div class="mb-3">
+								<label class="form-label" for="filter-name">{{ 'Name contains'|trans }}</label>
+								<input type="text" id="filter-name" name="name" class="form-control" value="{{ filters.name }}" placeholder="{{ 'Cave name'|trans }}" data-autocomplete="{{ base_uri }}/cave?action=suggest&amp;field=name">
+							</div>
+							<div class="mb-3">
+								<label class="form-label" for="filter-location">{{ 'Commune contains'|trans }}</label>
+								<input type="text" id="filter-location" name="location" class="form-control" value="{{ filters.location }}" placeholder="{{ 'Commune'|trans }}" data-autocomplete="{{ base_uri }}/cave?action=suggest&amp;field=location">
+							</div>
+							<div class="mb-3">
+								<label class="form-label" for="filter-country">{{ 'Country'|trans }}</label>
+								<select id="filter-country" name="country" class="form-select">
+									<option value="">{{ 'All countries'|trans }}</option>
+									{% for country in countries %}
+										<option value="{{ country }}" {% if filters.country == country %}selected{% endif %}>{{ country }}</option>
+									{% endfor %}
+								</select>
+							</div>
+							<div class="mb-3">
+								<label class="form-label" for="filter-validated">{{ 'Validated'|trans }}</label>
+								<select id="filter-validated" name="validated" class="form-select">
+									<option value="1" {% if filters.validated == '1' %}selected{% endif %}>{{ 'Validated only'|trans }}</option>
+									<option value="0" {% if filters.validated == '0' %}selected{% endif %}>{{ 'Unvalidated only'|trans }}</option>
+									<option value="" {% if filters.validated == '' %}selected{% endif %}>{{ 'All'|trans }}</option>
+								</select>
+							</div>
+							<div class="mb-3">
+								<label class="form-label" for="filter-archived">{{ 'Archived'|trans }}</label>
+								<select id="filter-archived" name="archived" class="form-select">
+									<option value="active" {% if filters.archived == 'active' %}selected{% endif %}>{{ 'Active'|trans }}</option>
+									<option value="archived" {% if filters.archived == 'archived' %}selected{% endif %}>{{ 'Archived'|trans }}</option>
+									<option value="all" {% if filters.archived == 'all' %}selected{% endif %}>{{ 'All'|trans }}</option>
+								</select>
+							</div>
+							<div class="mb-3">
+								<label class="form-label" for="filter-files">{{ 'Files'|trans }}</label>
+								<select id="filter-files" name="has_files" class="form-select">
+									<option value="">{{ 'Any'|trans }}</option>
+									<option value="yes" {% if filters.has_files == 'yes' %}selected{% endif %}>{{ 'Has topos'|trans }}</option>
+									<option value="no" {% if filters.has_files == 'no' %}selected{% endif %}>{{ 'No topos'|trans }}</option>
+								</select>
+							</div>
+							<div class="mb-3">
+								<label class="form-label" for="filter-traversee">Traversée</label>
+								<select id="filter-traversee" name="traversee" class="form-select">
+									<option value="">{{ 'Any'|trans }}</option>
+									<option value="yes" {% if filters.traversee == 'yes' %}selected{% endif %}>{{ 'In traversée'|trans }}</option>
+									<option value="no" {% if filters.traversee == 'no' %}selected{% endif %}>{{ 'No traversée'|trans }}</option>
+								</select>
+							</div>
+							<div class="filter-actions">
+								<button type="submit" class="btn btn-primary">{{ tabler.icon('search', 'me-1') }}{{ 'Apply filters'|trans }}</button>
+								<a href="/cave" class="btn btn-outline-secondary">{{ 'Reset'|trans }}</a>
+							</div>
+						</div>
+					</form>
+				</div>
+			</div>
+		</aside>
+
+		<div class="{% if advanced_search == 'true' %}col-12 col-lg-9{% else %}col-12{% endif %}" id="result-card">
+			<div class="card">
+				<div class="card-header flex-wrap gap-2">
+					<div class="d-flex align-items-center gap-2 flex-wrap">
+						<div id="small-search" class="d-flex align-items-center gap-2 flex-wrap{% if advanced_search == 'true' %} d-none{% endif %}">
+							<button type="button" class="btn btn-sm btn-primary btn-icon" data-advanced-toggle aria-expanded="false" title="{{ 'Show filters'|trans }}">{{ tabler.icon('adjustments-horizontal') }}</button>
+							<form method="get" action="/cave" class="quick-search d-flex align-items-center gap-1">
+								<input type="hidden" name="location" value="{{ filters.location }}">
+								<input type="hidden" name="country" value="{{ filters.country }}">
+								<input type="hidden" name="validated" value="{{ filters.validated }}">
+								<input type="hidden" name="archived" value="{{ filters.archived }}">
+								<input type="hidden" name="has_files" value="{{ filters.has_files }}">
+								<input type="hidden" name="traversee" value="{{ filters.traversee }}">
+								<input type="text" name="name" class="form-control form-control-sm" value="{{ filters.name }}" placeholder="{{ 'Search caves…'|trans }}" data-autocomplete="{{ base_uri }}/cave?action=suggest&amp;field=name">
+								<button type="submit" class="btn btn-sm btn-outline-secondary btn-icon" title="{{ 'Search'|trans }}">{{ tabler.icon('search') }}</button>
+							</form>
+						</div>
+						<h3 class="card-title mb-0"><span class="cave-icon me-1" aria-hidden="true"></span>{{ 'Catalogue'|trans }} <span class="text-secondary fw-normal fs-6 ms-1">{{ (pager.item_count == 1 ? '%count% result' : '%count% results')|trans|replace({'%count%': pager.item_count}) }}</span></h3>
+					</div>
+					<div class="card-actions">
+						<a href="/unvalidated" class="btn btn-sm btn-outline-secondary">{{ tabler.icon('alert-triangle', 'me-1') }}{{ 'Triage'|trans }}</a>
+						<a href="/cave?action=new" class="btn btn-sm btn-primary">{{ tabler.icon('plus', 'me-1') }}{{ 'Add cave'|trans }}</a>
+					</div>
+				</div>
+				{% if pager.items|length > 0 %}
+					<div class="table-responsive">
+						<table class="table card-table table-vcenter table-hover table-compact admin-cave-table topo-table-wide">
+							<thead>
+								<tr>
+									<th>{{ header_name|raw }}</th>
+									<th>{{ header_location|raw }}</th>
+									<th>{{ header_country|raw }} / {{ 'province'|trans }}</th>
+									<th class="text-end">{{ header_depth|raw }}</th>
+									<th class="text-end">{{ header_length|raw }}</th>
+									<th class="text-end">{{ 'Quality'|trans }}</th>
+									<th class="text-center">{{ 'Files'|trans }}</th>
+									<th class="text-end">{{ 'Actions'|trans }}</th>
+								</tr>
+							</thead>
+							<tbody>
+								{% for cave in pager.items %}
+									<tr>
+										<td class="cave-name-cell">
+											<a href="/cave?action=edit&amp;topo_cave_id={{ cave.id }}" class="fw-semibold">{{ cave.name }}</a>
+											<div class="small text-secondary cell-nowrap">#{{ cave.id }} &middot; {{ 'updated %date%'|trans|replace({'%date%': (cave.updated is not null ? cave.updated : cave.created)|date('Y-m-d')}) }}</div>
+											{% if cave.archived is not null %}
+												<span class="badge badge-amber">{{ 'archived %date%'|trans|replace({'%date%': cave.archived|date('Y-m-d')}) }}</span>
+											{% endif %}
+										</td>
+										<td>{{ cave.location }}</td>
+										<td>
+											<div>{{ cave.country }}</div>
+											{% if cave.province is not null and cave.province is not empty %}<small class="text-secondary">{{ cave.province }}</small>{% endif %}
+										</td>
+										<td class="text-end cell-nowrap">{{ cave.get_depth_display() }}</td>
+										<td class="text-end cell-nowrap">{{ cave.get_development_display() }}</td>
+										<td class="text-end cell-nowrap">{{ cave.data_quality is not null ? cave.data_quality : '—' }}</td>
+										<td class="text-center cell-nowrap">
+											{% set file_count = cave.get_file_count() %}
+											{% if file_count > 0 %}
+												<span class="badge badge-cave">{{ file_count }}</span>
+											{% else %}
+												<span class="text-secondary">0</span>
+											{% endif %}
+										</td>
+										<td class="text-end cell-nowrap">
+											<div class="dropdown">
+												<button type="button" class="btn btn-sm btn-outline-secondary btn-icon" data-bs-toggle="dropdown" aria-expanded="false" aria-label="{{ 'Actions for %name%'|trans|replace({'%name%': cave.name}) }}"><i class="ti ti-dots-vertical"></i></button>
+												<div class="dropdown-menu dropdown-menu-end">
+													<a class="dropdown-item" href="/cave?action=edit&amp;topo_cave_id={{ cave.id }}">{{ tabler.icon('edit', 'me-1') }}{{ 'Edit'|trans }}</a>
+													{% if cave.archived is null %}
+														<form method="post" action="/cave?action=archive" data-confirm="{{ 'Archive this cave? It is a soft delete and can be restored.'|trans }}">
+															<input type="hidden" name="topo_cave_id" value="{{ cave.id }}">
+															<input type="hidden" name="return_to" value="{{ current_uri }}">
+															<button type="submit" class="dropdown-item text-danger">{{ tabler.icon('archive', 'me-1') }}{{ 'Archive'|trans }}</button>
+														</form>
+													{% else %}
+														<form method="post" action="/cave?action=restore">
+															<input type="hidden" name="topo_cave_id" value="{{ cave.id }}">
+															<input type="hidden" name="return_to" value="{{ current_uri }}">
+															<button type="submit" class="dropdown-item">{{ tabler.icon('rotate', 'me-1') }}{{ 'Restore'|trans }}</button>
+														</form>
+													{% endif %}
+												</div>
+											</div>
+										</td>
+									</tr>
+								{% endfor %}
+							</tbody>
+						</table>
+					</div>
+				{% else %}
+					<div class="card-body text-secondary">{{ 'No caves match these filters.'|trans }}</div>
+				{% endif %}
+				<div class="card-footer d-flex align-items-center">
+					<p class="m-0 text-secondary">{{ (pager.item_count == 1 ? '%count% result' : '%count% results')|trans|replace({'%count%': pager.item_count}) }}</p>
+					{% if pager.items|length > 0 %}
+						<div class="ms-auto">{{ pager.links|raw }}</div>
+					{% endif %}
+				</div>
+			</div>
+		</div>
+	</div>
+{% endblock %}

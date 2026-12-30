@@ -1,0 +1,125 @@
+{% extends '_default/layout.base.twig' %}
+{% import '_default/macro.tabler.twig' as tabler %}
+
+{% block title %}{{ 'Dashboard'|trans }} · Topo index{% endblock %}
+
+{% block content %}
+	<section class="card topo-welcome mb-3">
+		<div class="card-body d-flex flex-wrap align-items-center justify-content-between gap-3">
+			<div class="d-flex align-items-center gap-3">
+				<img src="/cave-logo-dark.png" alt="" class="topo-welcome-logo logo-for-light">
+				<img src="/cave-logo-light.png" alt="" class="topo-welcome-logo logo-for-dark">
+				<div>
+					<h1 class="mb-1">Topo index</h1>
+					<p class="text-secondary mb-0">{{ 'Browse the cave catalogue, open survey topos and explore entrances on the terrain map.'|trans }}</p>
+				</div>
+			</div>
+			<div class="d-flex flex-wrap gap-2">
+				<a href="/cave" class="btn btn-primary"><span class="cave-icon me-1" aria-hidden="true"></span>{{ 'Browse caves'|trans }}</a>
+				<a href="/map/full" class="btn btn-outline-secondary">{{ tabler.icon('map-2', 'me-1') }}{{ 'Open full map'|trans }}</a>
+			</div>
+		</div>
+	</section>
+
+	<div class="row g-3 mb-3">
+		{% for item in [
+			{ href: '/cave', icon: 'cave', label: 'Caves'|trans, value: counts.caves, tone: 'tone-ochre' },
+			{ href: '/cave?has_files=yes', icon: 'file-description', label: 'Caves with topos'|trans, value: counts.caves_with_files, tone: 'tone-sky' },
+			{ href: '/cave', icon: 'files', label: 'Topos available'|trans, value: counts.files, tone: 'tone-violet' },
+			{ href: '/cave', icon: 'world', label: 'Countries'|trans, value: counts.countries, tone: 'tone-amber' }
+		] %}
+			<div class="col-6 col-lg-3">
+				<a href="{{ item.href }}" class="card topo-stat-card {{ item.tone }}">
+					<div class="card-body">
+						<div class="d-flex justify-content-between align-items-start gap-2">
+							<div>
+								<div class="topo-stat-label">{{ item.label }}</div>
+								<div class="topo-stat-value">{{ item.value }}</div>
+							</div>
+							<span class="topo-stat-icon">{% if item.icon == 'cave' %}<span class="cave-icon" aria-hidden="true"></span>{% else %}{{ tabler.icon(item.icon) }}{% endif %}</span>
+						</div>
+					</div>
+				</a>
+			</div>
+		{% endfor %}
+	</div>
+
+	<div class="row g-3">
+		<div class="col-12 col-lg-8">
+			<div class="card h-100">
+				<div class="card-header">
+					<h3 class="card-title">{{ tabler.icon('clock', 'me-1') }}{{ 'Recently updated caves'|trans }}</h3>
+					<div class="card-actions">
+						<a href="/cave" class="btn btn-sm btn-outline-secondary">{{ 'All caves'|trans }}</a>
+					</div>
+				</div>
+				{% if recent_caves is not empty %}
+					<div class="table-responsive">
+						<table class="table card-table table-vcenter table-hover topo-table-wide">
+							<thead>
+								<tr>
+									<th>{{ 'Name'|trans }}</th>
+									<th>{{ 'Commune'|trans }}</th>
+									<th>{{ 'Country'|trans }}</th>
+									<th class="text-end">{{ 'Depth'|trans }}</th>
+									<th class="text-end">{{ 'Development'|trans }}</th>
+									<th class="text-end">{{ 'Topos'|trans }}</th>
+								</tr>
+							</thead>
+							<tbody>
+								{% for cave in recent_caves %}
+									<tr>
+										<td class="name-cell"><a href="/cave/{{ cave.uuid }}" class="fw-semibold">{{ cave.name }}</a></td>
+										<td class="text-secondary">{{ cave.location }}</td>
+										<td class="text-secondary cell-nowrap">{{ cave.country }}</td>
+										<td class="text-end">{% if cave.depth_m is null or cave.depth_m < 0 %}—{% elseif cave.depth_m == 0 %}0 m{% else %}−{{ cave.depth_m }} m{% endif %}</td>
+										<td class="text-end">{% if cave.length_m is null or cave.length_m < 0 %}—{% else %}{{ cave.length_m }} m{% endif %}</td>
+										<td class="text-end">
+											{% if cave.file_count > 0 %}
+												<span class="badge badge-cave">{{ cave.file_count }}</span>
+											{% else %}
+												<span class="text-secondary">0</span>
+											{% endif %}
+										</td>
+									</tr>
+								{% endfor %}
+							</tbody>
+						</table>
+					</div>
+				{% else %}
+					<div class="card-body text-secondary">{{ 'No caves yet.'|trans }}</div>
+				{% endif %}
+			</div>
+		</div>
+
+		<div class="col-12 col-lg-4">
+			<div class="card mb-3">
+				<div class="card-header">
+					<h3 class="card-title">{{ tabler.icon('map-2', 'me-1') }}{{ 'Terrain map'|trans }}</h3>
+				</div>
+				<div class="card-body">
+					<p class="text-secondary mb-3">{{ 'Explore cave entrances with hillshading, contour lines and optional 3D terrain, or switch to a topographic raster map.'|trans }}</p>
+					<a href="/map/full" class="btn btn-primary w-100">{{ tabler.icon('map-2', 'me-1') }}{{ 'Open full map'|trans }}</a>
+				</div>
+			</div>
+
+			<div class="card">
+				<div class="card-header">
+					<h3 class="card-title">{{ tabler.icon('world', 'me-1') }}{{ 'By country'|trans }}</h3>
+				</div>
+				<div class="card-body">
+					{% if countries is not empty %}
+						{% for row in countries %}
+							<div class="d-flex justify-content-between border-bottom py-2{% if loop.last %} border-0 pb-0{% endif %}">
+								<span>{{ row.country }}</span>
+								<span class="fw-semibold">{{ row.total }}</span>
+							</div>
+						{% endfor %}
+					{% else %}
+						<p class="text-secondary mb-0">{{ 'No country data yet.'|trans }}</p>
+					{% endif %}
+				</div>
+			</div>
+		</div>
+	</div>
+{% endblock %}

@@ -1,0 +1,9 @@
+<div class="language-links" role="group" aria-label="{{ 'Language'|trans }}">
+	{% for language in languages %}
+		{% if language.name_short == current_language %}
+			<span class="language-link is-active" aria-current="true">{{ language.name_short|upper }}</span>
+		{% else %}
+			<a class="language-link" href="{{ language_links[language.name_short] }}">{{ language.name_short|upper }}</a>
+		{% endif %}
+	{% endfor %}
+</div>

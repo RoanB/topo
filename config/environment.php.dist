@@ -26,6 +26,10 @@ return [
 		'upload_account' => '',
 		'upload_password' => '',
 		'folder_path' => '/public/Topo\'s',
+		// Optional: folder for unknown country/province on uploads
+		'unsorted_folder' => 'nog te sorteren',
+		// Optional: max upload size in bytes (default 100 MB)
+		'max_upload_bytes' => 104857600,
 	],
 
 	// Source DSN for the one-time tools -> topo data copy (gitignored config only)

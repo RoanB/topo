@@ -1,0 +1,82 @@
+{% import '_default/macro.tabler.twig' as tabler %}
+{#
+	Gallery include for sgraffito, building and actor detail pages.
+
+	Expected variables:
+	- gallery_classname: Classname of the object (Sgraffito, Building or Actor)
+	- gallery_object: The object itself, must have an id
+	- object_pictures: Object_Picture[] for this object
+#}
+<div class="card mb-3">
+	<div class="card-header">
+		<h3 class="card-title">{% trans "Gallery" %}</h3>
+	</div>
+	<div class="card-body">
+		<div id="gallery-dropzone" class="dropzone border rounded p-3" style="min-height: 120px; cursor: pointer;">
+			<div class="dz-message text-muted text-center">{% trans "Drop images here or click to upload" %}</div>
+		</div>
+
+		{% if object_pictures is not empty %}
+			<div class="mt-3 row g-2">
+				{% for object_picture in object_pictures %}
+					<div class="col-auto">
+						<div class="position-relative">
+							{{ tabler.picture_lightbox(object_picture.picture_id, '160x160', 'img-thumbnail', 'max-height: 150px;') }}
+							<form method="post" action="/picture/remove" class="position-absolute top-0 end-0 p-1">
+								<input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
+								<input type="hidden" name="object_picture_id" value="{{ object_picture.id }}" />
+								<input type="hidden" name="classname" value="{{ gallery_classname }}" />
+								<input type="hidden" name="object_id" value="{{ gallery_object.id }}" />
+								<button type="submit" class="btn btn-sm btn-danger btn-centered-icon btn-icon">{{ tabler.icon('trash') }}</button>
+							</form>
+						</div>
+					</div>
+				{% endfor %}
+			</div>
+		{% else %}
+			<p class="text-muted mt-3 mb-0">{% trans "No gallery pictures yet." %}</p>
+		{% endif %}
+	</div>
+</div>
+
+<script>
+Dropzone.autoDiscover = false;
+var gallery_csrf_token = document.querySelector('meta[name="csrf-token"]').content;
+new Dropzone('#gallery-dropzone', {
+	url: '{{ base_uri }}/picture/upload',
+	paramName: 'file',
+	acceptedFiles: 'image/*',
+	dictDefaultMessage: '',
+	headers: {'X-Csrf-Token': gallery_csrf_token},
+	init: function () {
+		this.on('success', function (file, response) {
+			// The file is uploaded first; attach it to the object afterwards
+			var body = new URLSearchParams();
+			body.append('csrf_token', gallery_csrf_token);
+			body.append('classname', '{{ gallery_classname }}');
+			body.append('object_id', '{{ gallery_object.id }}');
+			body.append('picture_id', response.picture_id);
+
+			fetch('{{ base_uri }}/picture/attach', {
+				method: 'POST',
+				headers: {'X-Csrf-Token': gallery_csrf_token},
+				body: body
+			}).then(function (attach_response) {
+				return attach_response.json();
+			}).then(function (data) {
+				if (data.status === 'ok') {
+					location.reload();
+					return;
+				}
+				alert(topo_t('Upload failed: %message%', { message: data.error || topo_t('unknown error') }));
+			}).catch(function () {
+				alert(topo_t('Upload failed'));
+			});
+		});
+		this.on('error', function (file, message) {
+			alert(topo_t('Upload failed: %message%', { message: message.error || message }));
+			this.removeFile(file);
+		});
+	}
+});
+</script>

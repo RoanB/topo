@@ -1,0 +1,6 @@
+{% import "_default/macro.tabler.twig" as tabler %}
+<form class="map-commune-search" id="map-commune-search" role="search" autocomplete="off">
+	{{ tabler.icon('search') }}
+	<input type="text" id="map-commune-search-input" class="form-control" value="{{ focus_location }}" placeholder="{{ 'Search a commune…'|trans }}" aria-label="{{ 'Search a commune…'|trans }}" data-autocomplete="{{ base_uri }}/map/suggest?field=location" autocomplete="off">
+	<button type="submit" class="btn btn-primary btn-sm btn-icon" title="{{ 'Focus on commune'|trans }}" aria-label="{{ 'Focus on commune'|trans }}">{{ tabler.icon('map-pin') }}</button>
+</form>

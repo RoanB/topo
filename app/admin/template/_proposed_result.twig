@@ -1,0 +1,30 @@
+{% import '_default/macro.tabler.twig' as tabler %}
+{% if env.sticky_session.proposed_result is defined %}
+	{% set proposed_result = env.sticky_session.proposed_result %}
+	{% if proposed_result.error is defined %}
+		{% if proposed_result.error == 'duplicate' %}
+			{{ tabler.alert('warning', 'Duplicate content already linked to this cave as “%name%” (#%id%).'|trans|replace({'%name%': proposed_result.duplicate_name|default(''), '%id%': proposed_result.duplicate_file_id|default('')}), 'Link the existing file or reject this proposal.'|trans, true) }}
+		{% elseif proposed_result.error == 'already_reviewed' %}
+			{{ tabler.alert('warning', 'This proposal was already reviewed or no longer exists.'|trans, '', true) }}
+		{% elseif proposed_result.error == 'not_found' %}
+			{{ tabler.alert('warning', 'Proposal not found.'|trans, '', true) }}
+		{% else %}
+			{{ tabler.alert('danger', 'The action failed: %message%'|trans|replace({'%message%': proposed_result.message|default('')}), '', true) }}
+		{% endif %}
+	{% endif %}
+	{% if proposed_result.approved_upload is defined %}
+		{{ tabler.alert('success', 'Upload approved and published as file #%id%.'|trans|replace({'%id%': proposed_result.file_id}), '<a href="/cave?action=edit&amp;topo_cave_id=' ~ proposed_result.cave_id ~ '">' ~ proposed_result.cave_name ~ '</a>', true) }}
+	{% endif %}
+	{% if proposed_result.approved_edit is defined %}
+		{{ tabler.alert('success', 'Cave edit approved and applied to “%name%”.'|trans|replace({'%name%': proposed_result.cave_name}), '<a href="/cave?action=edit&amp;topo_cave_id=' ~ proposed_result.cave_id ~ '">' ~ 'Open cave'|trans ~ '</a>', true) }}
+	{% endif %}
+	{% if proposed_result.linked_existing is defined %}
+		{{ tabler.alert('success', 'Linked existing file #%id% to “%name%”.'|trans|replace({'%id%': proposed_result.file_id, '%name%': proposed_result.cave_name}), '', true) }}
+	{% endif %}
+	{% if proposed_result.rejected is defined %}
+		{{ tabler.alert('info', 'Proposal rejected and its staged file removed.'|trans, '', true) }}
+	{% endif %}
+	{% if proposed_result.payload_updated is defined %}
+		{{ tabler.alert('success', 'Proposed values updated.'|trans, '', true) }}
+	{% endif %}
+{% endif %}

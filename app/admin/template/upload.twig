@@ -1,0 +1,373 @@
+{% extends '_default/layout.base.twig' %}
+{% import '_default/macro.tabler.twig' as tabler %}
+
+{% block title %}{{ 'Upload topo'|trans }} · {{ 'Topo index admin'|trans }}{% endblock %}
+{% block header_title %}{{ 'Upload topo'|trans }}{% endblock %}
+{% block header_breadcrumb %}<li class="breadcrumb-item active" aria-current="page">{{ 'Upload'|trans }}</li>{% endblock %}
+
+{% block content %}
+	{% if env.sticky_session.upload_result is defined %}
+		{% set upload_result = env.sticky_session.upload_result %}
+		{% if upload_result.error is defined %}
+			{% if upload_result.error == 'cave_required' %}
+				{{ tabler.alert('warning', 'Choose a cave first.'|trans, '', true) }}
+			{% elseif upload_result.error == 'no_files' %}
+				{{ tabler.alert('warning', 'Choose at least one file to upload.'|trans, '', true) }}
+			{% elseif upload_result.error == 'link_failed' %}
+				{{ tabler.alert('danger', 'Could not link the existing row: %message%'|trans|replace({'%message%': upload_result.message|default('')}), '', true) }}
+			{% endif %}
+		{% endif %}
+		{% if upload_result.linked is defined and upload_result.linked %}
+			{{ tabler.alert('success', 'The existing file row was linked to the cave.'|trans, '', true) }}
+		{% endif %}
+		{% if upload_result.results is defined and upload_result.results is not empty %}
+			<div class="card mb-3">
+				<div class="card-header">
+					<h3 class="card-title">{{ 'Upload results'|trans }}{% if upload_result.cave_name is defined %} {{ 'for “%name%”'|trans|replace({'%name%': upload_result.cave_name}) }}{% endif %}</h3>
+					{% if upload_result.cave_id is defined %}
+						<div class="card-actions">
+							<a href="/cave?action=edit&amp;topo_cave_id={{ upload_result.cave_id }}" class="btn btn-sm btn-outline-secondary">{{ 'Open cave'|trans }}</a>
+						</div>
+					{% endif %}
+				</div>
+				<div class="list-group list-group-flush">
+					{% for row in upload_result.results %}
+						<div class="list-group-item d-flex flex-wrap align-items-start gap-2">
+							<div class="flex-fill min-width-0">
+								<div class="fw-medium text-truncate" title="{{ row.filename }}">{{ row.filename }}</div>
+								{% if row.status == 'uploaded' %}
+									<span class="badge badge-cave">{{ 'uploaded'|trans }}</span>
+									<span class="text-secondary small ms-1">#{{ row.file_id }} · {{ row.relative_path }}</span>
+								{% elseif row.status == 'duplicate' %}
+									<span class="badge badge-lantern">{{ 'duplicate content'|trans }}</span>
+									<span class="text-secondary small ms-1">{{ 'Already linked to this cave as “%name%” (#%id%).'|trans|replace({'%name%': row.existing_name, '%id%': row.file_id}) }}</span>
+								{% else %}
+									<span class="badge bg-danger-lt">{{ 'rejected'|trans }}</span>
+									<span class="text-secondary small ms-1">{{ row.message }}</span>
+								{% endif %}
+							</div>
+							{% if row.status == 'duplicate' and upload_result.cave_id is defined %}
+								<form method="post" action="/upload?action=link_existing" class="d-inline">
+									<input type="hidden" name="cave_id" value="{{ upload_result.cave_id }}">
+									<input type="hidden" name="file_id" value="{{ row.file_id }}">
+									<button type="submit" class="btn btn-sm btn-outline-secondary">{{ 'Link existing row'|trans }}</button>
+								</form>
+							{% endif %}
+						</div>
+					{% endfor %}
+				</div>
+			</div>
+		{% endif %}
+	{% endif %}
+
+	<div class="row g-3">
+		<div class="col-12 col-lg-8">
+			<div class="card card-accent">
+				<div class="card-header">
+					<h3 class="card-title">{{ tabler.icon('upload', 'me-1') }}{{ 'Upload files to the NAS'|trans }}</h3>
+				</div>
+				<div class="card-body">
+					{% if nas_configured == false %}
+						{{ tabler.alert('warning', 'The NAS is not configured in config/environment.php; uploads will fail until it is.'|trans, '', true) }}
+					{% endif %}
+					<form method="post" action="/upload?action=commit" enctype="multipart/form-data" id="upload-form">
+						<div class="mb-3">
+							<label class="form-label" for="upload-cave-select">{{ 'Cave'|trans }}</label>
+							<select id="upload-cave-select" name="cave_id" class="form-select" data-ajax="{{ base_uri }}/upload?action=suggest_caves" data-placeholder="{{ 'Search a cave…'|trans }}" data-no-submit required>
+								<option value=""></option>
+								{% if cave is not null %}
+									<option value="{{ cave.id }}" selected>{{ cave.name }}{% if cave.location is not empty %} ({{ cave.location }}){% endif %}</option>
+								{% endif %}
+							</select>
+							<div class="text-secondary small mt-1">{{ 'The destination is'|trans }} <code>&lt;root&gt;/&lt;Country&gt;/&lt;Province&gt;/&lt;Cave&gt;/&lt;filename&gt;</code>. {{ 'Country and province fall back to “%folder%” (province falls back to the commune first).'|trans|replace({'%folder%': unsorted_folder}) }}</div>
+						</div>
+						<div class="mb-3">
+							<label class="form-label" for="upload-files">{{ 'Files'|trans }}</label>
+							<div class="upload-dropzone" id="upload-dropzone" tabindex="0" role="button" aria-label="{{ 'Choose or drop files'|trans }}">
+								<input type="file" id="upload-files" name="files[]" class="upload-dropzone-input" multiple accept=".pdf,.jpg,.jpeg,.png,.webp,.tif,.tiff,.gif">
+								<span class="upload-dropzone-icon">{{ tabler.icon('cloud-upload') }}</span>
+								<div class="upload-dropzone-title">{{ 'Drop files here or click to browse'|trans }}</div>
+								<div class="upload-dropzone-hint">{{ 'Allowed:'|trans }} {{ allowed_extensions|join(', ') }}. {{ 'Max %size% MB per file.'|trans|replace({'%size%': (max_upload_bytes / 1048576)|round(0)}) }}</div>
+								<div class="upload-dropzone-files" id="upload-dropzone-files"></div>
+							</div>
+							<div class="text-secondary small mt-1">{{ 'Duplicate content already linked to the same cave is reported and not uploaded.'|trans }}</div>
+						</div>
+						<div class="row g-3 mb-3">
+							<div class="col-md-4">
+								<label class="form-label" for="upload-label">{{ 'Label (optional)'|trans }}</label>
+								<input type="text" id="upload-label" name="label" class="form-control" placeholder="{{ 'e.g. plan, coupe, fiche'|trans }}">
+							</div>
+							<div class="col-md-4">
+								<label class="form-label" for="upload-source">{{ 'Source (optional)'|trans }}</label>
+								<input type="text" id="upload-source" name="source" class="form-control" placeholder="{{ 'e.g. Belgian Cave Guide'|trans }}">
+							</div>
+							<div class="col-md-4">
+								<label class="form-label" for="upload-year">{{ 'Year (optional)'|trans }}</label>
+								<input type="text" id="upload-year" name="year" class="form-control" placeholder="{{ 'e.g. 2024'|trans }}">
+							</div>
+						</div>
+						<label class="form-check mb-3">
+							<input type="checkbox" class="form-check-input" name="favorite" value="1">
+							<span class="form-check-label">{{ 'Set as favorite topo for this cave'|trans }}</span>
+						</label>
+
+						<input type="hidden" name="destination_folder" id="upload-destination-folder" value="">
+						<div class="border rounded p-3 mb-3 bg-body-tertiary">
+							<div class="fw-medium mb-1">{{ tabler.icon('map-pin', 'me-1') }}{{ 'Destination preview'|trans }}</div>
+							<div id="upload-preview" class="small text-secondary">{{ 'Choose a cave and files to preview the destination path(s).'|trans }}</div>
+						</div>
+
+						<button type="submit" class="btn btn-primary">{{ tabler.icon('upload', 'me-1') }}{{ 'Upload & index'|trans }}</button>
+						<a href="/cave{% if cave is not null %}?action=edit&amp;topo_cave_id={{ cave.id }}{% endif %}" class="btn btn-link">{{ 'Cancel'|trans }}</a>
+					</form>
+				</div>
+			</div>
+		</div>
+
+		<div class="col-12 col-lg-4">
+			<div class="card">
+				<div class="card-header">
+					<h3 class="card-title">{{ tabler.icon('info-circle', 'me-1') }}{{ 'How it works'|trans }}</h3>
+				</div>
+				<div class="card-body small text-secondary">
+					<p>{{ 'The file is validated (extension, finfo MIME, zero-byte and size limits) before any NAS write. It is uploaded to a temporary remote name and renamed into place atomically; any failure removes the temporary local and remote files and leaves'|trans }} <code>topo_file</code> {{ 'untouched.'|trans }}</p>
+					<p>{{ 'On success a'|trans }} <code>topo_file</code> {{ 'row is indexed with'|trans }} <code>source = 'upload'</code>, {{ 'linked to the chosen cave and marked favorite when requested.'|trans }}</p>
+					<p class="mb-0">{{ 'CLI equivalent:'|trans }}</p>
+					<pre class="mt-2 mb-0"><code>php util/bin/topos_upload.php \
+  --cave=&lt;id&gt; --file=&lt;path&gt; \
+  [--label=... --source=... --year=...] \
+  [--favorite] --execute</code></pre>
+				</div>
+			</div>
+		</div>
+	</div>
+{% endblock %}
+
+{% block footer_js %}
+	<script>
+		(function () {
+			'use strict';
+			var form = document.getElementById('upload-form');
+			var preview = document.getElementById('upload-preview');
+			if (!form || !preview) {
+				return;
+			}
+			var timer = null;
+			var csrf_meta = document.querySelector('meta[name="csrf-token"]');
+			var csrf_token = csrf_meta ? csrf_meta.getAttribute('content') : '';
+			var preview_url = '{{ base_uri }}/upload?action=preview';
+			var dropzone = document.getElementById('upload-dropzone');
+			var dropzone_files = document.getElementById('upload-dropzone-files');
+			var files_input = document.getElementById('upload-files');
+			var destination_input = document.getElementById('upload-destination-folder');
+
+			function render_selected_files() {
+				if (!dropzone_files || !files_input || !files_input.files) {
+					return;
+				}
+				dropzone_files.innerHTML = '';
+				for (var i = 0; i < files_input.files.length; i++) {
+					var file = files_input.files[i];
+					var chip = document.createElement('span');
+					chip.className = 'upload-dropzone-file';
+					chip.textContent = file.name + ' (' + Math.max(1, Math.round(file.size / 1024)) + ' KB)';
+					dropzone_files.appendChild(chip);
+				}
+			}
+
+			if (dropzone && files_input) {
+				dropzone.addEventListener('click', function (event) {
+					if (event.target !== files_input) {
+						files_input.click();
+					}
+				});
+				dropzone.addEventListener('keydown', function (event) {
+					if (event.key === 'Enter' || event.key === ' ') {
+						event.preventDefault();
+						files_input.click();
+					}
+				});
+				['dragenter', 'dragover'].forEach(function (name) {
+					dropzone.addEventListener(name, function (event) {
+						event.preventDefault();
+						event.stopPropagation();
+						dropzone.classList.add('is-dragover');
+					});
+				});
+				['dragleave', 'drop'].forEach(function (name) {
+					dropzone.addEventListener(name, function (event) {
+						event.preventDefault();
+						event.stopPropagation();
+						dropzone.classList.remove('is-dragover');
+					});
+				});
+				dropzone.addEventListener('drop', function (event) {
+					if (!event.dataTransfer || !event.dataTransfer.files || event.dataTransfer.files.length === 0) {
+						return;
+					}
+					try {
+						files_input.files = event.dataTransfer.files;
+					} catch (error) {
+						// Browsers that do not allow assigning FileList keep the regular picker.
+					}
+					files_input.dispatchEvent(new Event('change', { bubbles: true }));
+				});
+				files_input.addEventListener('change', render_selected_files);
+			}
+
+			function render_destination_choice(destination) {
+				var options = destination && destination.options ? destination.options : [];
+				var selected = destination && destination.selected ? destination.selected : '';
+				if (options.length <= 1) {
+					return null;
+				}
+
+				var wrapper = document.createElement('div');
+				wrapper.className = 'mb-2';
+				var heading = document.createElement('div');
+				heading.className = 'fw-medium mb-1';
+				heading.textContent = topo_t('Destination folder');
+				wrapper.appendChild(heading);
+
+				options.forEach(function (option, index) {
+					var row = document.createElement('div');
+					row.className = 'form-check';
+
+					var radio = document.createElement('input');
+					radio.className = 'form-check-input';
+					radio.type = 'radio';
+					radio.name = 'destination-folder-choice';
+					radio.id = 'upload-destination-choice-' + index;
+					radio.value = option.folder_relative;
+					radio.checked = option.folder_relative === selected;
+					radio.addEventListener('change', function () {
+						if (!radio.checked) {
+							return;
+						}
+						if (destination_input) {
+							destination_input.value = radio.value;
+						}
+						refresh_preview();
+					});
+
+					var label = document.createElement('label');
+					label.className = 'form-check-label';
+					label.htmlFor = radio.id;
+
+					var title = document.createElement('span');
+					title.className = 'fw-medium me-1';
+					title.textContent = option.is_suggested ? topo_t('Suggested') : topo_t('Existing folder');
+					label.appendChild(title);
+
+					if (option.existing_count > 0) {
+						var count = document.createElement('span');
+						count.className = 'text-secondary small me-1';
+						var count_text = option.existing_count === 1
+							? topo_t('%count% file')
+							: topo_t('%count% files');
+						count.textContent = count_text.replace('%count%', String(option.existing_count));
+						label.appendChild(count);
+					}
+
+					var path = document.createElement('code');
+					path.className = 'small text-break d-block';
+					path.textContent = option.remote_path;
+					label.appendChild(path);
+
+					row.appendChild(radio);
+					row.appendChild(label);
+					wrapper.appendChild(row);
+				});
+
+				return wrapper;
+			}
+
+			function render_preview(data) {
+				preview.innerHTML = '';
+				var destination = data && data.destination ? data.destination : null;
+				if (destination_input) {
+					destination_input.value = destination && destination.selected ? destination.selected : '';
+				}
+				var paths = data && data.paths ? data.paths : [];
+				var errors = data && data.errors ? data.errors : [];
+				if (paths.length === 0 && errors.length === 0) {
+					preview.textContent = topo_t('Choose a cave and files to preview the destination path(s).');
+					return;
+				}
+				var destination_choice = render_destination_choice(destination);
+				if (destination_choice !== null) {
+					preview.appendChild(destination_choice);
+				}
+				var list = document.createElement('ul');
+				list.className = 'mb-0 ps-3';
+				paths.forEach(function (path) {
+					var item = document.createElement('li');
+					var code = document.createElement('code');
+					code.className = 'text-break';
+					code.textContent = path;
+					item.appendChild(code);
+					list.appendChild(item);
+				});
+				preview.appendChild(list);
+				errors.forEach(function (message) {
+					var error = document.createElement('div');
+					error.className = 'text-danger mt-1';
+					error.textContent = message;
+					preview.appendChild(error);
+				});
+			}
+
+			function refresh_preview() {
+				var cave_select = document.getElementById('upload-cave-select');
+				var cave_id = cave_select ? cave_select.value : '';
+				var names = [];
+				if (files_input && files_input.files) {
+					for (var i = 0; i < files_input.files.length; i++) {
+						names.push(files_input.files[i].name);
+					}
+				}
+				if (!cave_id || names.length === 0) {
+					render_preview({ paths: [], errors: [] });
+					return;
+				}
+				var data = new FormData();
+				data.append('cave_id', cave_id);
+				data.append('filenames', JSON.stringify(names));
+				data.append('label', document.getElementById('upload-label') ? document.getElementById('upload-label').value : '');
+				data.append('source', document.getElementById('upload-source') ? document.getElementById('upload-source').value : '');
+				data.append('year', document.getElementById('upload-year') ? document.getElementById('upload-year').value : '');
+				data.append('destination_folder', destination_input ? destination_input.value : '');
+				fetch(preview_url, {
+					method: 'POST',
+					body: data,
+					headers: { 'X-CSRF-Token': csrf_token, 'X-Requested-With': 'XMLHttpRequest' },
+					credentials: 'same-origin'
+				}).then(function (response) {
+					return response.json();
+				}).then(render_preview).catch(function () {
+					preview.textContent = topo_t('Could not resolve the preview path.');
+				});
+			}
+
+			function schedule_preview() {
+				if (timer !== null) {
+					clearTimeout(timer);
+				}
+				timer = setTimeout(refresh_preview, 200);
+			}
+
+			['upload-files', 'upload-label', 'upload-source', 'upload-year'].forEach(function (id) {
+				var element = document.getElementById(id);
+				if (element) {
+					element.addEventListener('input', schedule_preview);
+					element.addEventListener('change', schedule_preview);
+				}
+			});
+			if (window.jQuery) {
+				jQuery('#upload-cave-select').on('change select2:select', schedule_preview);
+			}
+			render_selected_files();
+			refresh_preview();
+		})();
+	</script>
+{% endblock %}

@@ -1,0 +1,20 @@
+# ai.txt — AI usage declaration (draft-car-ai-txt-wellknown)
+Spec-Version: 1.0
+
+Site-Name: Topo / grotto index
+Site-URL: https://topo.buysse.io
+Description: Private caving topo index behind a login. Not published, not for AI use.
+
+Training: deny
+Scraping: deny
+Indexing: deny
+Caching: deny
+
+Agent: *
+  Training: deny
+  Scraping: deny
+  Indexing: deny
+  Caching: deny
+
+Attribution: none
+AI-Disclosure: none

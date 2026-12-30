@@ -1,0 +1,22 @@
+{
+	"specVersion": "1.0",
+	"site": {
+		"name": "Topo / grotto index",
+		"url": "https://topo.buysse.io",
+		"description": "Private caving topo index behind a login. Not published, not for AI use."
+	},
+	"policies": {
+		"training": "deny",
+		"scraping": "deny",
+		"indexing": "deny",
+		"caching": "deny"
+	},
+	"agents": {
+		"*": {
+			"training": "deny",
+			"scraping": "deny",
+			"indexing": "deny",
+			"caching": "deny"
+		}
+	}
+}
